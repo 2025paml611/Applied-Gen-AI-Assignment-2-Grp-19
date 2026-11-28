@@ -28,14 +28,14 @@ Duplicate `doc_name + page_or_slide` entries are counted once in the nDCG calcul
 
 | Split | n | Modality | Recall@1 | Recall@5 | Recall@10 | MRR | nDCG@10 |
 |---|---|---|---|---|---|---|---|
-| Full | 35 | Overall | 0.542857 | 0.914286 | 0.942857 | 0.689320 | 0.752094 |
-| Full | 13 | Text | 0.846154 | 1.000000 | 1.000000 | 0.910256 | 0.933148 |
-| Full | 12 | Table | 0.416667 | 0.916667 | 1.000000 | 0.629960 | 0.721400 |
-| Full | 10 | Image | 0.300000 | 0.800000 | 0.800000 | 0.473333 | 0.553557 |
-| Heldout | 11 | Overall | 0.545455 | 1.000000 | 1.000000 | 0.703030 | 0.775960 |
-| Heldout | 2 | Text | 1.000000 | 1.000000 | 1.000000 | 1.000000 | 1.000000 |
-| Heldout | 6 | Table | 0.500000 | 1.000000 | 1.000000 | 0.722222 | 0.793643 |
-| Heldout | 3 | Image | 0.333333 | 1.000000 | 1.000000 | 0.466667 | 0.591235 |
+| Full | 35 | Overall | 0.314286 | 0.914286 | 0.914286 | 0.543810 | 0.637018 |
+| Full | 13 | Text | 0.461538 | 0.923077 | 0.923077 | 0.611538 | 0.688343 |
+| Full | 12 | Table | 0.166667 | 0.916667 | 0.916667 | 0.465278 | 0.579533 |
+| Full | 10 | Image | 0.300000 | 0.900000 | 0.900000 | 0.550000 | 0.639279 |
+| Heldout | 11 | Overall | 0.272727 | 0.909091 | 0.909091 | 0.522727 | 0.620315 |
+| Heldout | 2 | Text | 0.500000 | 1.000000 | 1.000000 | 0.666667 | 0.750000 |
+| Heldout | 6 | Table | 0.166667 | 1.000000 | 1.000000 | 0.486111 | 0.615423 |
+| Heldout | 3 | Image | 0.333333 | 0.666667 | 0.666667 | 0.500000 | 0.543643 |
 
 **Source:** `output/phase4/retrieval_metrics.json`
 
@@ -43,8 +43,8 @@ Duplicate `doc_name + page_or_slide` entries are counted once in the nDCG calcul
 
 | Metric | Phase 4 full | Phase 2 snapshot | Status |
 |---|---|---|---|
-| Recall@10 | 0.942857 | 0.942857 | MATCH |
-| MRR | 0.689320 | 0.689320 | MATCH |
+| Recall@10 | 0.914286 | 0.942857 | DIFFER |
+| MRR | 0.543810 | 0.689320 | DIFFER |
 
 **Source:** `output/phase4/retrieval_metrics.json; output/phase2_retrieval_metrics.json`
 
@@ -52,17 +52,17 @@ Duplicate `doc_name + page_or_slide` entries are counted once in the nDCG calcul
 
 | Split | Config | Hit definition | n | Recall@10 | MRR |
 |---|---|---|---|---|---|
-| Full | a | doc_page | 35 | 0.7142857142857143 | 0.5011111111111111 |
-| Full | b | doc_page | 35 | 0.9428571428571428 | 0.6893197278911565 |
+| Full | a | doc_page | 35 | 0.9142857142857143 | 0.5438095238095237 |
+| Full | b | doc_page | 35 | 0.9142857142857143 | 0.5438095238095237 |
 | Full | c | doc_page | 35 | NOT EVALUATED | NOT EVALUATED |
-| Full | a | doc_page_modality | 35 | 0.37142857142857144 | 0.30952380952380953 |
-| Full | b | doc_page_modality | 35 | 0.8857142857142857 | 0.5155102040816327 |
+| Full | a | doc_page_modality | 35 | 0.34285714285714286 | 0.22714285714285715 |
+| Full | b | doc_page_modality | 35 | 0.34285714285714286 | 0.22714285714285715 |
 | Full | c | doc_page_modality | 35 | NOT EVALUATED | NOT EVALUATED |
-| Heldout | a | doc_page | 11 | 0.5454545454545454 | 0.35454545454545455 |
-| Heldout | b | doc_page | 11 | 1.0 | 0.703030303030303 |
+| Heldout | a | doc_page | 11 | 0.9090909090909091 | 0.5227272727272727 |
+| Heldout | b | doc_page | 11 | 0.9090909090909091 | 0.5227272727272727 |
 | Heldout | c | doc_page | 11 | NOT EVALUATED | NOT EVALUATED |
-| Heldout | a | doc_page_modality | 11 | 0.18181818181818182 | 0.13636363636363635 |
-| Heldout | b | doc_page_modality | 11 | 0.9090909090909091 | 0.5636363636363636 |
+| Heldout | a | doc_page_modality | 11 | 0.18181818181818182 | 0.1212121212121212 |
+| Heldout | b | doc_page_modality | 11 | 0.18181818181818182 | 0.1212121212121212 |
 | Heldout | c | doc_page_modality | 11 | NOT EVALUATED | NOT EVALUATED |
 
 **Source:** `output/phase4/e3_text_vs_multimodal.csv; output/phase4_golden_validation.json`
@@ -73,10 +73,10 @@ Duplicate `doc_name + page_or_slide` entries are counted once in the nDCG calcul
 
 | Split | Config | Text cases (n) | Recall@10 | MRR |
 |---|---|---|---|---|
-| Full | a | 13 | 1.0 | 0.8333333333333334 |
-| Full | b | 13 | 1.0 | 0.9102564102564104 |
-| Heldout | a | 2 | 1.0 | 0.75 |
-| Heldout | b | 2 | 1.0 | 1.0 |
+| Full | a | 13 | 0.9230769230769231 | 0.6115384615384616 |
+| Full | b | 13 | 0.9230769230769231 | 0.6115384615384616 |
+| Heldout | a | 2 | 1.0 | 0.6666666666666666 |
+| Heldout | b | 2 | 1.0 | 0.6666666666666666 |
 
 **Source:** `output/phase4/e3_text_vs_multimodal.csv`
 
@@ -84,19 +84,19 @@ Duplicate `doc_name + page_or_slide` entries are counted once in the nDCG calcul
 
 | Split | Modality | n | Wins | Ties | Losses |
 |---|---|---|---|---|---|
-| Full | Text | 13 | 3 | 9 | 1 |
-| Full | Table | 12 | 10 | 2 | 0 |
-| Full | Image | 10 | 3 | 6 | 1 |
-| Heldout | Text | 2 | 1 | 1 | 0 |
-| Heldout | Table | 6 | 5 | 1 | 0 |
-| Heldout | Image | 3 | 1 | 2 | 0 |
+| Full | Text | 13 | 0 | 13 | 0 |
+| Full | Table | 12 | 0 | 12 | 0 |
+| Full | Image | 10 | 0 | 10 | 0 |
+| Heldout | Text | 2 | 0 | 2 | 0 |
+| Heldout | Table | 6 | 0 | 6 | 0 |
+| Heldout | Image | 3 | 0 | 3 | 0 |
 
 **Source:** `output/phase4/e3_text_vs_multimodal.csv; output/phase4/per_case_results.csv`
 
 | Split | Wins | Losses | n (ties excluded) | Exact two-sided p |
 |---|---|---|---|---|
-| Full | 16 | 2 | 18 | 0.001312 |
-| Heldout | 7 | 0 | 7 | 0.015625 |
+| Full | 0 | 0 | 0 | 1.000000 |
+| Heldout | 0 | 0 | 0 | 1.000000 |
 
 **Source:** `output/phase4/e3_text_vs_multimodal.csv`
 
@@ -122,12 +122,12 @@ Duplicate `doc_name + page_or_slide` entries are counted once in the nDCG calcul
 | Source | Split | Timer coverage | n | Engine | P50 ms | P95 ms |
 |---|---|---|---|---|---|---|
 | Phase 2 snapshot | Full | search-only; no engine construction; no format_context | - | - | 101.100000 | 161.168000 |
-| Phase 2 temp rerun | Full | search-only; no engine construction; no format_context | - | - | 23.779000 | 35.267000 |
-| Phase 4 warm | Full | warm engine.search(use_memory=False); reranking included; no format_context | - | - | 23.71916701667942 | 36.10608309390953 |
+| Phase 2 temp rerun | Full | search-only; no engine construction; no format_context | - | - | 1.201000 | 1.472000 |
+| Phase 4 warm | Full | warm engine.search(use_memory=False); reranking included; no format_context | - | - | 1.187958987429738 | 1.3828542927512897 |
 
 **Source:** `output/phase2_retrieval_metrics.json; output/phase4/run_logs/phase2_temp.json; output/phase4/e6_nonfunctional.csv`
 
-The committed snapshot and the Phase 2 rerun are reported for the full 35-case set only. The rerun is tied to commit `daba503314a7a04d340cd9f50512c5ee3494b930` recorded in `output/phase4/run_manifest.json`.
+The committed snapshot and the Phase 2 rerun are reported for the full 35-case set only. The rerun is tied to commit `2bf6367fd347fc7d04a4050f36d620425aa57c19` recorded in `output/phase4/run_manifest.json`.
 
 ### 10.2 Consistency and memory
 
@@ -146,14 +146,14 @@ The committed snapshot and the Phase 2 rerun are reported for the full 35-case s
 
 | Split | n | Query order | Recall@10 | MRR |
 |---|---|---|---|---|
-| Full | 35 | golden | 1.0 | 0.6590022675736962 |
-| Full | 35 | seed_42 | 0.8571428571428571 | 0.3998639455782313 |
-| Full | 35 | seed_43 | 0.8 | 0.4434013605442177 |
-| Full | 35 | seed_44 | 0.8285714285714286 | 0.4574489795918367 |
-| Heldout | 11 | golden | 0.8181818181818182 | 0.46298701298701295 |
-| Heldout | 11 | seed_42 | 1.0 | 0.3878787878787879 |
-| Heldout | 11 | seed_43 | 0.9090909090909091 | 0.46136363636363636 |
-| Heldout | 11 | seed_44 | 0.8181818181818182 | 0.40151515151515155 |
+| Full | 35 | golden | 0.8857142857142857 | 0.5218140589569161 |
+| Full | 35 | seed_42 | 0.8 | 0.33717687074829933 |
+| Full | 35 | seed_43 | 0.8285714285714286 | 0.3647732426303855 |
+| Full | 35 | seed_44 | 0.7714285714285715 | 0.30038548752834465 |
+| Heldout | 11 | golden | 0.8181818181818182 | 0.32763347763347767 |
+| Heldout | 11 | seed_42 | 0.9090909090909091 | 0.3791486291486292 |
+| Heldout | 11 | seed_43 | 0.8181818181818182 | 0.34783549783549783 |
+| Heldout | 11 | seed_44 | 0.8181818181818182 | 0.25227272727272726 |
 
 **Source:** `output/phase4/e6_nonfunctional.csv`
 
@@ -161,8 +161,8 @@ The committed snapshot and the Phase 2 rerun are reported for the full 35-case s
 
 | Split | Mean ratio | Median ratio | Min ratio | Max ratio | Tokenizer |
 |---|---|---|---|---|---|
-| Full | 0.09713088558489855 | 0.07284913401609822 | 0.0045984813133669875 | 0.8544520547945206 | regex-word-v1:unicode_alphanumeric_groups |
-| Heldout | 0.12869212632169072 | 0.06241208262382468 | 0.009067756617512275 | 0.8544520547945206 | regex-word-v1:unicode_alphanumeric_groups |
+| Full | 1.5154546305342826 | 1.328395061728395 | 0.7606837606837606 | 3.6814814814814816 | regex-word-v1:unicode_alphanumeric_groups |
+| Heldout | 1.759731928593356 | 1.5260545905707197 | 0.7981510015408321 | 3.6814814814814816 | regex-word-v1:unicode_alphanumeric_groups |
 
 **Source:** `output/phase4/e6_nonfunctional.csv`
 
@@ -170,7 +170,7 @@ The committed snapshot and the Phase 2 rerun are reported for the full 35-case s
 
 | Case | Max ratio | Top-3 documents | Document size evidence |
 |---|---|---|---|
-| GS_035 | 0.854452 | RBI_Presentation_Payment_Vision_2025_Settlement.pptx (5 elements, 1730 text characters, 91 text-only baseline tokens)<br>2025-09-25_Master-Direction_12898_Reserve Bank of India (Authentication mechanisms for digital payment transactions) Directions, 2025.pdf (9 elements, 12397 text characters, 1526 text-only baseline tokens)<br>RBI_Presentation_Monetary_Policy_Framework_2024.pptx (6 elements, 1925 text characters, 135 text-only baseline tokens) | 1497 context tokens / 1752 naive tokens |
+| GS_033 | 3.681481 | RBI_Presentation_Payment_Vision_2025_Settlement.pptx (4 elements, 1096 text characters, 119 text-only baseline tokens)<br>RBI_012_Payment_Vision_2025_Settlement_Guidelines.pdf (1 elements, 85 text characters, 7 text-only baseline tokens)<br>RBI_042_Framework_for_Regulatory_Sandbox_Cohorts.pdf (1 elements, 91 text characters, 9 text-only baseline tokens) | 497 context tokens / 135 naive tokens |
 
 **Source:** `output/phase4/e6_nonfunctional.csv`
 
@@ -180,8 +180,8 @@ The 19.0 and 14.3 characters-per-naive-token figures use character counts from e
 
 | Split | P50 ms | P95 ms | FR4 | Blocked calls | Checks timed | Blocked reasons |
 |---|---|---|---|---|---|---|
-| Full | 0.008542003342881799 | 0.014483017730526624 | PASS | 0 | DoSProtection.check(); InputGuardrails.validate_input | {} |
-| Heldout | 0.009042007150128484 | 0.01812604023143649 | PASS | 0 | DoSProtection.check(); InputGuardrails.validate_input | {} |
+| Full | 0.008458970114588737 | 0.01394620630890131 | PASS | 0 | DoSProtection.check(); InputGuardrails.validate_input | {} |
+| Heldout | 0.009082985343411565 | 0.01316699490416795 | PASS | 0 | DoSProtection.check(); InputGuardrails.validate_input | {} |
 
 **Source:** `output/phase4/e6_nonfunctional.csv`
 
@@ -189,20 +189,20 @@ The 19.0 and 14.3 characters-per-naive-token figures use character counts from e
 
 | Split | Case | Candidate type | Expected modality | Source doc | Source page | Top-3 under a | Top-3 under b | Cause (TODO SONAL) |
 |---|---|---|---|---|---|---|---|---|
-| full | GS_003 | recall_at_10_miss | image | RBI_Presentation_Monetary_Policy_Framework_2024.pptx | 2 | RBI_Presentation_Monetary_Policy_Framework_2024.pptx / 4 / text<br>2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master Direction - Non-Banking Financial Company - Housing Finance Company (Reserve Bank) Directions, 2021 (Updated as on 05-05-2025).pdf / 50 / text<br>2025-11-28_Master-Direction_13080_Reserve Bank of India (Local Area Banks – Prudential Norms on Capital Adequacy) Directions, 2025.pdf / 19 / text | RBI_Presentation_Monetary_Policy_Framework_2024.pptx / 4 / text<br>RBI_Presentation_Payment_Vision_2025_Settlement.pptx / 3 / table<br>2026-07-31_Master-Direction_13625_Reserve Bank of India (Payments Banks - Cybersecurity, Technology- Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026).pdf / 32 / image | TODO(SONAL) |
-| full | GS_026 | recall_at_10_miss | image | RBI_Presentation_Priority_Sector_Lending_Targets.pptx | 2 | 2025-03-24_Notification_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text<br>2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text<br>2025-03-24_Notification_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 42 / text | 2025-03-24_Notification_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text<br>2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text<br>RBI_Presentation_Priority_Sector_Lending_Targets.pptx / 3 / table | TODO(SONAL) |
-| full | GS_012 | lowest_rr_hit | table | RBI_Presentation_Digital_Lending_Guidelines.pptx | 3 | 2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf / 16 / text<br>2025-05-08_Circular_RBI-2025-2026-36 DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf / 16 / text<br>2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf / 24 / text | 2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf / 16 / text<br>2025-05-08_Circular_RBI-2025-2026-36 DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf / 16 / text<br>2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf / 24 / text | TODO(SONAL) |
-| full | GS_016 | lowest_rr_hit | image | RBI_Presentation_Central_Bank_Digital_Currency.pptx | 2 | RBI_Presentation_Central_Bank_Digital_Currency.pptx / 1 / text<br>2026-07-31_Master-Direction_13625_Reserve Bank of India (Payments Banks - Cybersecurity, Technology- Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026).pdf / 17 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 3 / text | RBI_Presentation_Central_Bank_Digital_Currency.pptx / 1 / text<br>RBI_Presentation_Central_Bank_Digital_Currency.pptx / 3 / table<br>2026-07-31_Master-Direction_13625_Reserve Bank of India (Payments Banks - Cybersecurity, Technology- Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026).pdf / 17 / text | TODO(SONAL) |
-| full | GS_022 | lowest_rr_hit | image | RBI_Presentation_Cyber_Security_Framework_Banks.pptx | 2 | 2026-07-31_Master-Direction_13625_Reserve Bank of India (Payments Banks - Cybersecurity, Technology- Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026).pdf / 43 / text<br>2024-07-30_Notification_12715_Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators.pdf / 10 / text<br>2026-11-05_Notification_13751_Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators.pdf / 11 / text | 2026-07-31_Master-Direction_13625_Reserve Bank of India (Payments Banks - Cybersecurity, Technology- Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026).pdf / 43 / text<br>2024-07-30_Notification_12715_Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators.pdf / 10 / text<br>2026-11-05_Notification_13751_Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators.pdf / 11 / text | TODO(SONAL) |
-| full | GS_025 | lowest_rr_hit | table | RBI_Presentation_Priority_Sector_Lending_Targets.pptx | 3 | RBI_Presentation_Priority_Sector_Lending_Targets.pptx / 2 / text<br>2025-03-24_Notification_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text<br>2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text | RBI_Presentation_Priority_Sector_Lending_Targets.pptx / 2 / text<br>2025-03-24_Notification_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text<br>2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text | TODO(SONAL) |
-| full | GS_010 | lowest_rr_hit | text | RBI_Presentation_Basel_III_Capital_Regulations.pptx | 2 | 2025-02-17_Circular_DoR.FIN.REC.40-01.02.000-2023-24_Master Direction - Reserve Bank of India (Prudential Regulations on Basel III Capital Framework, Exposure Norms, Significant Investments, Class.pdf / 80 / text<br>RBI_Presentation_Basel_III_Capital_Regulations.pptx / 2 / text<br>2025-11-28_Master-Direction_13159_Reserve Bank of India (Commercial Banks - Prudential Norms on Capital Adequacy) Directions, 2025 (Updated as on October 07, 2026).pdf / 317 / text | 2025-11-28_Master-Direction_12983_Reserve Bank of India (All India Financial Institutions - Prudential Norms on Capital Adequacy) Directions, 2025 (Updated as on October 07, 2026).pdf / 210 / image<br>2025-02-17_Circular_DoR.FIN.REC.40-01.02.000-2023-24_Master Direction - Reserve Bank of India (Prudential Regulations on Basel III Capital Framework, Exposure Norms, Significant Investments, Class.pdf / 80 / text<br>RBI_Presentation_Basel_III_Capital_Regulations.pptx / 2 / text | TODO(SONAL) |
-| heldout | GS_022 | lowest_rr_hit | image | RBI_Presentation_Cyber_Security_Framework_Banks.pptx | 2 | 2026-07-31_Master-Direction_13625_Reserve Bank of India (Payments Banks - Cybersecurity, Technology- Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026).pdf / 43 / text<br>2024-07-30_Notification_12715_Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators.pdf / 10 / text<br>2026-11-05_Notification_13751_Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators.pdf / 11 / text | 2026-07-31_Master-Direction_13625_Reserve Bank of India (Payments Banks - Cybersecurity, Technology- Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026).pdf / 43 / text<br>2024-07-30_Notification_12715_Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators.pdf / 10 / text<br>2026-11-05_Notification_13751_Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators.pdf / 11 / text | TODO(SONAL) |
-| heldout | GS_016 | lowest_rr_hit | image | RBI_Presentation_Central_Bank_Digital_Currency.pptx | 2 | RBI_Presentation_Central_Bank_Digital_Currency.pptx / 1 / text<br>2026-07-31_Master-Direction_13625_Reserve Bank of India (Payments Banks - Cybersecurity, Technology- Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026).pdf / 17 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 3 / text | RBI_Presentation_Central_Bank_Digital_Currency.pptx / 1 / text<br>RBI_Presentation_Central_Bank_Digital_Currency.pptx / 3 / table<br>2026-07-31_Master-Direction_13625_Reserve Bank of India (Payments Banks - Cybersecurity, Technology- Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026).pdf / 17 / text | TODO(SONAL) |
-| heldout | GS_024 | lowest_rr_hit | table | RBI_Presentation_Priority_Sector_Lending_Targets.pptx | 3 | RBI_Presentation_Priority_Sector_Lending_Targets.pptx / 2 / text<br>2025-03-24_Notification_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 8 / text<br>2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 8 / text | RBI_Presentation_Priority_Sector_Lending_Targets.pptx / 2 / image<br>RBI_Presentation_Priority_Sector_Lending_Targets.pptx / 2 / text<br>RBI_Presentation_Priority_Sector_Lending_Targets.pptx / 3 / table | TODO(SONAL) |
-| heldout | GS_005 | lowest_rr_hit | table | RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx | 3 | RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 1 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 2 / text<br>2024-07-15_Circular_DOS.CO.FMG.SEC.No.7-23.04.001-2024-25_Master Directions on Fraud Risk Management in Non-Banking Financial Companies (NBFCs) (including Housing Finance Companies).pdf / 3 / text | RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 1 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 3 / table<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 2 / image | TODO(SONAL) |
-| heldout | GS_018 | lowest_rr_hit | table | RBI_Presentation_Green_Deposits_Climate_Risk.pptx | 3 | RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 1 / text<br>RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 2 / text<br>2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master Direction - Non-Banking Financial Company - Housing Finance Company (Reserve Bank) Directions, 2021 (Updated as on 05-05-2025).pdf / 88 / text | RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 1 / text<br>RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 3 / table<br>RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 2 / text | TODO(SONAL) |
-| full | GS_010 | b_vs_a_loss | text | RBI_Presentation_Basel_III_Capital_Regulations.pptx | 2 | 2025-02-17_Circular_DoR.FIN.REC.40-01.02.000-2023-24_Master Direction - Reserve Bank of India (Prudential Regulations on Basel III Capital Framework, Exposure Norms, Significant Investments, Class.pdf / 80 / text<br>RBI_Presentation_Basel_III_Capital_Regulations.pptx / 2 / text<br>2025-11-28_Master-Direction_13159_Reserve Bank of India (Commercial Banks - Prudential Norms on Capital Adequacy) Directions, 2025 (Updated as on October 07, 2026).pdf / 317 / text | 2025-11-28_Master-Direction_12983_Reserve Bank of India (All India Financial Institutions - Prudential Norms on Capital Adequacy) Directions, 2025 (Updated as on October 07, 2026).pdf / 210 / image<br>2025-02-17_Circular_DoR.FIN.REC.40-01.02.000-2023-24_Master Direction - Reserve Bank of India (Prudential Regulations on Basel III Capital Framework, Exposure Norms, Significant Investments, Class.pdf / 80 / text<br>RBI_Presentation_Basel_III_Capital_Regulations.pptx / 2 / text | TODO(SONAL) |
-| full | GS_026 | b_vs_a_loss | image | RBI_Presentation_Priority_Sector_Lending_Targets.pptx | 2 | 2025-03-24_Notification_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text<br>2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text<br>2025-03-24_Notification_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 42 / text | 2025-03-24_Notification_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text<br>2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf / 43 / text<br>RBI_Presentation_Priority_Sector_Lending_Targets.pptx / 3 / table | TODO(SONAL) |
+| full | GS_028 | recall_at_10_miss | table | RBI_Presentation_KYC_Master_Directions_AML.pptx | 3 | RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 2 / text<br>RBI_008_Know_Your_Customer_KYC_Directions.pdf / 1 / text<br>RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 3 / text | RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 2 / text<br>RBI_008_Know_Your_Customer_KYC_Directions.pdf / 1 / text<br>RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 3 / text | TODO(SONAL) |
+| full | GS_029 | recall_at_10_miss | image | RBI_Presentation_KYC_Master_Directions_AML.pptx | 2 | RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 2 / text<br>RBI_008_Know_Your_Customer_KYC_Directions.pdf / 1 / text<br>RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 3 / text | RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 2 / text<br>RBI_008_Know_Your_Customer_KYC_Directions.pdf / 1 / text<br>RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 3 / text | TODO(SONAL) |
+| full | GS_030 | recall_at_10_miss | text | RBI_Presentation_KYC_Master_Directions_AML.pptx | 2 | RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 1 / text<br>RBI_008_Know_Your_Customer_KYC_Directions.pdf / 1 / text<br>RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 2 / text | RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 1 / text<br>RBI_008_Know_Your_Customer_KYC_Directions.pdf / 1 / text<br>RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 2 / text | TODO(SONAL) |
+| full | GS_014 | lowest_rr_hit | text | RBI_Presentation_Digital_Lending_Guidelines.pptx | 2 | RBI_FAQ_014_Key_Fact_Statement_KFS_for_All_Retail_Loans.pptx / 2 / text<br>RBI_FAQ_011_Digital_Lending_Apps_and_Customer_Rights.pptx / 3 / text<br>RBI_004_Digital_Lending_Directions.pdf / 1 / text | RBI_FAQ_014_Key_Fact_Statement_KFS_for_All_Retail_Loans.pptx / 2 / text<br>RBI_FAQ_011_Digital_Lending_Apps_and_Customer_Rights.pptx / 3 / text<br>RBI_004_Digital_Lending_Directions.pdf / 1 / text | TODO(SONAL) |
+| full | GS_018 | lowest_rr_hit | table | RBI_Presentation_Green_Deposits_Climate_Risk.pptx | 3 | RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 2 / text<br>RBI_FAQ_019_Green_Deposits_Customer_Assurance.pptx / 2 / text<br>RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 1 / text | RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 2 / text<br>RBI_FAQ_019_Green_Deposits_Customer_Assurance.pptx / 2 / text<br>RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 1 / text | TODO(SONAL) |
+| full | GS_020 | lowest_rr_hit | text | RBI_Presentation_Green_Deposits_Climate_Risk.pptx | 2 | RBI_FAQ_019_Green_Deposits_Customer_Assurance.pptx / 2 / text<br>RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 1 / text<br>RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 3 / text | RBI_FAQ_019_Green_Deposits_Customer_Assurance.pptx / 2 / text<br>RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 1 / text<br>RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 3 / text | TODO(SONAL) |
+| full | GS_005 | lowest_rr_hit | table | RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx | 3 | RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 2 / text<br>RBI_006_Scale_Based_Regulation_NBFCs.pdf / 1 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 3 / text | RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 2 / text<br>RBI_006_Scale_Based_Regulation_NBFCs.pdf / 1 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 3 / text | TODO(SONAL) |
+| full | GS_006 | lowest_rr_hit | image | RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx | 2 | RBI_006_Scale_Based_Regulation_NBFCs.pdf / 1 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 3 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 2 / text | RBI_006_Scale_Based_Regulation_NBFCs.pdf / 1 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 3 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 2 / text | TODO(SONAL) |
+| heldout | GS_029 | recall_at_10_miss | image | RBI_Presentation_KYC_Master_Directions_AML.pptx | 2 | RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 2 / text<br>RBI_008_Know_Your_Customer_KYC_Directions.pdf / 1 / text<br>RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 3 / text | RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 2 / text<br>RBI_008_Know_Your_Customer_KYC_Directions.pdf / 1 / text<br>RBI_FAQ_026_KYC_Periodic_Updation_and_Video_KYC.pptx / 3 / text | TODO(SONAL) |
+| heldout | GS_018 | lowest_rr_hit | table | RBI_Presentation_Green_Deposits_Climate_Risk.pptx | 3 | RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 2 / text<br>RBI_FAQ_019_Green_Deposits_Customer_Assurance.pptx / 2 / text<br>RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 1 / text | RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 2 / text<br>RBI_FAQ_019_Green_Deposits_Customer_Assurance.pptx / 2 / text<br>RBI_Presentation_Green_Deposits_Climate_Risk.pptx / 1 / text | TODO(SONAL) |
+| heldout | GS_033 | lowest_rr_hit | text | RBI_Presentation_Payment_Vision_2025_Settlement.pptx | 2 | RBI_Presentation_Payment_Vision_2025_Settlement.pptx / 1 / text<br>RBI_Presentation_Payment_Vision_2025_Settlement.pptx / 3 / text<br>RBI_Presentation_Payment_Vision_2025_Settlement.pptx / 2 / text | RBI_Presentation_Payment_Vision_2025_Settlement.pptx / 1 / text<br>RBI_Presentation_Payment_Vision_2025_Settlement.pptx / 3 / text<br>RBI_Presentation_Payment_Vision_2025_Settlement.pptx / 2 / text | TODO(SONAL) |
+| heldout | GS_005 | lowest_rr_hit | table | RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx | 3 | RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 2 / text<br>RBI_006_Scale_Based_Regulation_NBFCs.pdf / 1 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 3 / text | RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 2 / text<br>RBI_006_Scale_Based_Regulation_NBFCs.pdf / 1 / text<br>RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx / 3 / text | TODO(SONAL) |
+| heldout | GS_008 | lowest_rr_hit | table | RBI_Presentation_Basel_III_Capital_Regulations.pptx | 3 | RBI_Presentation_Basel_III_Capital_Regulations.pptx / 2 / text<br>RBI_001_Basel_III_Capital_Regulations.pdf / 1 / text<br>RBI_Presentation_Basel_III_Capital_Regulations.pptx / 3 / text | RBI_Presentation_Basel_III_Capital_Regulations.pptx / 2 / text<br>RBI_001_Basel_III_Capital_Regulations.pdf / 1 / text<br>RBI_Presentation_Basel_III_Capital_Regulations.pptx / 3 / text | TODO(SONAL) |
+| heldout | GS_022 | lowest_rr_hit | image | RBI_Presentation_Cyber_Security_Framework_Banks.pptx | 2 | RBI_Presentation_Cyber_Security_Framework_Banks.pptx / 3 / text<br>RBI_Presentation_Cyber_Security_Framework_Banks.pptx / 2 / text<br>RBI_Presentation_Cyber_Security_Framework_Banks.pptx / 1 / text | RBI_Presentation_Cyber_Security_Framework_Banks.pptx / 3 / text<br>RBI_Presentation_Cyber_Security_Framework_Banks.pptx / 2 / text<br>RBI_Presentation_Cyber_Security_Framework_Banks.pptx / 1 / text | TODO(SONAL) |
 | validated | GS_EDGE_004 | guardrail-failure | text | NO_SOURCE | NO_PAGE | NOT_AVAILABLE | NOT_AVAILABLE | TODO(SONAL) |
 
 **Source:** `output/phase4/failure_candidates.csv; data/phase4_edge_cases.json`
@@ -256,7 +256,7 @@ python phase4/make_report_tables.py
 python -m pytest -q phase4/tests
 ```
 
-Commit: `daba503314a7a04d340cd9f50512c5ee3494b930`. Machine details are recorded in `output/phase4/run_logs/env.txt`.
+Commit: `2bf6367fd347fc7d04a4050f36d620425aa57c19`. Machine details are recorded in `output/phase4/run_logs/env.txt`.
 
 Checksums: `output/phase4/run_logs/checksums.txt`.
 

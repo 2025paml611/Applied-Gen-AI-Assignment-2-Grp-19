@@ -22,9 +22,9 @@ from pathlib import Path
 import csv
 
 # Directory setup
-CORPUS_DIR = Path("data/corpus")
+CORPUS_DIR = Path("../data/corpus")
 CORPUS_DIR.mkdir(parents=True, exist_ok=True)
-DIAGRAM_DIR = Path("data/corpus_diagrams")
+DIAGRAM_DIR = Path("../data/corpus_diagrams")
 DIAGRAM_DIR.mkdir(parents=True, exist_ok=True)
 
 CTX = ssl._create_unverified_context()
@@ -617,13 +617,13 @@ def main():
     print(f"\n[+] Total documents assembled: {len(all_records)} (PDFs: {len(pdf_records)}, PPTs: {len(ppt_records)})")
     
     # Save Inventory JSON
-    inventory_file = Path("data/corpus_inventory.json")
+    inventory_file = Path("../data/corpus_inventory.json")
     with open(inventory_file, "w") as f:
         json.dump(all_records, f, indent=2)
     print(f"[+] Corpus inventory saved to: {inventory_file}")
     
     # Save Inventory CSV
-    inventory_csv = Path("data/corpus_inventory.csv")
+    inventory_csv = Path("../data/corpus_inventory.csv")
     with open(inventory_csv, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["doc_id", "filename", "format", "category", "size_bytes", "source"])
         for r in all_records:

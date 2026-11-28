@@ -6,7 +6,7 @@ from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 from pptx.enum.shapes import MSO_SHAPE
 
-OUTPUT_DIR = "data/raw_corpus"
+OUTPUT_DIR = "../data/raw_corpus"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # 50 Distinct RBI Customer FAQ & Notification Topics

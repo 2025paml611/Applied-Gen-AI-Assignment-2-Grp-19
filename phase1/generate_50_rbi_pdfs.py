@@ -5,7 +5,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable
 from reportlab.lib import colors
 
-OUTPUT_DIR = "data/raw_corpus"
+OUTPUT_DIR = "../data/raw_corpus"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # 50 Distinct Public-Domain RBI Regulatory Topics & Circulars

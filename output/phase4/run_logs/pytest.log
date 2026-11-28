@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.0, pytest-9.1.1, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/sonalgupta/PycharmProjects/Applied-Gen-AI-Assignment-2-Grp-19-3
+collecting ... collected 13 items
+
+phase4/tests/test_evaluate_retrieval_only.py::test_guardrail_prompt_injection_and_oversized_inputs PASSED [  7%]
+phase4/tests/test_evaluate_retrieval_only.py::test_dos_protection_burst_triggers_block PASSED [ 15%]
+phase4/tests/test_evaluate_retrieval_only.py::test_retrieval_only_cli_end_to_end PASSED [ 23%]
+phase4/tests/test_evaluate_retrieval_only.py::test_retrieval_only_cli_writes_e3_and_failure_outputs PASSED [ 30%]
+phase4/tests/test_evaluate_retrieval_only.py::test_retrieval_only_cli_writes_e6_outputs PASSED [ 38%]
+phase4/tests/test_metrics.py::test_recall_at_k_hand_computed PASSED      [ 46%]
+phase4/tests/test_metrics.py::test_reciprocal_rank_hand_computed PASSED  [ 53%]
+phase4/tests/test_metrics.py::test_ndcg_at_k_hand_computed PASSED        [ 61%]
+phase4/tests/test_metrics.py::test_ndcg_does_not_double_count_duplicate_relevant_ids PASSED [ 69%]
+phase4/tests/test_metrics.py::test_ndcg_at_10_never_exceeds_one_for_duplicate_doc_page_ids PASSED [ 76%]
+phase4/tests/test_metrics.py::test_aggregate_metrics_and_modality_breakdown PASSED [ 84%]
+phase4/tests/test_metrics.py::test_exact_two_sided_sign_test_hand_computed PASSED [ 92%]
+phase4/tests/test_metrics.py::test_empty_cases_are_zero_not_estimated PASSED [100%]
+
+============================= 13 passed in 44.65s ==============================

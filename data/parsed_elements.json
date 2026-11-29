@@ -7435,5 +7435,125 @@
       "slide": 3
     },
     "content": "Scale Based Regulation (SBR) for NBFCs - Regulatory Schedules & Targets"
+  },
+  {
+    "element_id": "KYC_PPT_SLIDE_1_1",
+    "doc_name": "RBI_Presentation_KYC_Master_Directions_AML.pptx",
+    "page_or_slide": 1,
+    "element_type": "text",
+    "coordinates": null,
+    "content": "RESERVE BANK OF INDIA. Know Your Customer (KYC) Master Direction: Risk Categorization & V-CIP. Regulatory Domain: KYC & Anti-Money Laundering | Official Policy Briefing."
+  },
+  {
+    "element_id": "KYC_PPT_SLIDE_2_1",
+    "doc_name": "RBI_Presentation_KYC_Master_Directions_AML.pptx",
+    "page_or_slide": 2,
+    "element_type": "text",
+    "coordinates": null,
+    "content": "Customer Due Diligence (CDD) & Video Customer Identification Process (V-CIP)."
+  },
+  {
+    "element_id": "KYC_PPT_SLIDE_2_2",
+    "doc_name": "RBI_Presentation_KYC_Master_Directions_AML.pptx",
+    "page_or_slide": 2,
+    "element_type": "text",
+    "coordinates": null,
+    "content": "Customer Risk Categorization: Customers must be classified into Low, Medium, and High risk profiles. Periodic Updation: At least once every 2 years for High risk, 8 years for Medium risk, and 10 years for Low risk. Video-CIP: Regulated entities authorized to onboard individuals via live audio-visual interaction. V-CIP mandates geo-tagging inside India, live liveness check, and validation against UIDAI / DigiLocker."
+  },
+  {
+    "element_id": "KYC_PPT_SLIDE_3_1",
+    "doc_name": "RBI_Presentation_KYC_Master_Directions_AML.pptx",
+    "page_or_slide": 3,
+    "element_type": "text",
+    "coordinates": null,
+    "content": "Regulatory Table: Customer Due Diligence (CDD) & Video Customer Identification Process (V-CIP)."
+  },
+  {
+    "element_id": "KYC_PPT_SLIDE_3_2",
+    "doc_name": "RBI_Presentation_KYC_Master_Directions_AML.pptx",
+    "page_or_slide": 3,
+    "element_type": "table",
+    "coordinates": null,
+    "content": "| Risk Category | Periodic Updation Frequency | Examples of Customer Profile | Enhanced Due Diligence (EDD) |\n| --- | --- | --- | --- |\n| High Risk | Every 2 Years | Politically Exposed Persons (PEPs), Non-residents, Trusts | Mandatory Senior Management Approval |\n| Medium Risk | Every 8 Years | Sole proprietorships, small firms, salaried above threshold | Standard verification |\n| Low Risk | Every 10 Years | Salaried employees, government pensioners, basic savings accounts | Simplified documentation |"
+  },
+  {
+    "element_id": "RBI_Presentation_Monetary_Policy_Framework_2024_SLIDE_2_GS_003_IMG01",
+    "doc_name": "RBI_Presentation_Monetary_Policy_Framework_2024.pptx",
+    "page_or_slide": 2,
+    "element_type": "image",
+    "coordinates": null,
+    "content": "RBI Policy Corridor Structure. Bar chart showing MSF at 6.8%, Repo Rate at 6.5%, Standing Deposit Facility (SDF) at 6.2%, and Cash Reserve Ratio (CRR) at 4.5%. The chart title specifies a policy corridor of 50 basis points."
+  },
+  {
+    "element_id": "RBI_Presentation_Scale_Based_Regulation_NBFCs_SLIDE_2_GS_006_IMG01",
+    "doc_name": "RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx",
+    "page_or_slide": 2,
+    "element_type": "image",
+    "coordinates": null,
+    "content": "NBFC Asset Threshold Distribution. Pie chart showing Base Layer (assets below 1,000 crore) at 40%, Middle Layer (assets of 1,000 crore or more) at 45%, and Upper Layer (Top Tier) at 15%."
+  },
+  {
+    "element_id": "RBI_Presentation_Basel_III_Capital_Regulations_SLIDE_2_GS_009_IMG01",
+    "doc_name": "RBI_Presentation_Basel_III_Capital_Regulations.pptx",
+    "page_or_slide": 2,
+    "element_type": "image",
+    "coordinates": null,
+    "content": "RBI Capital Ratio Minimums as a percentage of Risk Weighted Assets (RWA). Minimum CET1 is 5.5%, Tier 1 Capital is 7%, Total Capital Ratio (CRAR) is 9%, and CRAR plus Capital Conservation Buffer (CCB) is 11.5%."
+  },
+  {
+    "element_id": "RBI_Presentation_Digital_Lending_Guidelines_SLIDE_2_GS_013_IMG01",
+    "doc_name": "RBI_Presentation_Digital_Lending_Guidelines.pptx",
+    "page_or_slide": 2,
+    "element_type": "image",
+    "coordinates": null,
+    "content": "Digital Lending Regulatory Workflow. Four stages: 1. Regulated Entity (RE) Borrower Underwriting: the regulated entity assesses credit. 2. KFS Issuance and APR: borrower consents to the all-inclusive rate. 3. Direct Bank Disbursal: direct credit without a pool account. 4. Direct Account Repayment: direct debit to the RE loan account."
+  },
+  {
+    "element_id": "RBI_Presentation_Central_Bank_Digital_Currency_SLIDE_2_GS_016_IMG01",
+    "doc_name": "RBI_Presentation_Central_Bank_Digital_Currency.pptx",
+    "page_or_slide": 2,
+    "element_type": "image",
+    "coordinates": null,
+    "content": "CBDC Operational Stakeholders. Pie chart showing four stakeholders, each representing 25%: RBI (Issuer), Banks (Distributors), Merchants (Acquirers), and Users (End Customers)."
+  },
+  {
+    "element_id": "RBI_Presentation_Green_Deposits_Climate_Risk_SLIDE_2_GS_019_IMG01",
+    "doc_name": "RBI_Presentation_Green_Deposits_Climate_Risk.pptx",
+    "page_or_slide": 2,
+    "element_type": "image",
+    "coordinates": null,
+    "content": "Indicative Green Deposit Allocation Limits. Renewable Energy 40%, Clean Transport 25%, Green Buildings 20%, and Water/Waste 15%."
+  },
+  {
+    "element_id": "RBI_Presentation_Cyber_Security_Framework_Banks_SLIDE_2_GS_022_IMG01",
+    "doc_name": "RBI_Presentation_Cyber_Security_Framework_Banks.pptx",
+    "page_or_slide": 2,
+    "element_type": "image",
+    "coordinates": null,
+    "content": "Incident Response and Reporting Timeline. Detection and Triage within 0–2 hours; RBI Notification within 2–6 hours to submit a preliminary cyber report to CSITEG; Containment and Forensics within 6–24 hours; Post-Incident Root Cause Analysis within 7 days."
+  },
+  {
+    "element_id": "RBI_Presentation_Priority_Sector_Lending_Targets_SLIDE_2_GS_026_IMG01",
+    "doc_name": "RBI_Presentation_Priority_Sector_Lending_Targets.pptx",
+    "page_or_slide": 2,
+    "element_type": "image",
+    "coordinates": null,
+    "content": "Priority Sector Lending (PSL) Sub-Targets as a percentage of Adjusted Net Bank Credit (ANBC). Total PSL 40%, Agriculture 18%, Weaker Sections 12%, SMF Farmers 10%, and Micro Enterprises 7.5%."
+  },
+  {
+    "element_id": "RBI_Presentation_KYC_Master_Directions_AML_SLIDE_2_GS_029_IMG01",
+    "doc_name": "RBI_Presentation_KYC_Master_Directions_AML.pptx",
+    "page_or_slide": 2,
+    "element_type": "image",
+    "coordinates": null,
+    "content": "KYC Periodic Updation Cycle. High Risk customers every 2 years, Medium Risk customers every 8 years, and Low Risk customers every 10 years."
+  },
+  {
+    "element_id": "RBI_Presentation_Payment_Vision_2025_Settlement_SLIDE_2_GS_032_IMG01",
+    "doc_name": "RBI_Presentation_Payment_Vision_2025_Settlement.pptx",
+    "page_or_slide": 2,
+    "element_type": "image",
+    "coordinates": null,
+    "content": "Payment Vision 2025 Core Targets. Digital Transaction Volume target of 3 times, Point of Sale (PoS) Infrastructure target of 25 million, and Cheque Share target of 0.5%."
   }
 ]

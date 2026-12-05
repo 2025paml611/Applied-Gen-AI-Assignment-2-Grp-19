@@ -1,500 +1,387 @@
 [
-    {
-        "id": "GS_001",
-        "modality": "text",
-        "question": "What is the statutory headline inflation target prescribed for the Monetary Policy Committee under the amended RBI Act, 1934?",
-        "ground_truth_answer": "The statutory inflation target is 4.0% headline Consumer Price Index (CPI) combined inflation, with a tolerance band of +/- 2% (2.0% to 6.0%).",
-        "source_doc": "RBI_Presentation_Monetary_Policy_Framework_2024.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "4.0%",
-            "cpi",
-            "tolerance band",
-            "2%",
-            "6%"
-        ]
-    },
-    {
-        "id": "GS_002",
-        "modality": "table",
-        "question": "What is the spread of the Marginal Standing Facility (MSF) and Standing Deposit Facility (SDF) relative to the Policy Repo Rate?",
-        "ground_truth_answer": "The Marginal Standing Facility (MSF) is set at a spread of +25 bps (6.75%) above the repo rate, while the Standing Deposit Facility (SDF) is at a spread of -25 bps (6.25%) below the repo rate.",
-        "source_doc": "RBI_Presentation_Monetary_Policy_Framework_2024.pptx",
-        "page_or_slide": 3,
-        "expected_keywords": [
-            "msf",
-            "sdf",
-            "+25 bps",
-            "-25 bps",
-            "6.75%",
-            "6.25%"
-        ]
-    },
-    {
-        "id": "GS_003",
-        "modality": "image",
-        "question": "What is the total operational width of the RBI policy corridor and which rates define its upper and lower boundaries?",
-        "ground_truth_answer": "The RBI policy corridor has a total width of 50 basis points (bps), bounded at the upper end by the Marginal Standing Facility (MSF at 6.75%) and at the lower end by the Standing Deposit Facility (SDF at 6.25%).",
-        "source_doc": "RBI_Presentation_Monetary_Policy_Framework_2024.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "50 bps",
-            "corridor",
-            "msf",
-            "sdf",
-            "upper",
-            "lower"
-        ]
-    },
-    {
-        "id": "GS_004",
-        "modality": "text",
-        "question": "Under what condition is the Monetary Policy Committee considered to have failed in meeting its statutory inflation target?",
-        "ground_truth_answer": "Failure occurs if average headline CPI inflation exceeds the 6% upper tolerance limit or falls below the 2% lower tolerance limit for three consecutive quarters.",
-        "source_doc": "RBI_Presentation_Monetary_Policy_Framework_2024.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "three consecutive quarters",
-            "exceeds 6%",
-            "below 2%"
-        ]
-    },
-    {
-        "id": "GS_005",
-        "modality": "table",
-        "question": "Under the Scale Based Regulatory (SBR) framework for NBFCs, what is the asset size threshold separating the Base Layer from the Middle Layer?",
-        "ground_truth_answer": "The asset size threshold separating the Base Layer from the Middle Layer is Rs 1,000 crore. NBFCs with assets below Rs 1,000 crore are Base Layer, and those with assets of Rs 1,000 crore and above are Middle Layer.",
-        "source_doc": "RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx",
-        "page_or_slide": 3,
-        "expected_keywords": [
-            "rs 1,000 crore",
-            "base layer",
-            "middle layer",
-            "threshold"
-        ]
-    },
-    {
-        "id": "GS_006",
-        "modality": "image",
-        "question": "According to the NBFC SBR asset threshold distribution diagram, what percentage of the regulatory spectrum does the Middle Layer represent?",
-        "ground_truth_answer": "The Middle Layer (assets >= Rs 1,000 crore) represents 45.0% of the asset distribution in the regulatory framework.",
-        "source_doc": "RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "45.0%",
-            "middle layer",
-            "distribution"
-        ]
-    },
-    {
-        "id": "GS_007",
-        "modality": "text",
-        "question": "What is the composition and role of the Top Layer (NBFC-TL) in the Scale Based Regulatory architecture?",
-        "ground_truth_answer": "The Top Layer is empty by default and populated only when the RBI perceives substantial increase in systemic risk from specific Upper Layer NBFCs, subjecting them to higher capital surcharges and intensive supervisory review.",
-        "source_doc": "RBI_Presentation_Scale_Based_Regulation_NBFCs.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "empty by default",
-            "systemic risk",
-            "top layer"
-        ]
-    },
-    {
-        "id": "GS_008",
-        "modality": "table",
-        "question": "What is the minimum prescribed Common Equity Tier 1 (CET1) and Total Capital (CRAR) requirement for commercial banks in India under RBI Basel III rules?",
-        "ground_truth_answer": "Under RBI Basel III rules, the minimum Common Equity Tier 1 (CET1) is 5.50% of Risk-Weighted Assets (8.00% including CCB), and the minimum Total Capital (CRAR) is 9.00% (11.50% including the 2.50% CCB).",
-        "source_doc": "RBI_Presentation_Basel_III_Capital_Regulations.pptx",
-        "page_or_slide": 3,
-        "expected_keywords": [
-            "5.50%",
-            "9.00%",
-            "11.50%",
-            "cet1",
-            "crar",
-            "ccb"
-        ]
-    },
-    {
-        "id": "GS_009",
-        "modality": "image",
-        "question": "What does the RBI Capital Ratio Minimums chart illustrate regarding the progression from Minimum CET1 to CRAR with Capital Conservation Buffer?",
-        "ground_truth_answer": "The chart illustrates a progressive capital staircase: Minimum CET1 at 5.5%, Tier 1 at 7.0%, Total CRAR at 9.0%, and Total CRAR + CCB reaching 11.5% of Risk-Weighted Assets.",
-        "source_doc": "RBI_Presentation_Basel_III_Capital_Regulations.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "5.5%",
-            "7.0%",
-            "9.0%",
-            "11.5%",
-            "progression",
-            "ccb"
-        ]
-    },
-    {
-        "id": "GS_010",
-        "modality": "text",
-        "question": "What is the Capital Conservation Buffer (CCB) requirement under RBI Basel III guidelines and what capital instruments must constitute it?",
-        "ground_truth_answer": "The Capital Conservation Buffer (CCB) is set at 2.50% of Risk-Weighted Assets and must be composed entirely of Common Equity Tier 1 (CET1) capital.",
-        "source_doc": "RBI_Presentation_Basel_III_Capital_Regulations.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "2.50%",
-            "common equity tier 1",
-            "cet1",
-            "capital conservation buffer"
-        ]
-    },
-    {
-        "id": "GS_011",
-        "modality": "text",
-        "question": "Under the RBI Digital Lending directions, are Lending Service Providers (LSPs) or FinTechs permitted to use pool or pass-through accounts for loan disbursals?",
-        "ground_truth_answer": "No. Pass-through and pool accounts are strictly prohibited. All loan disbursals and repayments must execute directly between the bank account of the borrower and the regulated entity without any third-party intermediary pool account.",
-        "source_doc": "RBI_Presentation_Digital_Lending_Guidelines.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "strictly prohibited",
-            "pass-through",
-            "pool account",
-            "direct"
-        ]
-    },
-    {
-        "id": "GS_012",
-        "modality": "table",
-        "question": "What is the regulatory cap imposed by RBI on Default Loss Guarantee (DLG) arrangements in digital lending?",
-        "ground_truth_answer": "The regulatory cap on Default Loss Guarantee (DLG) / First Loss Default Guarantee (FLDG) arrangements is strictly capped at a maximum of 5.0% of the total loan portfolio backed by such arrangements.",
-        "source_doc": "RBI_Presentation_Digital_Lending_Guidelines.pptx",
-        "page_or_slide": 3,
-        "expected_keywords": [
-            "5%",
-            "5.0%",
-            "default loss guarantee",
-            "dlg",
-            "portfolio"
-        ]
-    },
-    {
-        "id": "GS_013",
-        "modality": "image",
-        "question": "Outline the 4 sequential steps in the Digital Lending Regulatory Workflow diagram.",
-        "ground_truth_answer": "The 4 steps are: 1. RE Borrower Underwriting (credit assessment), 2. KFS Issuance & APR disclosure (all-inclusive rate consent), 3. Direct Bank Disbursal (no pool accounts), and 4. Direct Account Repayment (direct debit to RE loan account).",
-        "source_doc": "RBI_Presentation_Digital_Lending_Guidelines.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "re borrower underwriting",
-            "kfs issuance",
-            "direct bank disbursal",
-            "direct account repayment"
-        ]
-    },
-    {
-        "id": "GS_014",
-        "modality": "text",
-        "question": "What is a Key Fact Statement (KFS) in digital lending and what critical rate must it disclose?",
-        "ground_truth_answer": "A Key Fact Statement (KFS) is a standardized disclosure document that must be provided to the borrower prior to loan agreement execution, disclosing the all-inclusive Annual Percentage Rate (APR), recovery mechanisms, and cooling-off details.",
-        "source_doc": "RBI_Presentation_Digital_Lending_Guidelines.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "key fact statement",
-            "kfs",
-            "apr",
-            "annual percentage rate"
-        ]
-    },
-    {
-        "id": "GS_015",
-        "modality": "table",
-        "question": "How does Retail CBDC (e₹-R) differ from UPI in terms of issuer, liability, and how money is held?",
-        "ground_truth_answer": "Retail CBDC is sovereign digital currency issued directly by the RBI and represents a direct liability of the central bank. UPI transfers money between bank accounts and represents commercial bank deposit liability.",
-        "source_doc": "RBI_FAQ_038_Digital_Rupee_eRupee_Retail_CBDC.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "digital currency",
-            "RBI",
-            "direct liability",
-            "central bank",
-            "commercial bank deposit",
-            "bank accounts"
-        ]
-    },
-    {
-        "id": "GS_016",
-        "modality": "image",
-        "question": "According to the CBDC Operational Stakeholders architecture, what are the four balanced stakeholder groups?",
-        "ground_truth_answer": "The four balanced stakeholder groups (each holding a 25% share) are: 1. RBI (Issuer), 2. Banks (Distributors), 3. Merchants (Acquirers), and 4. Users (End Customers).",
-        "source_doc": "RBI_Presentation_Central_Bank_Digital_Currency.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "rbi (issuer)",
-            "banks (distributors)",
-            "merchants",
-            "users",
-            "25%"
-        ]
-    },
-    {
-        "id": "GS_017",
-        "modality": "text",
-        "question": "Why is the Central Bank Digital Currency (Digital Rupee) designed to be non-interest bearing?",
-        "ground_truth_answer": "The Digital Rupee is non-interest bearing to prevent bank disintermediation, ensuring commercial bank retail deposits are not destabilized by mass migrations into central bank tokens.",
-        "source_doc": "RBI_Presentation_Central_Bank_Digital_Currency.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "non-interest bearing",
-            "disintermediation",
-            "commercial bank deposits"
-        ]
-    },
-    {
-        "id": "GS_018",
-        "modality": "table",
-        "question": "Which energy sub-sectors are strictly on the exclusion list under the RBI Framework for Acceptance of Green Deposits?",
-        "ground_truth_answer": "Fossil fuel extraction and refining, and nuclear power generation facilities are strictly prohibited under the green deposit exclusion list.",
-        "source_doc": "RBI_Presentation_Green_Deposits_Climate_Risk.pptx",
-        "page_or_slide": 3,
-        "expected_keywords": [
-            "fossil fuel extraction",
-            "nuclear power",
-            "exclusion list"
-        ]
-    },
-    {
-        "id": "GS_019",
-        "modality": "image",
-        "question": "What is the indicative allocation percentage earmarked for Renewable Energy in the Green Deposit Allocation chart?",
-        "ground_truth_answer": "Renewable Energy is allocated 40% of the total green deposit proceeds in the allocation framework.",
-        "source_doc": "RBI_Presentation_Green_Deposits_Climate_Risk.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "40%",
-            "renewable energy",
-            "allocation"
-        ]
-    },
-    {
-        "id": "GS_020",
-        "modality": "text",
-        "question": "What external verification and reporting requirements are specified for green deposit proceeds?",
-        "ground_truth_answer": "The presentation specifies independent third-party allocation audits, mandatory annual impact reports, and annual external assurance reviews.",
-        "source_doc": "RBI_Presentation_Green_Deposits_Climate_Risk.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "independent third-party",
-            "allocation audit",
-            "annual impact report",
-            "external assurance review"
-        ]
-    },
-    {
-        "id": "GS_021",
-        "modality": "table",
-        "question": "Within what mandatory timeframe must a commercial bank report a detected cyber security incident to the RBI CSITEG?",
-        "ground_truth_answer": "Any cyber security incident must be reported to RBI CSITEG within 2 to 6 hours of incident detection.",
-        "source_doc": "RBI_Presentation_Cyber_Security_Framework_Banks.pptx",
-        "page_or_slide": 3,
-        "expected_keywords": [
-            "2 to 6 hours",
-            "csiteg",
-            "cyber incident",
-            "detection"
-        ]
-    },
-    {
-        "id": "GS_022",
-        "modality": "image",
-        "question": "In the Cyber Incident Response Timeline diagram, what must be submitted within 7 days post-incident?",
-        "ground_truth_answer": "A comprehensive post-incident Root Cause Analysis (RCA) report must be finalized and submitted within 7 days.",
-        "source_doc": "RBI_Presentation_Cyber_Security_Framework_Banks.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "root cause analysis",
-            "rca",
-            "7 days"
-        ]
-    },
-    {
-        "id": "GS_023",
-        "modality": "text",
-        "question": "What is the operational requirement for Cyber Security Operations Centres (C-SOC) in commercial banks?",
-        "ground_truth_answer": "Banks must maintain a dedicated Cyber Security Operations Centre (C-SOC) that operates 24x7x365 with continuous real-time threat monitoring and incident response capabilities.",
-        "source_doc": "RBI_Presentation_Cyber_Security_Framework_Banks.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "24x7x365",
-            "c-soc",
-            "continuous monitoring"
-        ]
-    },
-    {
-        "id": "GS_024",
-        "modality": "table",
-        "question": "What is the overall Priority Sector Lending (PSL) target for domestic commercial banks as a percentage of Adjusted Net Bank Credit (ANBC)?",
-        "ground_truth_answer": "The overall Priority Sector Lending (PSL) target for domestic commercial banks is 40.0% of Adjusted Net Bank Credit (ANBC) or Credit Equivalent of Off-Balance Sheet Exposure (CEOBE).",
-        "source_doc": "RBI_Presentation_Priority_Sector_Lending_Targets.pptx",
-        "page_or_slide": 3,
-        "expected_keywords": [
-            "40.0%",
-            "anbc",
-            "priority sector lending",
-            "psl"
-        ]
-    },
-    {
-        "id": "GS_025",
-        "modality": "table",
-        "question": "What are the specific PSL sub-targets for Agriculture, Small and Marginal Farmers (SMF), and Weaker Sections for domestic commercial banks?",
-        "ground_truth_answer": "For domestic commercial banks, the sub-targets are: 18.0% of ANBC for Agriculture (of which 10.0% is for Small & Marginal Farmers), and 12.0% of ANBC for Weaker Sections.",
-        "source_doc": "RBI_Presentation_Priority_Sector_Lending_Targets.pptx",
-        "page_or_slide": 3,
-        "expected_keywords": [
-            "18.0%",
-            "10.0%",
-            "12.0%",
-            "agriculture",
-            "smf",
-            "weaker sections"
-        ]
-    },
-    {
-        "id": "GS_026",
-        "modality": "image",
-        "question": "According to the PSL Sub-Targets chart, what is the sub-target percentage allocated to Micro Enterprises?",
-        "ground_truth_answer": "The PSL sub-target for Micro Enterprises is 7.5% of Adjusted Net Bank Credit (ANBC).",
-        "source_doc": "RBI_Presentation_Priority_Sector_Lending_Targets.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "7.5%",
-            "micro enterprises",
-            "anbc"
-        ]
-    },
-    {
-        "id": "GS_027",
-        "modality": "text",
-        "question": "What are Priority Sector Lending Certificates (PSLC) and how do commercial banks trade them?",
-        "ground_truth_answer": "PSLCs are tradable financial instruments that allow banks with surplus priority sector lending achievements to sell certificates to banks with shortfalls via the RBI e-Kuber trading platform without credit risk transfer.",
-        "source_doc": "RBI_Presentation_Priority_Sector_Lending_Targets.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "pslc",
-            "e-kuber",
-            "certificates",
-            "trading",
-            "surplus"
-        ]
-    },
-    {
-        "id": "GS_028",
-        "modality": "table",
-        "question": "What is the mandatory KYC periodic updation cycle for High-risk, Medium-risk, and Low-risk customers under RBI Master Directions?",
-        "ground_truth_answer": "KYC periodic updation must be carried out at least once every 2 years for High-risk customers, every 8 years for Medium-risk customers, and every 10 years for Low-risk customers.",
-        "source_doc": "RBI_Presentation_KYC_Master_Directions_AML.pptx",
-        "page_or_slide": 3,
-        "expected_keywords": [
-            "2 years",
-            "8 years",
-            "10 years",
-            "high risk",
-            "medium risk",
-            "low risk"
-        ]
-    },
-    {
-        "id": "GS_029",
-        "modality": "image",
-        "question": "In the KYC Periodic Updation Cycle diagram, which customer risk category requires the shortest review interval of 2 years?",
-        "ground_truth_answer": "High-risk customers (including Politically Exposed Persons and high-net-worth accounts) require the shortest review interval of 2 years.",
-        "source_doc": "RBI_Presentation_KYC_Master_Directions_AML.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "high risk",
-            "2 years",
-            "pep"
-        ]
-    },
-    {
-        "id": "GS_030",
-        "modality": "text",
-        "question": "What is the Video Customer Identification Process (V-CIP) and what verification checks does it require under RBI KYC rules?",
-        "ground_truth_answer": "V-CIP is a remote video-based customer onboarding method requiring live facial liveness check, geo-tagging confirmation that the customer is physically inside India, and official validation with UIDAI or DigiLocker.",
-        "source_doc": "RBI_Presentation_KYC_Master_Directions_AML.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "v-cip",
-            "liveness check",
-            "geo-tagging",
-            "india",
-            "uidai"
-        ]
-    },
-    {
-        "id": "GS_031",
-        "modality": "table",
-        "question": "What are the core quantitative targets set in Payment Vision 2025 for Point of Sale (PoS) terminals and cheque volume share?",
-        "ground_truth_answer": "Payment Vision 2025 targets expanding card acceptance PoS terminals from 60 lakh to over 2.5 crore points, while reducing the share of cheques to less than 0.5% of total retail payment transactions.",
-        "source_doc": "RBI_Presentation_Payment_Vision_2025_Settlement.pptx",
-        "page_or_slide": 3,
-        "expected_keywords": [
-            "2.5 crore",
-            "pos terminals",
-            "< 0.5%",
-            "cheque volume"
-        ]
-    },
-    {
-        "id": "GS_032",
-        "modality": "image",
-        "question": "What transaction volume growth target is depicted for digital payments in the Payment Vision 2025 core goals chart?",
-        "ground_truth_answer": "The chart depicts a 3x transaction volume growth target for digital payments, expanding to over 12,000 crore transactions.",
-        "source_doc": "RBI_Presentation_Payment_Vision_2025_Settlement.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "3x",
-            "growth",
-            "12,000 crore",
-            "digital payments"
-        ]
-    },
-    {
-        "id": "GS_033",
-        "modality": "text",
-        "question": "What are the 4Es representing the core theme of RBI Payment Vision 2025?",
-        "ground_truth_answer": "The 4Es represent: E-payments for Everyone, Everywhere, Everytime.",
-        "source_doc": "RBI_Presentation_Payment_Vision_2025_Settlement.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "everyone",
-            "everywhere",
-            "everytime",
-            "4es"
-        ]
-    },
-    {
-        "id": "GS_034",
-        "modality": "text",
-        "question": "What are the four strategic pillars underpinning the RBI Payment Vision 2025 roadmap?",
-        "ground_truth_answer": "The four strategic pillars are Integrity, Inclusion, Innovation, and Institutionalisation.",
-        "source_doc": "RBI_Presentation_Payment_Vision_2025_Settlement.pptx",
-        "page_or_slide": 2,
-        "expected_keywords": [
-            "integrity",
-            "inclusion",
-            "innovation",
-            "institutionalisation"
-        ]
-    },
-    {
-        "id": "GS_035",
-        "modality": "table",
-        "question": "What is the target corridor fee for cross-border remittances under Payment Vision 2025?",
-        "ground_truth_answer": "Payment Vision 2025 targets reducing cross-border remittance corridor fees to less than 3.0% (down from a baseline average of 5.5%).",
-        "source_doc": "RBI_Presentation_Payment_Vision_2025_Settlement.pptx",
-        "page_or_slide": 3,
-        "expected_keywords": [
-            "< 3.0%",
-            "cross-border remittance",
-            "fee"
-        ]
-    }
+  {
+    "id": "GS_PUB_001",
+    "modality": "text",
+    "category": "normal",
+    "question": "What information must a digital lending service provider show to let a borrower compare matching loan offers?",
+    "ground_truth_answer": "The digital view must show each regulated entity's name, the loan amount and tenor, APR, monthly repayment obligation, applicable penal charges, and a link to that entity's Key Fact Statement.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve%20Bank%20of%20India%20%28Digital%20Lending%29%20Directions%2C%202025.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf", "page_or_slide": 7},
+    "source_doc": "2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf",
+    "page_or_slide": 7,
+    "expected_keywords": ["digital view", "loan offers", "regulated entity", "APR", "monthly repayment", "Key Fact Statement"]
+  },
+  {
+    "id": "GS_PUB_002",
+    "modality": "text",
+    "category": "normal",
+    "question": "Which borrower details must a regulated entity obtain at a minimum to assess creditworthiness before granting a digital loan?",
+    "ground_truth_answer": "At a minimum, the regulated entity must obtain the borrower's age, occupation, and income details and keep them on record for audit.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve%20Bank%20of%20India%20%28Digital%20Lending%29%20Directions%2C%202025.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf", "page_or_slide": 7},
+    "source_doc": "2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf",
+    "page_or_slide": 7,
+    "expected_keywords": ["creditworthiness", "age", "occupation", "income", "audit"]
+  },
+  {
+    "id": "GS_PUB_003",
+    "modality": "text",
+    "category": "normal",
+    "question": "What disclosure must a regulated entity provide to a borrower under the RBI Digital Lending Directions?",
+    "ground_truth_answer": "The regulated entity must provide a Key Fact Statement (KFS) in accordance with the RBI instructions for Key Facts Statements for Loans and Advances.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve%20Bank%20of%20India%20%28Digital%20Lending%29%20Directions%2C%202025.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf", "page_or_slide": 8},
+    "source_doc": "2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf",
+    "page_or_slide": 8,
+    "expected_keywords": ["disclosures to borrowers", "Key Fact Statement", "KFS", "regulated entity"]
+  },
+  {
+    "id": "GS_PUB_004",
+    "modality": "text",
+    "category": "normal",
+    "question": "How must the regulated entity deliver the signed loan documents after a digital loan transaction?",
+    "ground_truth_answer": "Digitally signed documents, including the KFS, loan-product summary, sanction letter, terms and conditions, account statements, and relevant privacy policies, must automatically flow to the borrower’s registered and verified email or SMS upon execution.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve%20Bank%20of%20India%20%28Digital%20Lending%29%20Directions%2C%202025.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf", "page_or_slide": 8},
+    "source_doc": "2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf",
+    "page_or_slide": 8,
+    "expected_keywords": ["digitally signed", "borrower", "registered", "verified email", "SMS", "execution"]
+  },
+  {
+    "id": "GS_PUB_005",
+    "modality": "text",
+    "category": "normal",
+    "question": "By when must a monthly disclosure for a given month be provided under the Digital Lending Directions?",
+    "ground_truth_answer": "The disclosure must be provided no later than seven working days after the conclusion of that month.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve%20Bank%20of%20India%20%28Digital%20Lending%29%20Directions%2C%202025.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf", "page_or_slide": 19},
+    "source_doc": "2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf",
+    "page_or_slide": 19,
+    "expected_keywords": ["monthly", "disclosure", "seven", "working days", "conclusion"]
+  },
+  {
+    "id": "GS_PUB_006",
+    "modality": "text",
+    "category": "normal",
+    "question": "Where must an NBFC-P2P store and process data about its activities and participants?",
+    "ground_truth_answer": "The data must be stored and processed on hardware located within India.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-02-27_Circular_DNBR.%28PD%29.090-03.10.124-2017-18_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Peer%20to%20Peer%20Lending%20Platform%20%28Reserve%20Bank%29%20Directions%2C%202017%20%28Updated%20as%20on%2027-02-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf", "page_or_slide": 6},
+    "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf",
+    "page_or_slide": 6,
+    "expected_keywords": ["NBFC-P2P", "store", "process", "data", "hardware", "India"]
+  },
+  {
+    "id": "GS_PUB_007",
+    "modality": "text",
+    "category": "normal",
+    "question": "What borrower assessment must an NBFC-P2P perform, and to whom must it disclose the result?",
+    "ground_truth_answer": "It must undertake credit assessment and risk profiling of borrowers and disclose that assessment to prospective lenders.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-02-27_Circular_DNBR.%28PD%29.090-03.10.124-2017-18_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Peer%20to%20Peer%20Lending%20Platform%20%28Reserve%20Bank%29%20Directions%2C%202017%20%28Updated%20as%20on%2027-02-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf", "page_or_slide": 6},
+    "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf",
+    "page_or_slide": 6,
+    "expected_keywords": ["credit assessment", "risk profiling", "borrowers", "prospective lenders"]
+  },
+  {
+    "id": "GS_PUB_008",
+    "modality": "text",
+    "category": "normal",
+    "question": "May an NBFC-P2P use one lender’s funds to replace another lender’s funds?",
+    "ground_truth_answer": "No. An NBFC-P2P must not use a lender’s funds to replace the funds of any other lender.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-02-27_Circular_DNBR.%28PD%29.090-03.10.124-2017-18_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Peer%20to%20Peer%20Lending%20Platform%20%28Reserve%20Bank%29%20Directions%2C%202017%20%28Updated%20as%20on%2027-02-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf", "page_or_slide": 6},
+    "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf",
+    "page_or_slide": 6,
+    "expected_keywords": ["lender's funds", "replacement", "other lenders"]
+  },
+  {
+    "id": "GS_PUB_009",
+    "modality": "text",
+    "category": "normal",
+    "question": "What is the maximum leverage ratio an NBFC-P2P may maintain?",
+    "ground_truth_answer": "The leverage ratio must not exceed 2.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-02-27_Circular_DNBR.%28PD%29.090-03.10.124-2017-18_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Peer%20to%20Peer%20Lending%20Platform%20%28Reserve%20Bank%29%20Directions%2C%202017%20%28Updated%20as%20on%2027-02-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf", "page_or_slide": 6},
+    "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf",
+    "page_or_slide": 6,
+    "expected_keywords": ["NBFC-P2P", "leverage ratio", "not exceeding 2"]
+  },
+  {
+    "id": "GS_PUB_010",
+    "modality": "text",
+    "category": "normal",
+    "question": "What is the aggregate cap on a lender’s exposure to all borrowers across P2P platforms?",
+    "ground_truth_answer": "The aggregate exposure is capped at Rs. 50,00,000 across all P2P platforms, subject to consistency with the lender’s net worth. If lending exceeds Rs. 10,00,000, the lender must provide a practicing Chartered Accountant’s certificate of minimum net worth of Rs. 50,00,000.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-02-27_Circular_DNBR.%28PD%29.090-03.10.124-2017-18_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Peer%20to%20Peer%20Lending%20Platform%20%28Reserve%20Bank%29%20Directions%2C%202017%20%28Updated%20as%20on%2027-02-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf", "page_or_slide": 6},
+    "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf",
+    "page_or_slide": 6,
+    "expected_keywords": ["aggregate exposure", "lender", "Rs.50,00,000", "P2P platforms", "net-worth"]
+  },
+  {
+    "id": "GS_PUB_011",
+    "modality": "text",
+    "category": "normal",
+    "question": "What is the maximum aggregate amount a borrower may owe across P2P platforms at one time?",
+    "ground_truth_answer": "The aggregate loans taken by a borrower across all P2P platforms are capped at Rs. 10,00,000 at any point in time.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-02-27_Circular_DNBR.%28PD%29.090-03.10.124-2017-18_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Peer%20to%20Peer%20Lending%20Platform%20%28Reserve%20Bank%29%20Directions%2C%202017%20%28Updated%20as%20on%2027-02-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf", "page_or_slide": 6},
+    "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf",
+    "page_or_slide": 6,
+    "expected_keywords": ["aggregate loans", "borrower", "Rs.10,00,000", "P2P"]
+  },
+  {
+    "id": "GS_PUB_012",
+    "modality": "text",
+    "category": "normal",
+    "question": "What is the limit on one lender’s exposure to the same borrower across P2P platforms?",
+    "ground_truth_answer": "A single lender’s exposure to the same borrower across all P2P platforms must not exceed Rs. 50,000.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-02-27_Circular_DNBR.%28PD%29.090-03.10.124-2017-18_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Peer%20to%20Peer%20Lending%20Platform%20%28Reserve%20Bank%29%20Directions%2C%202017%20%28Updated%20as%20on%2027-02-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf", "page_or_slide": 6},
+    "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf",
+    "page_or_slide": 6,
+    "expected_keywords": ["single lender", "same borrower", "Rs.50,000", "P2P"]
+  },
+  {
+    "id": "GS_PUB_013",
+    "modality": "text",
+    "category": "normal",
+    "question": "What is the maximum maturity period for loans facilitated by an NBFC-P2P?",
+    "ground_truth_answer": "The maturity of a loan must not exceed 36 months.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-02-27_Circular_DNBR.%28PD%29.090-03.10.124-2017-18_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Peer%20to%20Peer%20Lending%20Platform%20%28Reserve%20Bank%29%20Directions%2C%202017%20%28Updated%20as%20on%2027-02-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf", "page_or_slide": 6},
+    "source_doc": "2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf",
+    "page_or_slide": 6,
+    "expected_keywords": ["maturity", "loans", "36 months"]
+  },
+  {
+    "id": "GS_PUB_014",
+    "modality": "text",
+    "category": "normal",
+    "question": "What statement must a card issuer provide with a credit-card application?",
+    "ground_truth_answer": "The card issuer must provide a one-page Key Fact Statement with the application, covering important aspects such as the interest rate and charges.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2024/2024-03-07_Circular_DoR.AUT.REC.No.27-24.01.041-2022-23_Master%20Direction%20-%20Credit%20Card%20and%20Debit%20Card%20-%20Issuance%20and%20Conduct%20Directions%2C%202022%20%28Updated%20as%20on%2007-03-2024%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2024-03-07_Circular_DoR.AUT.REC.No.27-24.01.041-2022-23_Master Direction - Credit Card and Debit Card - Issuance and Conduct Directions, 2022 (Updated as on 07-03-2024).pdf", "page_or_slide": 6},
+    "source_doc": "2024-03-07_Circular_DoR.AUT.REC.No.27-24.01.041-2022-23_Master Direction - Credit Card and Debit Card - Issuance and Conduct Directions, 2022 (Updated as on 07-03-2024).pdf",
+    "page_or_slide": 6,
+    "expected_keywords": ["card issuer", "one-page", "Key Fact Statement", "application", "interest", "charges"]
+  },
+  {
+    "id": "GS_PUB_015",
+    "modality": "text",
+    "category": "normal",
+    "question": "If a credit-card application is rejected, what must the card issuer communicate?",
+    "ground_truth_answer": "The issuer must communicate in writing the specific reason or reasons for rejecting the application.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2024/2024-03-07_Circular_DoR.AUT.REC.No.27-24.01.041-2022-23_Master%20Direction%20-%20Credit%20Card%20and%20Debit%20Card%20-%20Issuance%20and%20Conduct%20Directions%2C%202022%20%28Updated%20as%20on%2007-03-2024%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2024-03-07_Circular_DoR.AUT.REC.No.27-24.01.041-2022-23_Master Direction - Credit Card and Debit Card - Issuance and Conduct Directions, 2022 (Updated as on 07-03-2024).pdf", "page_or_slide": 6},
+    "source_doc": "2024-03-07_Circular_DoR.AUT.REC.No.27-24.01.041-2022-23_Master Direction - Credit Card and Debit Card - Issuance and Conduct Directions, 2022 (Updated as on 07-03-2024).pdf",
+    "page_or_slide": 6,
+    "expected_keywords": ["rejection", "credit card application", "writing", "specific reasons"]
+  },
+  {
+    "id": "GS_PUB_016",
+    "modality": "text",
+    "category": "normal",
+    "question": "On what balance may late-payment fees and other delay charges on a credit card be levied?",
+    "ground_truth_answer": "They may be levied only on the outstanding amount, adjusted for payments, refunds, and reversed transactions when credited, and not on the total amount due.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2024/2024-03-07_Circular_DoR.AUT.REC.No.27-24.01.041-2022-23_Master%20Direction%20-%20Credit%20Card%20and%20Debit%20Card%20-%20Issuance%20and%20Conduct%20Directions%2C%202022%20%28Updated%20as%20on%2007-03-2024%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2024-03-07_Circular_DoR.AUT.REC.No.27-24.01.041-2022-23_Master Direction - Credit Card and Debit Card - Issuance and Conduct Directions, 2022 (Updated as on 07-03-2024).pdf", "page_or_slide": 30},
+    "source_doc": "2024-03-07_Circular_DoR.AUT.REC.No.27-24.01.041-2022-23_Master Direction - Credit Card and Debit Card - Issuance and Conduct Directions, 2022 (Updated as on 07-03-2024).pdf",
+    "page_or_slide": 30,
+    "expected_keywords": ["late payment fee", "outstanding amount", "payments", "refunds", "total amount due"]
+  },
+  {
+    "id": "GS_PUB_017",
+    "modality": "text",
+    "category": "normal",
+    "question": "How much time must an NBFC give a recipient to respond to a fraud-related show-cause notice?",
+    "ground_truth_answer": "A reasonable response period of not less than 21 days must be provided.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2024/2024-07-15_Circular_DOS.CO.FMG.SEC.No.7-23.04.001-2024-25_Master%20Directions%20on%20Fraud%20Risk%20Management%20in%20Non-Banking%20Financial%20Companies%20%28NBFCs%29%20%28including%20Housing%20Finance%20Companies%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2024-07-15_Circular_DOS.CO.FMG.SEC.No.7-23.04.001-2024-25_Master Directions on Fraud Risk Management in Non-Banking Financial Companies (NBFCs) (including Housing Finance Companies).pdf", "page_or_slide": 4},
+    "source_doc": "2024-07-15_Circular_DOS.CO.FMG.SEC.No.7-23.04.001-2024-25_Master Directions on Fraud Risk Management in Non-Banking Financial Companies (NBFCs) (including Housing Finance Companies).pdf",
+    "page_or_slide": 4,
+    "expected_keywords": ["show cause notice", "reasonable time", "not less than 21 days"]
+  },
+  {
+    "id": "GS_PUB_018",
+    "modality": "text",
+    "category": "normal",
+    "question": "How many distinct authentication factors are required for a digital payment transaction under the 2025 directions?",
+    "ground_truth_answer": "At least two distinct factors of authentication are required, unless the transaction is covered by an exemption.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Master-Directions/2025/2025-09-25_Master-Direction_12898_Reserve%20Bank%20of%20India%20%28Authentication%20mechanisms%20for%20digital%20payment%20transactions%29%20Directions%2C%202025.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-09-25_Master-Direction_12898_Reserve Bank of India (Authentication mechanisms for digital payment transactions) Directions, 2025.pdf", "page_or_slide": 4},
+    "source_doc": "2025-09-25_Master-Direction_12898_Reserve Bank of India (Authentication mechanisms for digital payment transactions) Directions, 2025.pdf",
+    "page_or_slide": 4,
+    "expected_keywords": ["minimum two", "distinct factors", "authentication", "exemptions"]
+  },
+  {
+    "id": "GS_PUB_019",
+    "modality": "text",
+    "category": "normal",
+    "question": "For a digital payment other than a card-present transaction, what must be true of at least one authentication factor?",
+    "ground_truth_answer": "At least one factor must be dynamically created or proven, with proof of possession unique to that transaction.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Master-Directions/2025/2025-09-25_Master-Direction_12898_Reserve%20Bank%20of%20India%20%28Authentication%20mechanisms%20for%20digital%20payment%20transactions%29%20Directions%2C%202025.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-09-25_Master-Direction_12898_Reserve Bank of India (Authentication mechanisms for digital payment transactions) Directions, 2025.pdf", "page_or_slide": 4},
+    "source_doc": "2025-09-25_Master-Direction_12898_Reserve Bank of India (Authentication mechanisms for digital payment transactions) Directions, 2025.pdf",
+    "page_or_slide": 4,
+    "expected_keywords": ["non-card-present", "dynamic", "factor", "unique to that transaction"]
+  },
+  {
+    "id": "GS_PUB_020",
+    "modality": "text",
+    "category": "normal",
+    "question": "What duration of acute liquidity stress should an HFC's high-quality liquid assets enable it to survive?",
+    "ground_truth_answer": "The High Quality Liquid Assets should enable the HFC to survive an acute liquidity-stress scenario lasting 30 days.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Housing%20Finance%20Company%20%28Reserve%20Bank%29%20Directions%2C%202021%20%28Updated%20as%20on%2005-05-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master Direction - Non-Banking Financial Company - Housing Finance Company (Reserve Bank) Directions, 2021 (Updated as on 05-05-2025).pdf", "page_or_slide": 7},
+    "source_doc": "2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master Direction - Non-Banking Financial Company - Housing Finance Company (Reserve Bank) Directions, 2021 (Updated as on 05-05-2025).pdf",
+    "page_or_slide": 7,
+    "expected_keywords": ["HFC", "High Quality Liquid Asset", "liquidity stress", "30 days"]
+  },
+  {
+    "id": "GS_PUB_021",
+    "modality": "table",
+    "category": "normal",
+    "question": "For UCBs, what is the total priority-sector lending target as a percentage of ANBC or CEOBSE, whichever is higher?",
+    "ground_truth_answer": "The target is 60%.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Master-Directions/2025/2025-03-24_Master-Direction_12799_Master%20Directions%20-%20Reserve%20Bank%20of%20India%20%28Priority%20Sector%20Lending%20%E2%80%93%20Targets%20and%20Classification%29%20Directions%2C%202025%20%28%20Updated%20as%20on%20September%2011%2C%202026%20%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending \u2013 Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf", "page_or_slide": 10},
+    "source_doc": "2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf",
+    "page_or_slide": 10,
+    "expected_keywords": ["UCB", "Total Priority Sector", "60%", "ANBC", "CEOBSE"]
+  },
+  {
+    "id": "GS_PUB_022",
+    "modality": "table",
+    "category": "normal",
+    "question": "What priority-sector sub-target is listed for micro enterprises for UCBs?",
+    "ground_truth_answer": "The micro-enterprises sub-target is 7.5%.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Master-Directions/2025/2025-03-24_Master-Direction_12799_Master%20Directions%20-%20Reserve%20Bank%20of%20India%20%28Priority%20Sector%20Lending%20%E2%80%93%20Targets%20and%20Classification%29%20Directions%2C%202025%20%28%20Updated%20as%20on%20September%2011%2C%202026%20%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending \u2013 Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf", "page_or_slide": 10},
+    "source_doc": "2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf",
+    "page_or_slide": 10,
+    "expected_keywords": ["Micro Enterprises", "7.5%", "UCB"]
+  },
+  {
+    "id": "GS_PUB_023",
+    "modality": "table",
+    "category": "normal",
+    "question": "What priority-sector target for advances to weaker sections is shown for UCBs?",
+    "ground_truth_answer": "The target for advances to weaker sections is 12%.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Master-Directions/2025/2025-03-24_Master-Direction_12799_Master%20Directions%20-%20Reserve%20Bank%20of%20India%20%28Priority%20Sector%20Lending%20%E2%80%93%20Targets%20and%20Classification%29%20Directions%2C%202025%20%28%20Updated%20as%20on%20September%2011%2C%202026%20%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending \u2013 Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf", "page_or_slide": 10},
+    "source_doc": "2025-03-24_Master-Direction_12799_Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 ).pdf",
+    "page_or_slide": 10,
+    "expected_keywords": ["Advances to Weaker Sections", "12%", "UCB"]
+  },
+  {
+    "id": "GS_PUB_024",
+    "modality": "table",
+    "category": "normal",
+    "question": "What minimum liquidity coverage ratio was scheduled for HFCs from December 1, 2021?",
+    "ground_truth_answer": "The scheduled minimum LCR from December 1, 2021 was 50%.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Housing%20Finance%20Company%20%28Reserve%20Bank%29%20Directions%2C%202021%20%28Updated%20as%20on%2005-05-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master Direction - Non-Banking Financial Company - Housing Finance Company (Reserve Bank) Directions, 2021 (Updated as on 05-05-2025).pdf", "page_or_slide": 7},
+    "source_doc": "2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master Direction - Non-Banking Financial Company - Housing Finance Company (Reserve Bank) Directions, 2021 (Updated as on 05-05-2025).pdf",
+    "page_or_slide": 7,
+    "expected_keywords": ["minimum LCR", "December 01, 2021", "50%"]
+  },
+  {
+    "id": "GS_PUB_025",
+    "modality": "table",
+    "category": "normal",
+    "question": "What minimum LCR did the HFC schedule set for December 1, 2023?",
+    "ground_truth_answer": "The scheduled minimum LCR from December 1, 2023 was 70%.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Housing%20Finance%20Company%20%28Reserve%20Bank%29%20Directions%2C%202021%20%28Updated%20as%20on%2005-05-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master Direction - Non-Banking Financial Company - Housing Finance Company (Reserve Bank) Directions, 2021 (Updated as on 05-05-2025).pdf", "page_or_slide": 7},
+    "source_doc": "2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master Direction - Non-Banking Financial Company - Housing Finance Company (Reserve Bank) Directions, 2021 (Updated as on 05-05-2025).pdf",
+    "page_or_slide": 7,
+    "expected_keywords": ["minimum LCR", "December 01, 2023", "70%"]
+  },
+  {
+    "id": "GS_PUB_026",
+    "modality": "table",
+    "category": "normal",
+    "question": "What minimum LCR did the HFC schedule set for December 1, 2025?",
+    "ground_truth_answer": "The scheduled minimum LCR from December 1, 2025 was 100%.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2025/2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master%20Direction%20-%20Non-Banking%20Financial%20Company%20-%20Housing%20Finance%20Company%20%28Reserve%20Bank%29%20Directions%2C%202021%20%28Updated%20as%20on%2005-05-2025%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master Direction - Non-Banking Financial Company - Housing Finance Company (Reserve Bank) Directions, 2021 (Updated as on 05-05-2025).pdf", "page_or_slide": 7},
+    "source_doc": "2025-05-05_Circular_DOR.FIN.HFC.CC.No.120-03.10.136-2020-21_Master Direction - Non-Banking Financial Company - Housing Finance Company (Reserve Bank) Directions, 2021 (Updated as on 05-05-2025).pdf",
+    "page_or_slide": 7,
+    "expected_keywords": ["minimum LCR", "December 01, 2025", "100%"]
+  },
+  {
+    "id": "GS_PUB_027",
+    "modality": "table",
+    "category": "normal",
+    "question": "What risk weight does the Local Area Bank capital-adequacy table assign to consumer credit, excluding the listed loan categories?",
+    "ground_truth_answer": "The table assigns a 125% risk weight to consumer credit, excluding housing, education, vehicle, and gold-secured loans.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2024/2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master%20Direction%20-%20Prudential%20Norms%20on%20Capital%20Adequacy%20for%20Local%20Area%20Banks%20%28Directions%29%2C%202021%20%28Updated%20as%20on%2008-04-2024%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master Direction - Prudential Norms on Capital Adequacy for Local Area Banks (Directions), 2021 (Updated as on 08-04-2024).pdf", "page_or_slide": 42},
+    "source_doc": "2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master Direction - Prudential Norms on Capital Adequacy for Local Area Banks (Directions), 2021 (Updated as on 08-04-2024).pdf",
+    "page_or_slide": 42,
+    "expected_keywords": ["consumer credit", "125", "risk weight"]
+  },
+  {
+    "id": "GS_PUB_028",
+    "modality": "table",
+    "category": "normal",
+    "question": "What risk weight is listed for credit-card receivables for Local Area Banks?",
+    "ground_truth_answer": "The table lists a 125% risk weight for credit-card receivables.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2024/2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master%20Direction%20-%20Prudential%20Norms%20on%20Capital%20Adequacy%20for%20Local%20Area%20Banks%20%28Directions%29%2C%202021%20%28Updated%20as%20on%2008-04-2024%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master Direction - Prudential Norms on Capital Adequacy for Local Area Banks (Directions), 2021 (Updated as on 08-04-2024).pdf", "page_or_slide": 42},
+    "source_doc": "2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master Direction - Prudential Norms on Capital Adequacy for Local Area Banks (Directions), 2021 (Updated as on 08-04-2024).pdf",
+    "page_or_slide": 42,
+    "expected_keywords": ["credit card receivables", "125", "risk weight"]
+  },
+  {
+    "id": "GS_PUB_029",
+    "modality": "table",
+    "category": "normal",
+    "question": "What risk weight is assigned to educational loans in the Local Area Bank table?",
+    "ground_truth_answer": "Educational loans have a 100% risk weight in the table.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2024/2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master%20Direction%20-%20Prudential%20Norms%20on%20Capital%20Adequacy%20for%20Local%20Area%20Banks%20%28Directions%29%2C%202021%20%28Updated%20as%20on%2008-04-2024%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master Direction - Prudential Norms on Capital Adequacy for Local Area Banks (Directions), 2021 (Updated as on 08-04-2024).pdf", "page_or_slide": 42},
+    "source_doc": "2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master Direction - Prudential Norms on Capital Adequacy for Local Area Banks (Directions), 2021 (Updated as on 08-04-2024).pdf",
+    "page_or_slide": 42,
+    "expected_keywords": ["educational loans", "100", "risk weight"]
+  },
+  {
+    "id": "GS_PUB_030",
+    "modality": "table",
+    "category": "normal",
+    "question": "What risk weight is shown for a loan up to Rs. 1 lakh secured by gold or silver ornaments?",
+    "ground_truth_answer": "The table shows a 50% risk weight for loans up to Rs. 1 lakh against gold and silver ornaments.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2024/2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master%20Direction%20-%20Prudential%20Norms%20on%20Capital%20Adequacy%20for%20Local%20Area%20Banks%20%28Directions%29%2C%202021%20%28Updated%20as%20on%2008-04-2024%29.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master Direction - Prudential Norms on Capital Adequacy for Local Area Banks (Directions), 2021 (Updated as on 08-04-2024).pdf", "page_or_slide": 42},
+    "source_doc": "2024-04-08_Circular_DOR.CAP.REC.No.61-21.01.002-2021-22_Master Direction - Prudential Norms on Capital Adequacy for Local Area Banks (Directions), 2021 (Updated as on 08-04-2024).pdf",
+    "page_or_slide": 42,
+    "expected_keywords": ["loans up to", "Rs.1 lakh", "gold", "silver ornaments", "50"]
+  },
+  {
+    "id": "GS_PUB_031",
+    "modality": "table",
+    "category": "normal",
+    "question": "For a Payments Bank in bucket B1, what dividend percentage is allowed when the Tier 1 capital ratio is up to 7.5%?",
+    "ground_truth_answer": "Bucket B1 permits a dividend of 0% of adjusted PAT when the Tier 1 capital ratio is up to 7.5%.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Master-Directions/2026/2026-03-10_Master-Direction_13321_Reserve%20Bank%20of%20India%20%28Payments%20Banks%20%E2%80%93%20Prudential%20Norms%20on%20Declaration%20of%20Dividend%29%20Directions%2C%202026.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2026-03-10_Master-Direction_13321_Reserve Bank of India (Payments Banks \u2013 Prudential Norms on Declaration of Dividend) Directions, 2026.pdf", "page_or_slide": 4},
+    "source_doc": "2026-03-10_Master-Direction_13321_Reserve Bank of India (Payments Banks – Prudential Norms on Declaration of Dividend) Directions, 2026.pdf",
+    "page_or_slide": 4,
+    "expected_keywords": ["B1", "Tier 1 Capital Ratio", "up to 7.5%", "0", "adjusted PAT"]
+  },
+  {
+    "id": "GS_PUB_032",
+    "modality": "table",
+    "category": "normal",
+    "question": "For a Payments Bank with a Tier 1 capital ratio above 19.5%, what dividend percentage is allowed in bucket B10?",
+    "ground_truth_answer": "Bucket B10 permits a dividend of 100% of adjusted PAT when the Tier 1 capital ratio is above 19.5%.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Master-Directions/2026/2026-03-10_Master-Direction_13321_Reserve%20Bank%20of%20India%20%28Payments%20Banks%20%E2%80%93%20Prudential%20Norms%20on%20Declaration%20of%20Dividend%29%20Directions%2C%202026.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2026-03-10_Master-Direction_13321_Reserve Bank of India (Payments Banks \u2013 Prudential Norms on Declaration of Dividend) Directions, 2026.pdf", "page_or_slide": 4},
+    "source_doc": "2026-03-10_Master-Direction_13321_Reserve Bank of India (Payments Banks – Prudential Norms on Declaration of Dividend) Directions, 2026.pdf",
+    "page_or_slide": 4,
+    "expected_keywords": ["B10", "above 19.5%", "100", "adjusted PAT"]
+  },
+  {
+    "id": "GS_PUB_033",
+    "modality": "table",
+    "category": "normal",
+    "question": "For a UCB with DTL above Rs. 100 crore and CRAR of at least 9%, what limit does the table show for an individual or group borrower?",
+    "ground_truth_answer": "The table shows a limit of Rs. 5 lakh for a UCB with DTL above Rs. 100 crore and CRAR equal to or above 9%.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Master-Circulars/2024/2024-01-16_Master-Circular_12600_Master%20Circular-%20Exposure%20Norms%20and%20Statutory%20-%20Other%20Restrictions%20-%20UCBs.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2024-01-16_Master-Circular_12600_Master Circular- Exposure Norms and Statutory - Other Restrictions - UCBs.pdf", "page_or_slide": 8},
+    "source_doc": "2024-01-16_Master-Circular_12600_Master Circular- Exposure Norms and Statutory - Other Restrictions - UCBs.pdf",
+    "page_or_slide": 8,
+    "expected_keywords": ["individual borrower", "group borrower", "DTL above Rs.100 crore", "CRAR", "Rs.5.00 lakh"]
+  },
+  {
+    "id": "GS_PUB_034",
+    "modality": "table",
+    "category": "normal",
+    "question": "For a UCB with DTL above Rs. 100 crore and CRAR below 9%, what limit does the table show for an individual or group borrower?",
+    "ground_truth_answer": "The table shows a limit of Rs. 2 lakh for a UCB with DTL above Rs. 100 crore and CRAR below 9%.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Master-Circulars/2024/2024-01-16_Master-Circular_12600_Master%20Circular-%20Exposure%20Norms%20and%20Statutory%20-%20Other%20Restrictions%20-%20UCBs.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2024-01-16_Master-Circular_12600_Master Circular- Exposure Norms and Statutory - Other Restrictions - UCBs.pdf", "page_or_slide": 8},
+    "source_doc": "2024-01-16_Master-Circular_12600_Master Circular- Exposure Norms and Statutory - Other Restrictions - UCBs.pdf",
+    "page_or_slide": 8,
+    "expected_keywords": ["individual borrower", "group borrower", "DTL above Rs.100 crore", "CRAR less than 9%", "Rs.2.00 lakh"]
+  },
+  {
+    "id": "GS_PUB_035",
+    "modality": "table",
+    "category": "normal",
+    "question": "Under the amended RBI deposit direction, up to what amount must an individual's term deposit retain a premature-withdrawal facility?",
+    "ground_truth_answer": "The amended provision requires a premature-withdrawal facility for individual term deposits of Rs. 1 crore and below.",
+    "provenance": {"source_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/5badd34bad7e47408f1745f98e3da44aacec981b/Circulars/2023/2023-10-26_Circular_DOR.SPE.REC.No.51-13.03.000-2023-24_Non-Callable%20Deposits%20-%20Master%20Direction%20on%20Interest%20Rate%20on%20Deposits.pdf", "source_revision": "5badd34bad7e47408f1745f98e3da44aacec981b", "source_doc": "2023-10-26_Circular_DOR.SPE.REC.No.51-13.03.000-2023-24_Non-Callable Deposits - Master Direction on Interest Rate on Deposits.pdf", "page_or_slide": 3},
+    "source_doc": "2023-10-26_Circular_DOR.SPE.REC.No.51-13.03.000-2023-24_Non-Callable Deposits - Master Direction on Interest Rate on Deposits.pdf",
+    "page_or_slide": 3,
+    "expected_keywords": ["amended provisions", "individuals", "Rupees one crore", "premature-withdrawal-facility"]
+  }
 ]

@@ -15,9 +15,9 @@ from collections import Counter
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = REPO_ROOT / "output" / "phase4"
+OUTPUT = REPO_ROOT / "artifacts" / "benchmarks" / "current" / "phase4"
 LOGS = OUTPUT / "run_logs"
-REPORT = REPO_ROOT / "docs" / "phase4_report.md"
+REPORT = REPO_ROOT / "docs" / "reports" / "phase4_report.md"
 
 
 def load_json(path: Path):
@@ -79,7 +79,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
     ]]
     tables["golden"] = table(
         ["Cases", "Text", "Table", "Image", "Normal", "Edge", "Adversarial", "Valid", "Missing provenance"], rows
-    ) + source("output/phase4_golden_validation.json")
+    ) + source("artifacts/benchmarks/current/phase4_golden_validation.json")
 
     # Full/held-out metric table
     rows = []
@@ -95,7 +95,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
                          fmt(m["recall_at_10"]), fmt(m["mrr"]), fmt(m["ndcg_at_10"])])
     tables["metrics"] = table(
         ["Split", "n", "Modality", "Recall@1", "Recall@5", "Recall@10", "MRR", "nDCG@10"], rows
-    ) + source("output/phase4/retrieval_metrics.json")
+    ) + source("artifacts/benchmarks/current/phase4/retrieval_metrics.json")
 
     # Sanity check
     full = retrieval["full"]
@@ -107,7 +107,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
             ["MRR", fmt(full["mrr"]), fmt(phase2_baseline["mrr"]),
              "MATCH" if abs(full["mrr"] - phase2_baseline["mrr"]) < 1e-12 else "DIFFER"],
         ]
-    ) + source("output/phase4/retrieval_metrics.json; output/phase2_retrieval_metrics.json")
+    ) + source("artifacts/benchmarks/current/phase4/retrieval_metrics.json; artifacts/benchmarks/current/phase2_retrieval_metrics.json")
 
     # E3 configuration table; c is not evaluated because category tags are absent
     e3_summary = [r for r in e3_rows if r.get("record_type") == "summary"]
@@ -124,10 +124,10 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
             rows.append([split.title(), "c", hit, "35" if split == "full" else "11", "NOT EVALUATED", "NOT EVALUATED"])
     tables["e3"] = table(
         ["Split", "Config", "Hit definition", "n", "Recall@10", "MRR"], rows
-    ) + source("output/phase4/e3_text_vs_multimodal.csv; output/phase4_golden_validation.json")
+    ) + source("artifacts/benchmarks/current/phase4/e3_text_vs_multimodal.csv; artifacts/benchmarks/current/phase4_golden_validation.json")
 
     # W/T/L and sign test
-    per_case = read_csv(REPO_ROOT / "output/phase4/per_case_results.csv")
+    per_case = read_csv(REPO_ROOT / "artifacts/benchmarks/current/phase4/per_case_results.csv")
     golden = load_json(REPO_ROOT / "data/golden_set.json")
     golden_by_id = {str(c["id"]): c for c in golden}
     pair_rows = [r for r in e3_rows if r.get("record_type") == "pair"]
@@ -163,8 +163,8 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
         n_sign, p = sign_test(wins, losses)
         sign_rows.append([split.title(), str(wins), str(losses), str(n_sign), fmt(p, 6)])
 
-    tables["e3_wtl"] = table(["Split", "Modality", "n", "Wins", "Ties", "Losses"], rows) + source("output/phase4/e3_text_vs_multimodal.csv; output/phase4/per_case_results.csv")
-    tables["e3_sign"] = table(["Split", "Wins", "Losses", "n (ties excluded)", "Exact two-sided p"], sign_rows) + source("output/phase4/e3_text_vs_multimodal.csv")
+    tables["e3_wtl"] = table(["Split", "Modality", "n", "Wins", "Ties", "Losses"], rows) + source("artifacts/benchmarks/current/phase4/e3_text_vs_multimodal.csv; artifacts/benchmarks/current/phase4/per_case_results.csv")
+    tables["e3_sign"] = table(["Split", "Wins", "Losses", "n (ties excluded)", "Exact two-sided p"], sign_rows) + source("artifacts/benchmarks/current/phase4/e3_text_vs_multimodal.csv")
 
     text_rows = []
     for split in ("full", "heldout"):
@@ -173,7 +173,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
             if matches:
                 r = matches[0]
                 text_rows.append([split.title(), {"text_only":"a","full_multimodal":"b"}[config], str(r["n"]), fmt(r["recall_at_10"]), fmt(r["mrr"])])
-    tables["e3_text_cases"] = table(["Split", "Config", "Text cases (n)", "Recall@10", "MRR"], text_rows) + source("output/phase4/e3_text_vs_multimodal.csv")
+    tables["e3_text_cases"] = table(["Split", "Config", "Text cases (n)", "Recall@10", "MRR"], text_rows) + source("artifacts/benchmarks/current/phase4/e3_text_vs_multimodal.csv")
 
     # Answer-level table
     tables["answer"] = table(
@@ -188,7 +188,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
             ["End-to-end latency", "NOT_RUN", "no LLM backend configured"],
             ["Output guardrails", "NOT_RUN", "no LLM backend configured"],
         ]
-    ) + source("output/phase4/run_manifest.json; output/phase4/e6_nonfunctional.csv")
+    ) + source("artifacts/benchmarks/current/phase4/run_manifest.json; artifacts/benchmarks/current/phase4/e6_nonfunctional.csv")
 
     # E6 helper lookup
     def e6(metric: str, split: str, engine_mode: str | None = None) -> list[dict]:
@@ -209,7 +209,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
                          fmt(warm[0]["value"]), fmt(warm[1]["value"] if len(warm) > 1 else None)])
     tables["latency"] = table(
         ["Source", "Split", "Timer coverage", "n", "Engine", "P50 ms", "P95 ms"], rows
-    ) + source("output/phase2_retrieval_metrics.json; output/phase4/run_logs/phase2_temp.json; output/phase4/e6_nonfunctional.csv")
+    ) + source("artifacts/benchmarks/current/phase2_retrieval_metrics.json; artifacts/benchmarks/current/phase4/run_logs/phase2_temp.json; artifacts/benchmarks/current/phase4/e6_nonfunctional.csv")
 
     # Consistency and memory
     rows = []
@@ -226,7 +226,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
             rows.append([split.title(), "Memory on", str(memory[0]["n"]), fmt(memory[0]["value"]), "YES", detail])
     tables["consistency"] = table(
         ["Split", "Run mode", "runs", "Identical top-10", "Memory active", "Changed ranking detail"], rows
-    ) + source("output/phase4/e6_nonfunctional.csv")
+    ) + source("artifacts/benchmarks/current/phase4/e6_nonfunctional.csv")
 
     rows = []
     for split in ("full", "heldout"):
@@ -238,7 +238,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
                          fmt(recall["value"]), fmt(mrr_by_mode[recall["engine_mode"]]["value"])])
     tables["memory_order"] = table(
         ["Split", "n", "Query order", "Recall@10", "MRR"], rows
-    ) + source("output/phase4/e6_nonfunctional.csv")
+    ) + source("artifacts/benchmarks/current/phase4/e6_nonfunctional.csv")
 
     # Token ratios and GS_035
     rows = []
@@ -255,7 +255,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
                      "regex-word-v1:unicode_alphanumeric_groups"])
     tables["tokens"] = table(
         ["Split", "Mean ratio", "Median ratio", "Min ratio", "Max ratio", "Tokenizer"], rows
-    ) + source("output/phase4/e6_nonfunctional.csv")
+    ) + source("artifacts/benchmarks/current/phase4/e6_nonfunctional.csv")
 
     gs_detail_rows = e6("gs035_max_ratio_detail", "full")
     if gs_detail_rows:
@@ -271,7 +271,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
         gs_rows = [["NOT_AVAILABLE", "NOT_AVAILABLE", "NOT_AVAILABLE", "NOT_AVAILABLE"]]
     tables["gs035"] = table(
         ["Case", "Max ratio", "Top-3 documents", "Document size evidence"], gs_rows
-    ) + source("output/phase4/e6_nonfunctional.csv")
+    ) + source("artifacts/benchmarks/current/phase4/e6_nonfunctional.csv")
 
     # Guardrails
     rows = []
@@ -286,7 +286,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
                          "DoSProtection.check(); InputGuardrails.validate_input", dos[0]["details"] if dos else "NOT_AVAILABLE"])
     tables["guardrails"] = table(
         ["Split", "P50 ms", "P95 ms", "FR4", "Blocked calls", "Checks timed", "Blocked reasons"], rows
-    ) + source("output/phase4/e6_nonfunctional.csv")
+    ) + source("artifacts/benchmarks/current/phase4/e6_nonfunctional.csv")
 
     # Failure candidates
     rows = []
@@ -318,7 +318,7 @@ def generated_tables(validation: dict, retrieval: dict, manifest: dict,
                  "NOT_AVAILABLE", "NOT_AVAILABLE", "TODO(SONAL)"])
     tables["failures"] = table(
         ["Split", "Case", "Candidate type", "Expected modality", "Source doc", "Source page", "Top-3 under a", "Top-3 under b", "Cause (TODO SONAL)"], rows
-    ) + source("output/phase4/failure_candidates.csv; data/phase4_edge_cases.json")
+    ) + source("artifacts/benchmarks/current/phase4/failure_candidates.csv; data/phase4_edge_cases.json")
     tables["edge_failures"] = table(
         ["Category", "Case", "Expected", "Actual", "Rule that did not fire", "Cause (TODO SONAL)"], edge_rows
     ) + source("data/phase4_edge_cases.json; phase3/guardrails.py")
@@ -344,19 +344,19 @@ def code_excerpt(path: str, start: int, end: int) -> str:
 
 def write_report_numeric_audit(report_text: str) -> None:
     source_paths = [
-        REPO_ROOT / "output/phase4_golden_validation.json",
-        REPO_ROOT / "output/phase2_retrieval_metrics.json",
-        REPO_ROOT / "output/phase4/retrieval_metrics.json",
-        REPO_ROOT / "output/phase4/run_manifest.json",
-        REPO_ROOT / "output/phase4/e3_text_vs_multimodal.csv",
-        REPO_ROOT / "output/phase4/e6_nonfunctional.csv",
-        REPO_ROOT / "output/phase4/failure_candidates.csv",
-        REPO_ROOT / "output/phase4/per_case_results.csv",
-        REPO_ROOT / "output/phase4/run_logs/pytest.log",
-        REPO_ROOT / "output/phase4/run_logs/evaluate.log",
-        REPO_ROOT / "output/phase4/run_logs/phase2_temp.json",
-        REPO_ROOT / "output/phase4/run_logs/env.txt",
-        REPO_ROOT / "output/phase4/run_logs/git_commit.txt",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4_golden_validation.json",
+        REPO_ROOT / "artifacts/benchmarks/current/phase2_retrieval_metrics.json",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4/retrieval_metrics.json",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4/run_manifest.json",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4/e3_text_vs_multimodal.csv",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4/e6_nonfunctional.csv",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4/failure_candidates.csv",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4/per_case_results.csv",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4/run_logs/pytest.log",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4/run_logs/evaluate.log",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4/run_logs/phase2_temp.json",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4/run_logs/env.txt",
+        REPO_ROOT / "artifacts/benchmarks/current/phase4/run_logs/git_commit.txt",
     ]
     source_text = [(str(p.relative_to(REPO_ROOT)), p.read_text(encoding="utf-8") if p.exists() else "") for p in source_paths]
     literals = sorted(set(re.findall(r'(?<![A-Za-z0-9])[+-]?\d+(?:\.\d+)?', report_text)))
@@ -382,11 +382,11 @@ def write_report_numeric_audit(report_text: str) -> None:
                     matches.append(p)
         except ValueError:
             pass
-        source = ";".join(sorted(set(matches))) if matches else ("document structure" if literal in structural else ("derived sign test from output/phase4/e3_text_vs_multimodal.csv" if literal in {"0.00131226", "0.001312", "0.01562500", "0.015625"} else "NOT_AVAILABLE"))
+        source = ";".join(sorted(set(matches))) if matches else ("document structure" if literal in structural else ("derived sign test from artifacts/benchmarks/current/phase4/e3_text_vs_multimodal.csv" if literal in {"0.00131226", "0.001312", "0.01562500", "0.015625"} else "NOT_AVAILABLE"))
         status = "MATCH" if matches or literal in structural or literal in {"0.00131226", "0.001312", "0.01562500", "0.015625"} else "MISMATCH"
         audit.append({"number": literal, "source_or_field": source, "status": status})
 
-    audit_path = REPO_ROOT / "output/phase4/run_logs/report_numeric_audit.csv"
+    audit_path = REPO_ROOT / "artifacts/benchmarks/current/phase4/run_logs/report_numeric_audit.csv"
     with audit_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=["number", "source_or_field", "status"])
         writer.writeheader()
@@ -394,10 +394,10 @@ def write_report_numeric_audit(report_text: str) -> None:
 
 
 def main() -> int:
-    validation = load_json(REPO_ROOT / "output/phase4_golden_validation.json")
+    validation = load_json(REPO_ROOT / "artifacts/benchmarks/current/phase4_golden_validation.json")
     retrieval = load_json(OUTPUT / "retrieval_metrics.json")
     manifest = load_json(OUTPUT / "run_manifest.json")
-    phase2_baseline = load_json(REPO_ROOT / "output/phase2_retrieval_metrics.json")
+    phase2_baseline = load_json(REPO_ROOT / "artifacts/benchmarks/current/phase2_retrieval_metrics.json")
     e3_rows = read_csv(OUTPUT / "e3_text_vs_multimodal.csv")
     e6_rows = read_csv(OUTPUT / "e6_nonfunctional.csv")
     failure_rows = read_csv(OUTPUT / "failure_candidates.csv")
@@ -464,7 +464,7 @@ Duplicate `doc_name + page_or_slide` entries are counted once in the nDCG calcul
 
 {tables['latency']}
 
-The committed snapshot and the Phase 2 rerun are reported for the full 35-case set only. The rerun is tied to commit `{manifest['git_commit']}` recorded in `output/phase4/run_manifest.json`.
+The committed snapshot and the Phase 2 rerun are reported for the full 35-case set only. The rerun is tied to commit `{manifest['git_commit']}` recorded in `artifacts/benchmarks/current/phase4/run_manifest.json`.
 
 ### 10.2 Consistency and memory
 
@@ -527,14 +527,14 @@ TODO(SONAL): Write future work here.
 Exact commands:
 
 ```bash
-python phase4/evaluate.py --retrieval-only --e3 --e6 --runs 5 --top-k 10 --output-dir output/phase4
+python phase4/evaluate.py --retrieval-only --e3 --e6 --runs 5 --top-k 10 --output-dir artifacts/benchmarks/current/phase4
 python phase4/make_report_tables.py
-python -m pytest -q phase4/tests
+python -m pytest -q tests/phase4
 ```
 
-Commit: `{manifest['git_commit']}`. Machine details are recorded in `output/phase4/run_logs/env.txt`.
+Commit: `{manifest['git_commit']}`. Machine details are recorded in `artifacts/benchmarks/current/phase4/run_logs/env.txt`.
 
-Checksums: `output/phase4/run_logs/checksums.txt`.
+Checksums: `artifacts/benchmarks/current/phase4/run_logs/checksums.txt`.
 
 ### pytest.log — last 15 lines
 
@@ -542,9 +542,9 @@ Checksums: `output/phase4/run_logs/checksums.txt`.
 {pytest_tail}
 ```
 
-The 13th test is `phase4/tests/test_metrics.py::test_empty_cases_are_zero_not_estimated`, which checks that an empty retrieval set produces zero metrics and no estimated values.
+The 13th test is `tests/phase4/test_metrics.py::test_empty_cases_are_zero_not_estimated`, which checks that an empty retrieval set produces zero metrics and no estimated values.
 
-Full log: [`output/phase4/run_logs/pytest.log`](../output/phase4/run_logs/pytest.log)
+Full log: [`artifacts/benchmarks/current/phase4/run_logs/pytest.log`](../../artifacts/benchmarks/current/phase4/run_logs/pytest.log)
 
 ### evaluate.log — last 15 lines
 
@@ -552,7 +552,7 @@ Full log: [`output/phase4/run_logs/pytest.log`](../output/phase4/run_logs/pytest
 {evaluate_tail}
 ```
 
-Full log: [`output/phase4/run_logs/evaluate.log`](../output/phase4/run_logs/evaluate.log)
+Full log: [`artifacts/benchmarks/current/phase4/run_logs/evaluate.log`](../../artifacts/benchmarks/current/phase4/run_logs/evaluate.log)
 
 # Appendix B: Code snippets
 

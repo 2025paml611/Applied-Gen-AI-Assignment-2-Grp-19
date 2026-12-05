@@ -11,8 +11,10 @@ import csv
 import json
 from pathlib import Path
 
-# Add current module to sys.path
+# Add the repository root and current module to sys.path.
+REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(REPO_ROOT))
 
 from guardrails import DoSProtection, InputGuardrails, OutputGuardrails
 from prompt_templates import (
@@ -21,21 +23,8 @@ from prompt_templates import (
 )
 from self_improving_loop import PromptOptimizer
 
-def get_output_dir() -> Path:
-    candidates = [
-        Path("output"),
-        Path("../output"),
-        Path(__file__).parent.parent / "output"
-    ]
-    for c in candidates:
-        if c.exists() or c.parent.exists():
-            c.mkdir(parents=True, exist_ok=True)
-            return c
-    out = Path("output")
-    out.mkdir(parents=True, exist_ok=True)
-    return out
-
-OUTPUT_DIR = get_output_dir()
+OUTPUT_DIR = REPO_ROOT / "artifacts" / "benchmarks" / "current"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 def benchmark_guardrails():
     print("\n" + "=" * 70)
@@ -319,7 +308,7 @@ def main():
 
     generate_report_markdown(g_records, avg_lat, a_records, opt_res, c_pct)
     print("\n" + "=" * 70)
-    print("[SUCCESS] ALL PHASE 3 BENCHMARKS COMPLETED & EXPORTED TO 'output/'")
+    print(f"[SUCCESS] PHASE 3 BENCHMARKS EXPORTED TO '{OUTPUT_DIR}'")
     print("=" * 70)
 
 if __name__ == "__main__":

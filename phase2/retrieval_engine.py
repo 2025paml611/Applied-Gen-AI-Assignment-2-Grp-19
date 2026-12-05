@@ -11,9 +11,14 @@ from .memory import ConversationMemory
 
 
 class RetrievalEngine:
-    def __init__(self, repo_root: str | Path | None = None):
+    def __init__(
+        self,
+        repo_root: str | Path | None = None,
+        source_kind: str | None = "archive-mirror",
+    ):
         self.repo_root = Path(repo_root or Path(__file__).resolve().parent.parent)
-        self.elements = load_corpus(self.repo_root)
+        self.source_kind = source_kind
+        self.elements = load_corpus(self.repo_root, source_kind=source_kind)
         self.retriever = HybridRetriever(self.elements)
         self.memory = ConversationMemory()
 

@@ -1,229 +1,80 @@
-# RBI Multimodal Retrieval System
+# RBI Multimodal Document Retrieval
 
-Group project for **PCAM ZG516 - Applied Generative AI, Assignment 2 (Group 19)**.
+Group project for PCAM ZG516 Applied Generative AI, Assignment 2 Part A. The repository contains a phased ingestion, retrieval, prompting/guardrail, and evaluation prototype for RBI regulatory documents and related presentations.
 
-This project implements an end-to-end multimodal Retrieval-Augmented Generation (RAG) workflow for Reserve Bank of India regulatory documents, customer FAQs, and ground-truth briefing decks.
-
-## Architecture Diagram
-
-### Interactive Mermaid architecture
-
-```mermaid
-graph TD
-    A[Raw corpus: 109 documents] --> B[Phase 1: build_corpus.py and parse_corpus.py]
-    B --> C[data/parsed_elements.json]
-    C --> D[Phase 2: Hybrid TF-IDF and BM25 retrieval]
-    D --> E[Phase 3: Guardrails and prompt templates]
-    E --> F[Phase 4: Golden-set evaluation]
-    F --> G[Benchmark reports and docs/phase4_report.md]
-
-    C --> H[Text chunks]
-    C --> I[Markdown tables]
-    C --> J[Flowchart and diagram elements]
-```
-
-### ASCII architecture flowchart
+## Repository structure
 
 ```text
-+----------------------+     +----------------------+     +----------------------+
-|  Raw Corpus 109 docs | --> | Phase 1 Ingestion    | --> | Parsed multimodal     |
-| 50 PDFs, 50 PPTXs,   |     | build_corpus.py      |     | data/parsed_elements |
-| 9 ground-truth decks |     | phase1/parse_corpus.py|     | text, table, image    |
-+----------------------+     +----------------------+     +----------+-----------+
-                                                                        |
-                                                                        v
-+----------------------+     +----------------------+     +----------------------+
-| Phase 4 Evaluation   | <-- | Phase 3 Guardrails   | <-- | Phase 2 Retrieval    |
-| Recall, MRR, E3/E6   |     | prompting, memory    |     | hybrid ranking       |
-+----------------------+     +----------------------+     +----------------------+
+.
+|-- artifacts/benchmarks/       # Current benchmark outputs and archived runs
+|-- data/                       # Corpus, parsed elements, inventory, and golden sets
+|-- docs/                       # Plans, reports, retrieval notes, and figures
+|-- notebooks/                  # Executable project notebooks
+|-- phase1/                     # Corpus generation and ingestion
+|-- phase2/                     # Retrieval engine and memory
+|-- phase3/                     # Prompt templates, optimization, and guardrails
+|-- phase4/                     # Evaluation harness and metrics
+|-- scripts/                    # Repository-level scripts
+|-- tests/                      # Central test suite and fixtures
+|-- requirements.txt
+`-- README.md
 ```
 
-## Quick Start
-
-The complete setup and pipeline can be run with one command:
-
-```powershell
-chmod +x run_all.sh
-./run_all.sh
-```
-
-`run_all.sh` creates a virtual environment, installs dependencies, generates the corpus, runs ingestion, executes the test suite, runs the Phase 4 evaluation harness, and updates the report tables.
-
-## Repository layout
-
-| Path | Purpose |
-|---|---|
-| `build_corpus.py` | Generates 50 RBI Master Direction PDFs, 50 customer FAQ PPTXs, and 9 golden-set PPTX decks |
-| `phase1/parse_corpus.py` | Extracts text, Markdown tables, diagrams/flowcharts, and page/slide coordinates |
-| `data/raw_corpus/` | Generated source corpus |
-| `data/parsed_elements.json` | Parsed and searchable multimodal elements |
-| `data/golden_set.json` | Curated evaluation questions and source locations |
-| `data/corpus_inventory.csv`, `data/corpus_inventory.json` | Corpus inventory and document metadata |
-| `data/ontology.yaml` | Domain metadata and prompt-routing rules |
-| `phase2/` | Hybrid retrieval engine, API, tests, and documentation |
-| `phase3/` | Guardrails, prompt templates, self-improvement loop, and benchmark runner |
-| `phase4/` | Reproducible evaluation harness and report generator |
-| `output/phase4/` | Phase 4 metrics, E3/E6 CSV files, logs, and report assets |
-| `docs/phase4_report.md` | Generated Phase 4 group-report evidence |
-| `report/` | Architecture diagram and project report resources |
+The phase packages remain at the repository root because the notebook and existing imports use their package names. Operational scripts, tests, documentation, and benchmark outputs are grouped in their respective top-level folders.
 
 ## Setup
 
-Run commands from the repository root using Python 3.10 or later:
+Use Python 3.10 or later and run commands from the repository root:
 
 ```powershell
-python -m pip install -r phase2/requirements.txt
-python -m pip install pytest
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-## Phase 1: Ingestion (E1)
+## Run the project
 
-The verified Phase 1 pipeline is:
+The parser input is the deduplicated union of `data/corpus/`, `data/raw_corpus/`, and `data/public_rbi_archive/`. It hashes the three roots, parses each unique file content once, preserves source aliases, and keeps golden-set filenames stable when same-named versions differ. For rubric evaluation, only files labeled `archive-mirror` in the inventory are in the proposed public corpus; locally generated documents are supplemental and must be excluded from primary metrics. If `pdfplumber` cannot open a structurally damaged but recoverable PDF, the parser rebuilds it in memory with `pypdf`; original corpus files are not modified.
 
-1. `build_corpus.py` generates the raw corpus.
-2. `phase1/parse_corpus.py` parses PDFs/PPTXs into a normalized JSON element stream.
-3. `data/parsed_elements.json` is the ingestion output consumed by retrieval and evaluation.
-
-### Corpus totals
-
-- **109 raw documents**
-  - 50 RBI Master Direction PDFs
-  - 50 customer FAQ PPTXs
-  - 9 golden-set PPTX decks
-
-The parser extracts PDF text/tables and PPTX text/tables/flowchart shapes. Each element carries:
-
-- `element_id`
-- `element_type`
-- `modality`
-- `doc_name`
-- `page_or_slide`
-- `coordinates`
-- `content`
-
-Verified parsed-element coverage in `data/parsed_elements.json` includes:
-
-- 427 text chunks
-- 159 Markdown tables
-- 100 flowchart/diagram elements
-- 686 total parsed elements
-
-Image and diagram records retain shape/slide coordinate metadata and textual descriptions for text-based retrieval.
-
-### Rebuild ingestion
+To rebuild the inventory and parsed elements:
 
 ```powershell
-python build_corpus.py
 python phase1/parse_corpus.py
 ```
 
-## Run Phase 2 retrieval
+`phase1/parse_corpus.py` rebuilds the inventory and parsed elements from the three existing source roots. Do not run `scripts/build_corpus.py` for the rubric-counted corpus: it generates synthetic supplemental documents.
 
-Run the retrieval unit tests:
-
-```powershell
-python -m pip install pytest
-python -m pytest -q phase2/tests/test_retrieval_engine.py
-```
-
-Run the retrieval benchmark against the golden set:
+Run tests:
 
 ```powershell
-python phase2/run_demo.py --top-k 10 --output-dir output
+python -m pytest -q tests
 ```
 
-The engine can also be called from Python:
-
-```python
-from phase2.retrieval_engine import RetrievalEngine
-
-engine = RetrievalEngine()
-results = engine.search(
-    "What is the statutory headline inflation target?",
-    top_k=5,
-)
-
-for result in results:
-    print(result.citation())
-    print(result.content)
-```
-
-Optional search filters include `modality` (`text`, `table`, or `image`), `doc_name`, and `category`.
-
-## Run Phase 3 experiments
-
-From the repository root:
+Run retrieval-only evaluation:
 
 ```powershell
-python phase3/run_benchmark.py
+python phase2/run_demo.py --source-kind archive-mirror --top-k 10 --output-dir artifacts/benchmarks/current
+python phase4/validate_golden_set.py --source-kind archive-mirror --output artifacts/benchmarks/current/phase4_public_golden/golden_validation.json
+python phase4/evaluate.py --retrieval-only --source-kind archive-mirror --e3 --e6 --runs 5 --top-k 10 --output-dir artifacts/benchmarks/current/phase4_public_golden
 ```
 
-Phase 3 contains:
+The retrieval and evaluation commands default to `archive-mirror`. The active golden set contains 35 public-source questions (20 text and 15 table) and is validated against the selected corpus, source page, and modality. Use `--source-kind generated` only for supplemental/test runs; those results are not primary rubric evidence. The preserved `data/golden_set_generated.json` is supplemental only.
 
-- `phase3/guardrails.py` - request-size/rate checks, prompt-injection detection, finance-domain scope checks, PII masking, and citation/grounding output checks.
-- `phase3/prompt_templates.py` - zero-shot, f-string, three-shot, ontology/Jinja2, and CREATE-style prompt renderers.
-- `phase3/self_improving_loop.py` - a seeded 70/30 development/held-out split and three prompt variants/iterations.
-- `phase3/run_benchmark.py` - runs guardrail, prompt-ablation, self-improvement, and consistency demonstrations, then writes a summary report.
+Outputs are written under `artifacts/benchmarks/current/`. Older benchmark outputs are retained under `artifacts/benchmarks/archive/`. `scripts/run_all.sh` includes the synthetic corpus generator; use it only when intentionally regenerating supplemental test data, not to prepare the rubric-counted corpus.
 
-## Phase 4: Evaluation
+## Current corpus evidence and limitations
 
-Phase 4 provides a reproducible retrieval-only evaluation harness. The held-out answer-level metrics remain `NOT_RUN` unless an LLM backend is configured.
+- **Rubric-counted candidate corpus:** 119 RBI PDFs labeled `archive-mirror` in the inventory, stored across `data/corpus/` (69) and `data/public_rbi_archive/` (50). All have distinct SHA-256 hashes verified against the pinned archive's LFS hashes. This exceeds the 100-file minimum mechanically. The source is the [Hugging Face RBI archive](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026), pinned to revision `5badd34bad7e47408f1745f98e3da44aacec981b` and labeled CC0-1.0. Its dataset card describes untouched RBI PDFs synced from RBI endpoints; it remains a mirror, not a per-document direct RBI URL. Immutable source paths and file URLs are recorded in `data/rbi_public_source_manifest.json`.
+- **Supplemental data:** 169 locally generated files (50 PDFs and 119 PPTXs) are retained for controlled tests and excluded from the rubric count unless the instructor approves synthetic documents. The complete parser union has 288 byte-distinct files: 119 public-mirror candidates plus 169 generated files.
+- **Successful parse:** all 288 files have `parse_status: parsed`. The public subset contains 4,912 PDF pages and 2,199 extracted tables. The full union contains 4,962 PDF pages, 458 PPTX slides, and 7,788 parsed elements (5,420 text and 2,368 table elements). The parser emits zero image elements.
+- The active 35-question golden set uses public-source evidence from 11 distinct PDFs: 20 text and 15 table questions. It currently has no image questions; image extraction and image-based retrieval remain pending.
+- The latest public-corpus retrieval-only run measured Recall@10 of 0.857 for all 35 cases and 0.909 for the 11-case held-out split; answer-level metrics remain `NOT_RUN` because no LLM backend is configured. See [the run summary](artifacts/benchmarks/current/phase4_public_golden/phase4_summary.md) and its per-case CSV for results and misses.
+- **Image audit:** a separate `pypdf` file-structure audit found 2,429 embedded image objects in 108 of the 119 public PDFs. These objects have not been extracted, classified as diagrams, or made searchable; the count is not evidence of image-modality retrieval. The earlier 101 repeated flowchart placeholders were removed and are not counted.
+- A filename-title normalization audit found 113 distinct title groups across the 119 public PDFs; six titles occur twice. The repeated titles include separately dated/updated editions, draft versus final directions, and differently numbered circulars. Even conservatively counting one file per repeated title leaves 113 groups, above the 100-file threshold; a final publication-identifier review is still needed before claiming 119 distinct publication identities.
+- The retrieval store defaults to `archive-mirror`; `--source-kind generated` and `--source-kind all` are explicit alternatives. Phase 2 and Phase 4 reject golden sets with source documents outside the selected corpus, and run metadata records the selected source kind and corpus counts.
+- The public golden set is preserved at `data/golden_set.json`; the former generated-only set is kept separately at `data/golden_set_generated.json` for supplemental tests.
+- Genuine image extraction/OCR and image-based retrieval remain unimplemented. Do not claim multimodal image retrieval until these are implemented and measured.
+- Retrieval uses in-memory TF-IDF/BM25 indexes. It does not currently use a dense embedding model or external vector database.
+- No LLM backend is configured. Answer correctness, faithfulness, citation accuracy, answer consistency, and end-to-end generation latency are therefore not measured.
 
-```powershell
-python phase4/evaluate.py --retrieval-only --e3 --e6 --runs 5 --top-k 10 --output-dir output/phase4
-python phase4/make_report_tables.py
-python -m pytest -q phase4/tests
-```
-
-### Verified benchmark metrics
-
-| Split | Cases | Recall@1 | Recall@5 | Recall@10 | MRR | nDCG@10 | P50 latency | P95 latency |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Full | 35 | 0.3143 | 0.9143 | 0.9143 (91.4%) | 0.5438 | 0.6370 | 1.18 ms | 1.47 ms |
-| Held-out | 11 | NOT_AVAILABLE | NOT_AVAILABLE | 0.9091 (90.9%) | 0.5227 | 0.6203 | NOT_AVAILABLE | NOT_AVAILABLE |
-
-Per-modality Recall@10:
-
-| Modality | Recall@10 |
-|---|---:|
-| Text | 0.9231 |
-| Table | 0.9167 |
-| Image | 0.9000 |
-
-### E3 and E6 summaries
-
-- **E3:** text-only and full-multimodal retrieval are compared under exact document/page and document/page/modality hit definitions. The reported exact sign test p-value is `1.000`.
-- **E6:** 100% top-10 ranking consistency was observed. Guardrail overhead was below `0.03 ms`.
-- **Pytest:** `13/13` tests pass with `pytest -q phase4/tests`.
-- Answer consistency, answer tokens, and end-to-end latency are `NOT_RUN` until an LLM backend is configured.
-
-Key Phase 4 outputs:
-
-- `output/phase4/retrieval_metrics.json`
-- `output/phase4/e3_text_vs_multimodal.csv`
-- `output/phase4/e6_nonfunctional.csv`
-- `output/phase4/failure_candidates.csv`
-- `output/phase4/run_manifest.json`
-- `docs/phase4_report.md`
-
-## Current Phase 2 benchmark snapshot
-
-The recorded run in `output/phase2_retrieval_metrics.json` evaluates 35 golden-set questions:
-
-| Metric | Recorded result |
-|---|---:|
-| Recall@10 | 94.29% |
-| MRR | 0.689 |
-| P50 retrieval latency | 101.1 ms |
-| P95 retrieval latency | 161.168 ms |
-
-These are retrieval-only measurements from one environment and corpus snapshot. They do not measure answer-generation quality or latency. Rerun the benchmark after corpus or ranking changes.
-
-## Limitations
-
-- The retrieval engine builds its TF-IDF and BM25 indexes in memory at startup; it does not persist an index or use a hosted vector database.
-- The repository does not include the parser that produced `data/parsed_elements.json`; re-running the downloader alone is not enough to rebuild the complete retrieval corpus.
-- Retrieval of image content depends on captions/descriptions already extracted into `data/parsed_elements.json`; Phase 2 does not perform OCR or image understanding.
-- Query memory is in-process and short-term. It is not persistent across application restarts.
-- Benchmark scores depend on the curated golden set and should be reviewed alongside per-question results in `output/phase2_retrieval_benchmark.csv`.
-- This README documents the implemented Part A prototype; it is not a substitute for the assignment report, design diagrams, contribution statement, demonstration, or individual Part B deliverables.
+See [the Part A implementation plan](docs/IMPLEMENTATION_PLAN.md), [retrieval design notes](docs/retrieval.md), and the [Phase 4 evaluation report](docs/reports/phase4_report.md) for current details.

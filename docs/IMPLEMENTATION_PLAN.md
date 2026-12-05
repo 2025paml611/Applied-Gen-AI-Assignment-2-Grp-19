@@ -30,7 +30,7 @@ Status reviewed on 2026-12-05:
 - A separate `pypdf` structure audit counted 2,429 embedded image objects across 108 public PDFs. These objects have not been extracted, classified as diagrams, or made searchable; this is not image-retrieval evidence. The previous 101 repeated placeholder flowchart elements were removed.
 - `data/golden_set.json` has 35 public-source questions across 11 PDFs (20 text and 15 table). Source filenames, pages, and modalities have been checked against the archive-mirror parsed elements. It does not yet include image questions. The former generated-only set is preserved separately as `data/golden_set_generated.json`.
 - Three malformed PDFs were recovered in memory without changing source files. The original parsed data and downloaded inventory are backed up.
-- The focused Phase 2/4 corpus, evaluation, and golden-provenance tests pass (15 tests). A public-corpus Phase 4 run is saved under `artifacts/benchmarks/current/phase4_public_golden/`: Recall@10 is 0.857 for all 35 cases and 0.909 for the 11-case held-out split. Five full-set cases miss their expected page; answer-level metrics are `NOT_RUN`.
+- The full test suite passes (32 tests). The preserved untuned public-corpus Phase 4 baseline under `artifacts/benchmarks/current/phase4_public_golden/` measured Recall@10 of 0.857 for all 35 cases and 0.909 for the 11-case held-out split. A table-intent weighting experiment under `artifacts/benchmarks/current/phase4_public_golden_table_intent/` measured 0.943 and 0.909 respectively; full/held-out MRR changed from 0.565/0.523 to 0.610/0.583. Two full-set cases still miss their expected page; answer-level metrics are `NOT_RUN`.
 - The retrieval store now defaults to `archive-mirror`; `generated` and `all` are explicit alternatives. Phase 2 and Phase 4 reject golden sets whose source documents are absent from the selected subset, and benchmark metadata records the subset and corpus counts.
 - The current retrieval implementation uses TF-IDF/BM25; answer-level metrics are not run because no LLM backend is configured.
 - The Phase 4 report still has TODOs for failure causes, lessons, limitations, and sign-off material. The full technical report and demo materials are not yet evidenced.
@@ -107,11 +107,11 @@ Keep raw and processed data in their current `data/` paths during the first clea
 
 ### Phase 2 — Retrieval, memory, and system design (A2, A3; E3, E4)
 
-**Status: Public text/table retrieval and E3/E6 baselines are measured; five retrieval misses, image coverage, and the remaining system-design evidence are pending**
+**Status: Public text/table retrieval and E3/E6 baselines are measured; a table-intent weighting change improves retrieval, while two exact-page misses, image coverage, and the remaining system-design evidence are pending**
 
 - [ ] Document the actual retrieval/index design, metadata schema, memory behavior, and trade-offs against the assignment workflow.
 - [x] Measure text-only versus full retrieval on the 35 public text/table questions. Recall@10 was 0.943 vs 0.857 respectively; metadata-filtered retrieval returned no hits. This does not establish image retrieval benefit.
-- [x] Analyze the five full-set retrieval misses and document evidence-based causes and proposed fixes in `docs/reports/public_retrieval_failure_analysis.md`; fixes remain unimplemented.
+- [x] Analyze the five untuned-baseline retrieval misses and document evidence-based causes in `docs/reports/public_retrieval_failure_analysis.md`. A table-intent weighting change was evaluated on the unchanged full and held-out sets: full Recall@10 improved from 0.857 to 0.943, held-out Recall@10 remained 0.909, and three of the five original misses now enter the top 10. `GS_PUB_004` and `GS_PUB_027` remain misses; this retrieval-only change does not establish answer quality.
 - [ ] Add cited image examples only after image extraction is implemented.
 - [ ] Demonstrate a multi-turn follow-up query and explain how memory changes retrieval.
 - [ ] Complete HLD and LLD: ingestion/query flows, modules and interfaces, schemas, one-query sequence, and error handling.

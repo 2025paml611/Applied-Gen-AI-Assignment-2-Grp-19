@@ -9,7 +9,7 @@ The retrieval engine does not generate answers or perform OCR itself. It searche
 1. Load and normalize parsed elements and their document, category, modality, and page/slide metadata.
 2. Build an in-memory TF-IDF index and a BM25 index over the content and selected metadata.
 3. Search both indexes and combine their normalized scores (TF-IDF 65%, BM25 35%).
-4. Apply optional modality, document-name, and category filters, with query-sensitive boosts for table- and image-related questions.
+4. Apply optional modality, document-name, and category filters, with query-sensitive weighting: table results are boosted for recognized table-related terms and downweighted when those terms are absent; image results are boosted for recognized image-related terms.
 5. Rerank the candidate list to favor relevance while discouraging repeated results from the same document page.
 6. Optionally add recent queries from short-term conversation memory and format retrieved chunks with source and page/slide information.
 
@@ -57,6 +57,8 @@ The benchmark reports Recall@k, MRR, and P50/P95 retrieval latency. Per-question
 - `artifacts/benchmarks/current/phase2_retrieval_metrics.json`
 
 These are retrieval-only measurements; they do not include answer-generation latency or answer-quality evaluation.
+
+The current table-intent weighting experiment is saved at `artifacts/benchmarks/current/phase4_public_golden_table_intent/`. On the unchanged public golden set, its Recall@10 was 0.943 for the full set and 0.909 for held-out cases, compared with 0.857 and 0.909 in the preserved untuned baseline. This is retrieval-only evidence; see the run summary and failure analysis for per-case results and remaining misses.
 
 ## Use the API
 

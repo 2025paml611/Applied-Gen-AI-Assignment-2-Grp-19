@@ -112,6 +112,8 @@ class HybridRetriever:
 
         if modality == "table" and any(term in query_lower for term in table_terms):
             return 1.18
+        if modality == "table":
+            return 0.65
         if modality == "image" and any(term in query_lower for term in image_terms):
             return 1.22
         return 1.0

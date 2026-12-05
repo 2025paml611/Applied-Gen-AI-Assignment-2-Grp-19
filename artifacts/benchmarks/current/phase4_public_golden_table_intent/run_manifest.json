@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "git_commit": "6b2be57b403cdb78f8e396533b24c7642fc1707f",
+  "python": "3.13.9",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "gpu": "NOT_PROBED",
+  "model": null,
+  "provider": null,
+  "temperature": null,
+  "top_k": 10,
+  "golden_set": "D:\\BITS-Projects\\Applied-Gen-AI-Assignment-2-Grp-19\\data\\golden_set.json",
+  "retrieval_only": true,
+  "corpus_source_kind": "archive-mirror",
+  "corpus_document_count": 119,
+  "corpus_element_count": 7111,
+  "answer_metrics": {
+    "status": "NOT_RUN",
+    "reason": "no LLM backend configured"
+  },
+  "split_source": "phase3/self_improving_loop.py:PromptOptimizer.test_set",
+  "full_case_count": 35,
+  "heldout_case_count": 11,
+  "heldout_modality_counts": {
+    "table": 5,
+    "text": 6
+  }
+}

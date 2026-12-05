@@ -1,6 +1,6 @@
 # Phase 4 Report — Evaluation (RBI Multimodal Retrieval System)
 
-> **Current run notice:** the active public-corpus results are in [`artifacts/benchmarks/current/phase4_public_golden/phase4_summary.md`](../../artifacts/benchmarks/current/phase4_public_golden/phase4_summary.md). The tables below are from an earlier generated-corpus run and are retained as historical evidence; they do not describe the active public golden set.
+> **Current run notice:** the active public-corpus results are in [`artifacts/benchmarks/current/phase4_public_golden/phase4_summary.md`](../../artifacts/benchmarks/current/phase4_public_golden/phase4_summary.md), with failure analysis in [`public_retrieval_failure_analysis.md`](./public_retrieval_failure_analysis.md). The tables below are from an earlier generated-corpus run and are retained as historical evidence; they do not describe the active public golden set.
 
 ## §9 Evaluation
 

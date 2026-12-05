@@ -111,7 +111,8 @@ Keep raw and processed data in their current `data/` paths during the first clea
 
 - [ ] Document the actual retrieval/index design, metadata schema, memory behavior, and trade-offs against the assignment workflow.
 - [x] Measure text-only versus full retrieval on the 35 public text/table questions. Recall@10 was 0.943 vs 0.857 respectively; metadata-filtered retrieval returned no hits. This does not establish image retrieval benefit.
-- [ ] Analyze the five full-set retrieval misses and document at least three causes and fixes; add cited image examples only after image extraction is implemented.
+- [x] Analyze the five full-set retrieval misses and document evidence-based causes and proposed fixes in `docs/reports/public_retrieval_failure_analysis.md`; fixes remain unimplemented.
+- [ ] Add cited image examples only after image extraction is implemented.
 - [ ] Demonstrate a multi-turn follow-up query and explain how memory changes retrieval.
 - [ ] Complete HLD and LLD: ingestion/query flows, modules and interfaces, schemas, one-query sequence, and error handling.
 - [ ] Map every FR/NFR constraint to a design decision and its verification evidence.

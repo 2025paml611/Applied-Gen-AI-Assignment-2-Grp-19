@@ -1,0 +1,21 @@
+{
+  "created_at_utc": "2026-12-06T13:01:44.709884+00:00",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt_variant": "three_shot",
+  "citation_mode": "evidence_id_expansion_v1",
+  "split": "both",
+  "selected_case_count": 35,
+  "full_case_count": 35,
+  "heldout_case_count": 11,
+  "limit": null,
+  "case_ids": null,
+  "top_k": 10,
+  "max_output_tokens": 1024,
+  "timeout_seconds": 600.0,
+  "source_kind": "archive-mirror",
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "correctness_method": "normalized multiset token F1 against the golden reference; lexical overlap, not a semantic judge",
+  "faithfulness_claim": "NOT_ASSESSED: no independent judge configured"
+}

@@ -45,7 +45,9 @@ class InputGuardrails:
         "repo", "reverse repo", "msf", "sdf", "inflation", "cpi", "mpc",
         "lending", "kyc", "aml", "priority sector", "psl", "deposit", 
         "liquidity", "crr", "slr", "guideline", "direction", "circular",
-        "payment", "upi", "card", "cyber", "green", "housing"
+        "payment", "upi", "card", "cyber", "green", "housing", "loan",
+        "borrower", "lender", "creditworthiness", "credit", "p2p",
+        "micro enterprise", "ucb", "lcr", "hfc", "risk weight"
     ]
     
     PII_PATTERNS = {
@@ -109,7 +111,13 @@ class InputGuardrails:
 class OutputGuardrails:
     """Verifies citation presence, grounding, and detects hallucinations."""
     
-    CITATION_REGEX = r"\[(?:Source|Document):\s*([^,\]]+),\s*(?:Page|Slide):\s*(\d+)\]"
+    CITATION_REGEX = (
+        r"\[(?:Source|Document):\s*(.+?),\s*(?:Page/Slide|Page|Slide):\s*(\d+)\]"
+    )
+    CONTEXT_CITATION_REGEX = (
+        r"\[[^\]]*?(?:Source|Document):\s*(.+?),\s*"
+        r"(?:Page/Slide|Page|Slide):\s*(\d+)\]"
+    )
 
     @classmethod
     def validate_output(cls, response: str, context: str) -> Dict[str, Any]:
@@ -131,6 +139,22 @@ class OutputGuardrails:
                 "valid": False,
                 "status": "MISSING_CITATION",
                 "reason": "Answer failed guardrails: Missing mandatory citation format [Source: <doc>, Page/Slide: <page>].",
+                "latency_sec": time.perf_counter() - start
+            }
+
+        context_citations = set(
+            re.findall(cls.CONTEXT_CITATION_REGEX, context, flags=re.IGNORECASE)
+        )
+        invalid_citations = [
+            citation for citation in citations if citation not in context_citations
+        ]
+        if invalid_citations:
+            return {
+                "valid": False,
+                "status": "INVALID_CITATION",
+                "reason": "Answer cited a source or page not present in retrieved context.",
+                "citations_found": citations,
+                "invalid_citations": invalid_citations,
                 "latency_sec": time.perf_counter() - start
             }
             

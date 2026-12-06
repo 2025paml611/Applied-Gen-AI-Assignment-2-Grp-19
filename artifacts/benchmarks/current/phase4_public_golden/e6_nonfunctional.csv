@@ -1,0 +1,57 @@
+metric,split,engine_mode,n,value,unit,status,reason,details
+retrieved_top10_identical,full,same_engine,5,100.0,percent,RUN,,top-10 element IDs and order; same engine across 5 runs
+retrieved_top10_identical,full,fresh_engine_per_run,5,100.0,percent,RUN,,top-10 element IDs and order; fresh engine across 5 runs
+retrieval_latency,full,retrieval_only,350,124.49669989291579,ms,RUN,,P50 retrieval search latency; not end-to-end
+retrieval_latency,full,retrieval_only,350,220.36824497627106,ms,RUN,,P95 retrieval search latency; not end-to-end
+phase2_equivalent_latency,full,retrieval_only,35,126.10320001840591,ms,RUN,,"P50 warm phase2-equivalent span: engine.search(use_memory=False), reranking included, no format_context"
+phase2_equivalent_latency,full,retrieval_only,35,229.0560201043263,ms,RUN,,"P95 warm phase2-equivalent span: engine.search(use_memory=False), reranking included, no format_context"
+context_tokens,full,retrieval_only,35,2720.8285714285716,tokens/query,RUN,,engine.format_context(top_k); tokenizer=regex-word-v1:unicode_alphanumeric_groups
+naive_top3_document_tokens,full,retrieval_only,35,63500.54285714286,tokens/query,RUN,,full text elements of all pages from top-3 documents; tokenizer=regex-word-v1:unicode_alphanumeric_groups
+context_to_naive_ratio,full,retrieval_only,35,0.09708853622741302,ratio,RUN,,mean context_tokens / naive_tokens
+context_to_naive_ratio,full,retrieval_only,35,0.09394027960446198,ratio,RUN,,median context_tokens / naive_tokens
+context_to_naive_ratio,full,retrieval_only,35,0.0036270021949687072,ratio,RUN,,minimum per-query context_tokens / naive_tokens
+context_to_naive_ratio,full,retrieval_only,35,0.24083268529042293,ratio,RUN,,maximum per-query context_tokens / naive_tokens
+gs035_max_ratio_detail,full,retrieval_only,1,0.24083268529042293,ratio,RUN,,"{""context_tokens"": 4026, ""id"": ""GS_PUB_008"", ""naive_tokens"": 16717, ""question"": ""May an NBFC-P2P use one lender\u2019s funds to replace another lender\u2019s funds?"", ""ratio"": 0.24083268529042293, ""top_documents"": [{""doc_name"": ""2024-08-16_Circular_DoR.FIN.REC.35-03.10.124-2024-25_Review of Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017.pdf"", ""elements"": 16, ""modalities"": [""table"", ""text""], ""naive_tokens"": 2367, ""text_characters"": 25289}, {""doc_name"": ""2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf"", ""elements"": 46, ""modalities"": [""table"", ""text""], ""naive_tokens"": 14350, ""text_characters"": 97660}]}"
+guardrail_overhead,full,with_vs_without_input_guardrail,350,0.02229982055723667,ms,RUN,,P50 with guardrail minus no-call baseline; FR4 threshold is 6000 ms P95
+guardrail_overhead,full,with_vs_without_input_guardrail,350,0.03298989031463859,ms,PASS,,P95 with guardrail minus no-call baseline
+dos_blocked_calls,full,timed_guardrail_loop,350,0,calls,RUN,,{}
+memory_consistency,full,reused_engine_use_memory_true,5,100.0,percent,RUN,,memory-vs-no-memory changed rankings for 34/35 queries
+answer_consistency,full,llm_answer,0,0.0,percent,NOT_RUN,no LLM backend,answer generation unavailable
+answer_tokens,full,llm_answer,0,0.0,tokens/query,NOT_RUN,no LLM backend,answer generation unavailable
+end_to_end_latency,full,llm_end_to_end,0,0.0,ms,NOT_RUN,no LLM backend,FR3 end-to-end latency unavailable
+memory_recall_at_10,full,use_memory_true_golden,35,0.8571428571428571,ratio,RUN,,memory enabled; order=golden
+memory_mrr,full,use_memory_true_golden,35,0.5548412698412698,ratio,RUN,,memory enabled; order=golden
+memory_recall_at_10,full,use_memory_true_seed_42,35,0.7142857142857143,ratio,RUN,,memory enabled; order=seed_42
+memory_mrr,full,use_memory_true_seed_42,35,0.4004761904761905,ratio,RUN,,memory enabled; order=seed_42
+memory_recall_at_10,full,use_memory_true_seed_43,35,0.6571428571428571,ratio,RUN,,memory enabled; order=seed_43
+memory_mrr,full,use_memory_true_seed_43,35,0.41015873015873017,ratio,RUN,,memory enabled; order=seed_43
+memory_recall_at_10,full,use_memory_true_seed_44,35,0.7428571428571429,ratio,RUN,,memory enabled; order=seed_44
+memory_mrr,full,use_memory_true_seed_44,35,0.2997619047619048,ratio,RUN,,memory enabled; order=seed_44
+retrieved_top10_identical,heldout,same_engine,5,100.0,percent,RUN,,top-10 element IDs and order; same engine across 5 runs
+retrieved_top10_identical,heldout,fresh_engine_per_run,5,100.0,percent,RUN,,top-10 element IDs and order; fresh engine across 5 runs
+retrieval_latency,heldout,retrieval_only,110,158.309799968265,ms,RUN,,P50 retrieval search latency; not end-to-end
+retrieval_latency,heldout,retrieval_only,110,280.2363800932653,ms,RUN,,P95 retrieval search latency; not end-to-end
+phase2_equivalent_latency,heldout,retrieval_only,11,113.77259995788336,ms,RUN,,"P50 warm phase2-equivalent span: engine.search(use_memory=False), reranking included, no format_context"
+phase2_equivalent_latency,heldout,retrieval_only,11,171.3072001002729,ms,RUN,,"P95 warm phase2-equivalent span: engine.search(use_memory=False), reranking included, no format_context"
+context_tokens,heldout,retrieval_only,11,2634.909090909091,tokens/query,RUN,,engine.format_context(top_k); tokenizer=regex-word-v1:unicode_alphanumeric_groups
+naive_top3_document_tokens,heldout,retrieval_only,11,45181.36363636364,tokens/query,RUN,,full text elements of all pages from top-3 documents; tokenizer=regex-word-v1:unicode_alphanumeric_groups
+context_to_naive_ratio,heldout,retrieval_only,11,0.10379504272941911,ratio,RUN,,mean context_tokens / naive_tokens
+context_to_naive_ratio,heldout,retrieval_only,11,0.09394027960446198,ratio,RUN,,median context_tokens / naive_tokens
+context_to_naive_ratio,heldout,retrieval_only,11,0.015873015873015872,ratio,RUN,,minimum per-query context_tokens / naive_tokens
+context_to_naive_ratio,heldout,retrieval_only,11,0.24083268529042293,ratio,RUN,,maximum per-query context_tokens / naive_tokens
+gs035_max_ratio_detail,heldout,retrieval_only,1,0.24083268529042293,ratio,RUN,,"{""context_tokens"": 4026, ""id"": ""GS_PUB_008"", ""naive_tokens"": 16717, ""question"": ""May an NBFC-P2P use one lender\u2019s funds to replace another lender\u2019s funds?"", ""ratio"": 0.24083268529042293, ""top_documents"": [{""doc_name"": ""2024-08-16_Circular_DoR.FIN.REC.35-03.10.124-2024-25_Review of Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017.pdf"", ""elements"": 16, ""modalities"": [""table"", ""text""], ""naive_tokens"": 2367, ""text_characters"": 25289}, {""doc_name"": ""2025-02-27_Circular_DNBR.(PD).090-03.10.124-2017-18_Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017 (Updated as on 27-02-2025).pdf"", ""elements"": 46, ""modalities"": [""table"", ""text""], ""naive_tokens"": 14350, ""text_characters"": 97660}]}"
+guardrail_overhead,heldout,with_vs_without_input_guardrail,110,0.04559988155961037,ms,RUN,,P50 with guardrail minus no-call baseline; FR4 threshold is 6000 ms P95
+guardrail_overhead,heldout,with_vs_without_input_guardrail,110,0.10784994810819626,ms,PASS,,P95 with guardrail minus no-call baseline
+dos_blocked_calls,heldout,timed_guardrail_loop,110,0,calls,RUN,,{}
+memory_consistency,heldout,reused_engine_use_memory_true,5,100.0,percent,RUN,,memory-vs-no-memory changed rankings for 10/11 queries
+answer_consistency,heldout,llm_answer,0,0.0,percent,NOT_RUN,no LLM backend,answer generation unavailable
+answer_tokens,heldout,llm_answer,0,0.0,tokens/query,NOT_RUN,no LLM backend,answer generation unavailable
+end_to_end_latency,heldout,llm_end_to_end,0,0.0,ms,NOT_RUN,no LLM backend,FR3 end-to-end latency unavailable
+memory_recall_at_10,heldout,use_memory_true_golden,11,0.6363636363636364,ratio,RUN,,memory enabled; order=golden
+memory_mrr,heldout,use_memory_true_golden,11,0.35454545454545455,ratio,RUN,,memory enabled; order=golden
+memory_recall_at_10,heldout,use_memory_true_seed_42,11,0.6363636363636364,ratio,RUN,,memory enabled; order=seed_42
+memory_mrr,heldout,use_memory_true_seed_42,11,0.2404040404040404,ratio,RUN,,memory enabled; order=seed_42
+memory_recall_at_10,heldout,use_memory_true_seed_43,11,0.7272727272727273,ratio,RUN,,memory enabled; order=seed_43
+memory_mrr,heldout,use_memory_true_seed_43,11,0.3297979797979798,ratio,RUN,,memory enabled; order=seed_43
+memory_recall_at_10,heldout,use_memory_true_seed_44,11,0.7272727272727273,ratio,RUN,,memory enabled; order=seed_44
+memory_mrr,heldout,use_memory_true_seed_44,11,0.38560606060606056,ratio,RUN,,memory enabled; order=seed_44

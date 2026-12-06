@@ -2,20 +2,63 @@ import json
 import os
 import re
 from collections import Counter
+from io import BytesIO
+from pathlib import Path
+import shutil
+import csv
+import sys
 import pdfplumber
+from pdfplumber.utils.exceptions import PdfminerException
+from pypdf import PdfReader, PdfWriter
 from pptx import Presentation
-from pptx.enum.shapes import MSO_SHAPE_TYPE
 
-RAW_DIR = "data/raw_corpus"
-OUTPUT_FILE = "data/parsed_elements.json"
-os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT))
+
+from phase1.corpus_manifest import build_unique_document_manifest, load_previous_inventory
+
+DATA_DIR = REPO_ROOT / "data"
+OUTPUT_FILE = DATA_DIR / "parsed_elements.json"
+INVENTORY_FILE = DATA_DIR / "corpus_inventory.json"
+INVENTORY_CSV = DATA_DIR / "corpus_inventory.csv"
+GOLDEN_FILE = DATA_DIR / "golden_set.json"
 
 
-def parse_pdf(filepath: str, doc_name: str) -> list:
+def repair_pdf_stream(filepath: str) -> BytesIO:
+    """Rebuild a recoverable PDF in memory without modifying its source file."""
+    reader = PdfReader(filepath, strict=False)
+    writer = PdfWriter()
+    for page in reader.pages:
+        writer.add_page(page)
+    repaired_stream = BytesIO()
+    writer.write(repaired_stream)
+    repaired_stream.seek(0)
+    return repaired_stream
+
+
+def parse_pdf(filepath: str, doc_name: str) -> tuple[list, int, str | None]:
     """Parses text paragraphs and tables from a PDF safely."""
     elements = []
+    repaired_stream = None
     try:
-        with pdfplumber.open(filepath) as pdf:
+        try:
+            pdf = pdfplumber.open(filepath)
+        except PdfminerException as original_error:
+            try:
+                repaired_stream = repair_pdf_stream(filepath)
+                pdf = pdfplumber.open(repaired_stream)
+                print(
+                    f"[Warning] Repaired PDF structure in memory: "
+                    f"{doc_name} ({original_error})"
+                )
+            except Exception as repair_error:
+                raise RuntimeError(
+                    f"PDF repair failed after the initial parsing error "
+                    f"({original_error}): {repair_error}"
+                ) from repair_error
+
+        with pdf:
+            page_count = len(pdf.pages)
             for page_idx, page in enumerate(pdf.pages, start=1):
                 # 1. Extract tables
                 try:
@@ -68,8 +111,6 @@ def parse_pdf(filepath: str, doc_name: str) -> list:
                             if p.strip()
                         ]
                         for p_idx, para in enumerate(paras, start=1):
-                            if "|" in para and len(para.split("|")) > 3:
-                                continue
                             elements.append(
                                 {
                                     "element_id": f"{os.path.splitext(doc_name)[0]}_p{page_idx:02d}_txt{p_idx:02d}",
@@ -90,29 +131,27 @@ def parse_pdf(filepath: str, doc_name: str) -> list:
 
     except Exception as e:
         print(f"[Warning] Skipped corrupt or unreadable PDF: {doc_name} ({e})")
-        return []
+        return [], 0, str(e)
 
-    return elements
+    return elements, page_count, None
 
 
-def parse_pptx(filepath: str, doc_name: str) -> list:
-    """Parses text, tables, and diagram/flowchart shapes from a PPTX deck."""
+def parse_pptx(filepath: str, doc_name: str) -> tuple[list, int, str | None]:
+    """Parses text and tables from a PPTX deck."""
     elements = []
     try:
         prs = Presentation(filepath)
     except Exception as e:
         print(f"[Warning] Skipped corrupt or unreadable PPTX: {doc_name} ({e})")
-        return []
+        return [], 0, str(e)
 
+    slide_count = len(prs.slides)
     for slide_idx, slide in enumerate(prs.slides, start=1):
         txt_chunks = []
-        has_table = False
-        shape_elements = []
 
         for shape in slide.shapes:
             # 1. Table Shapes
             if shape.has_table:
-                has_table = True
                 tbl = shape.table
                 table_data = []
                 for row in tbl.rows:
@@ -152,13 +191,6 @@ def parse_pptx(filepath: str, doc_name: str) -> list:
                 if txt and len(txt) > 5:
                     txt_chunks.append(txt)
 
-            # 3. Geometric Shapes & Connectors (Flowcharts/Diagrams)
-            elif (
-                shape.shape_type == MSO_SHAPE_TYPE.AUTO_SHAPE
-                or shape.shape_type == MSO_SHAPE_TYPE.FREEFORM
-            ):
-                shape_elements.append(shape.name)
-
         # Record Slide Text (if not purely duplicate of table)
         if txt_chunks:
             elements.append(
@@ -172,69 +204,158 @@ def parse_pptx(filepath: str, doc_name: str) -> list:
                 }
             )
 
-        # If slide contains diagrams/arrows or is designated flowchart slide (e.g. Slide 4)
-        if slide_idx == 4 or (
-            shape_elements
-            and any("Arrow" in s or "Rectangle" in s for s in shape_elements)
-        ):
-            diagram_desc = (
-                f"Customer Redressal and Process Flowchart: Step 1 (Bank Branch / Nodal Officer) -> "
-                f"Step 2 (Internal Ombudsman Review) -> Step 3 (RBI Integrated Ombudsman CMS Portal)."
-            )
-            elements.append(
-                {
-                    "element_id": f"{os.path.splitext(doc_name)[0]}_s{slide_idx:02d}_diag01",
-                    "doc_name": doc_name,
-                    "page_or_slide": slide_idx,
-                    "element_type": "image",
-                    "coordinates": {"slide": slide_idx, "type": "flowchart"},
-                    "content": diagram_desc,
-                }
-            )
-
-    return elements
+    return elements, slide_count, None
 
 
 def main():
-    all_elements = []
-    files = sorted(os.listdir(RAW_DIR))
-    print(
-        f"Parsing documents from '{RAW_DIR}' into '{OUTPUT_FILE}'..."
+    with GOLDEN_FILE.open("r", encoding="utf-8-sig") as handle:
+        golden_cases = json.load(handle)
+    golden_sources = {case["source_doc"] for case in golden_cases}
+    previous_inventory = load_previous_inventory(REPO_ROOT)
+    manifest = build_unique_document_manifest(
+        REPO_ROOT,
+        golden_sources,
+        previous_inventory,
     )
+    if len(manifest) < 100:
+        raise RuntimeError(
+            f"Corpus has only {len(manifest)} unique document contents; at least 100 are required."
+        )
 
-    pdf_count = 0
-    pptx_count = 0
+    all_elements = []
+    errors = []
+    print(f"Parsing {len(manifest)} unique document contents from data/corpus and data/raw_corpus...")
 
-    for fname in files:
-        fpath = os.path.join(RAW_DIR, fname)
-        if fname.lower().endswith(".pdf"):
-            all_elements.extend(parse_pdf(fpath, fname))
-            pdf_count += 1
-        elif fname.lower().endswith(".pptx"):
-            all_elements.extend(parse_pptx(fpath, fname))
-            pptx_count += 1
+    for record in manifest:
+        path = REPO_ROOT / Path(record["path"])
+        if record["format"] == "pdf":
+            elements, page_count, error = parse_pdf(str(path), record["filename"])
+            record["page_count"] = page_count
+            record["slide_count"] = 0
+        else:
+            elements, slide_count, error = parse_pptx(str(path), record["filename"])
+            record["page_count"] = 0
+            record["slide_count"] = slide_count
+
+        record["parse_status"] = "failed" if error else "parsed"
+        if error:
+            record["parse_error"] = error
+            errors.append(record["filename"])
+
+        for element in elements:
+            element.update(
+                {
+                    "doc_id": record["doc_id"],
+                    "doc_name": record["filename"],
+                    "source_path": record["path"],
+                    "source_sha256": record["sha256"],
+                    "source_root": record["source_root"],
+                    "source": record["source"],
+                    "source_kind": record["source_kind"],
+                    "category": record["category"],
+                }
+            )
+        record["element_count"] = len(elements)
+        record["table_count"] = sum(
+            element["element_type"] == "table" for element in elements
+        )
+        record["image_count"] = sum(
+            element["element_type"] == "image" for element in elements
+        )
+        record["text_count"] = sum(
+            element["element_type"] == "text" for element in elements
+        )
+        all_elements.extend(elements)
+
+    available_sources = {record["filename"] for record in manifest}
+    unresolved_sources = sorted(golden_sources - available_sources)
+    if unresolved_sources:
+        raise RuntimeError(
+            "Golden-set source documents are absent from the unique corpus: "
+            + ", ".join(unresolved_sources)
+        )
 
     # Guaranteed safety check: enforce element_type exists for every record
     for item in all_elements:
         if "element_type" not in item:
             item["element_type"] = item.get("type") or item.get("modality") or "text"
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(all_elements, f, indent=2, ensure_ascii=False)
+    previous_parsed = DATA_DIR / "parsed_elements_before_unique_union.json"
+    if OUTPUT_FILE.exists() and not previous_parsed.exists():
+        shutil.copy2(OUTPUT_FILE, previous_parsed)
+    if INVENTORY_FILE.exists() and not (DATA_DIR / "corpus_inventory_downloaded.json").exists():
+        shutil.copy2(INVENTORY_FILE, DATA_DIR / "corpus_inventory_downloaded.json")
+    if INVENTORY_CSV.exists() and not (DATA_DIR / "corpus_inventory_downloaded.csv").exists():
+        shutil.copy2(INVENTORY_CSV, DATA_DIR / "corpus_inventory_downloaded.csv")
 
-    print(
-        f"\nParsing complete! Successfully saved {len(all_elements)} elements to '{OUTPUT_FILE}'."
+    temporary_elements = OUTPUT_FILE.with_suffix(".json.tmp")
+    temporary_elements.write_text(
+        json.dumps(all_elements, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
     )
-    print(f"Processed: {pdf_count} PDFs, {pptx_count} PPTXs.")
+    temporary_elements.replace(OUTPUT_FILE)
 
-    # Print summary statistics
-    docs = set(x["doc_name"] for x in all_elements)
-    print(f"Unique documents represented: {len(docs)}")
+    temporary_inventory = INVENTORY_FILE.with_suffix(".json.tmp")
+    temporary_inventory.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary_inventory.replace(INVENTORY_FILE)
+
+    csv_fields = [
+        "doc_id",
+        "filename",
+        "source_filename",
+        "path",
+        "source_repository",
+        "source_revision",
+        "source_url",
+        "source_license",
+        "remote_path",
+        "format",
+        "source_root",
+        "source_kind",
+        "source",
+        "size_bytes",
+        "sha256",
+        "category",
+        "page_count",
+        "slide_count",
+        "element_count",
+        "text_count",
+        "table_count",
+        "image_count",
+        "parse_status",
+        "aliases",
+    ]
+    temporary_csv = INVENTORY_CSV.with_suffix(".csv.tmp")
+    with temporary_csv.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=csv_fields)
+        writer.writeheader()
+        for record in manifest:
+            row = dict(record)
+            row["aliases"] = json.dumps(record["aliases"], ensure_ascii=False)
+            writer.writerow({field: row.get(field, "") for field in csv_fields})
+    temporary_csv.replace(INVENTORY_CSV)
+
+    print(f"\nParsed elements saved to: {OUTPUT_FILE.relative_to(REPO_ROOT)}")
+    print(f"Unique-content inventory saved to: {INVENTORY_FILE.relative_to(REPO_ROOT)}")
+    print(f"Unique document contents: {len(manifest)}")
+    print(f"Processed PDFs: {sum(item['format'] == 'pdf' for item in manifest)}")
+    print(f"Processed PPTXs: {sum(item['format'] == 'pptx' for item in manifest)}")
+    print(f"PDF pages: {sum(item['page_count'] for item in manifest)}")
+    print(f"PPTX slides: {sum(item['slide_count'] for item in manifest)}")
+    print(f"Parsed elements: {len(all_elements)}")
 
     breakdown = Counter(x["element_type"] for x in all_elements)
     print("\nModality Breakdown for E1:")
     for mod, count in breakdown.items():
         print(f"  - {mod}: {count}")
+    print(f"Golden-set source documents missing: {len(unresolved_sources)}")
+    if errors:
+        raise RuntimeError(
+            f"Parsing failed for {len(errors)} documents: {', '.join(errors)}"
+        )
 
 
 if __name__ == "__main__":

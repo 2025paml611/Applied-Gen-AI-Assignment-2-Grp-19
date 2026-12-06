@@ -11,9 +11,11 @@ import sys
 from pathlib import Path
 
 try:
+    from .corpus_store import missing_golden_sources
     from .retrieval_engine import RetrievalEngine
 except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from phase2.corpus_store import missing_golden_sources
     from phase2.retrieval_engine import RetrievalEngine
 
 
@@ -24,11 +26,25 @@ def reciprocal_rank(results, source_doc: str, source_page: int) -> float:
     return 0.0
 
 
-def run_benchmark(repo_root: Path, output_dir: Path, top_k: int = 10) -> dict:
-    engine = RetrievalEngine(repo_root)
-    golden_path = repo_root / "data" / "golden_set.json"
+def run_benchmark(
+    repo_root: Path,
+    output_dir: Path,
+    top_k: int = 10,
+    source_kind: str | None = "archive-mirror",
+    golden_path: Path | None = None,
+) -> dict:
+    engine = RetrievalEngine(repo_root, source_kind=source_kind)
+    golden_path = golden_path or repo_root / "data" / "golden_set.json"
     with golden_path.open("r", encoding="utf-8") as handle:
         golden = json.load(handle)
+
+    missing_sources = missing_golden_sources(golden, engine.elements)
+    if missing_sources:
+        selected = source_kind if source_kind is not None else "all source kinds"
+        raise ValueError(
+            f"Golden-set documents are absent from source_kind={selected!r}: "
+            f"{', '.join(missing_sources[:10])}"
+        )
 
     output_dir.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -71,6 +87,11 @@ def run_benchmark(repo_root: Path, output_dir: Path, top_k: int = 10) -> dict:
     p95_index = max(0, math_ceil(len(latencies) * 0.95) - 1)
     metrics = {
         "golden_questions": len(golden),
+        "corpus_source_kind": source_kind or "all",
+        "corpus_document_count": len(
+            {str(item.get("doc_id") or item.get("doc_name")) for item in engine.elements}
+        ),
+        "corpus_element_count": len(engine.elements),
         "top_k": top_k,
         f"recall_at_{top_k}": recall_hits / len(golden) if golden else 0.0,
         "mrr": sum(reciprocal_ranks) / len(reciprocal_ranks) if reciprocal_ranks else 0.0,
@@ -101,11 +122,30 @@ def math_ceil(value: float) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Benchmark the Phase 2 retrieval engine")
     parser.add_argument("--top-k", type=int, default=10)
-    parser.add_argument("--output-dir", type=Path, default=Path("output"))
+    parser.add_argument(
+        "--source-kind",
+        choices=("archive-mirror", "generated", "all"),
+        default="archive-mirror",
+        help="Corpus subset to evaluate (default: archive-mirror)",
+    )
+    parser.add_argument(
+        "--golden",
+        type=Path,
+        help="Golden-set JSON path (default: data/golden_set.json)",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path(__file__).resolve().parents[1]
+        / "artifacts"
+        / "benchmarks"
+        / "current",
+    )
     args = parser.parse_args()
 
     repo_root = Path(__file__).resolve().parent.parent
-    run_benchmark(repo_root, args.output_dir, args.top_k)
+    source_kind = None if args.source_kind == "all" else args.source_kind
+    run_benchmark(repo_root, args.output_dir, args.top_k, source_kind, args.golden)
 
 
 if __name__ == "__main__":

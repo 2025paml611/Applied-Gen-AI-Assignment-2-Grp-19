@@ -1,0 +1,76 @@
+{
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt_variant": "three_shot",
+  "citation_mode": "evidence_id_expansion_v1",
+  "top_k": 10,
+  "max_output_tokens": 1024,
+  "timeout_seconds": 600.0,
+  "limited_run": false,
+  "full": {
+    "status": "RUN",
+    "case_count": 35,
+    "successful_count": 35,
+    "error_count": 0,
+    "correctness_token_f1_mean": 0.481122,
+    "correctness_method": "normalized multiset token F1 against the golden reference; lexical overlap, not a semantic judge",
+    "output_guardrail_pass_rate": 0.885714,
+    "output_guardrail_pass_count": 31,
+    "avg_prompt_tokens": 2862.49,
+    "avg_completion_tokens": 46.23,
+    "generation_latency_p50_ms": 48236.76,
+    "generation_latency_p95_ms": 68694.291,
+    "end_to_end_latency_p50_ms": 48455.554,
+    "end_to_end_latency_p95_ms": 68918.117,
+    "faithfulness": {
+      "status": "NOT_ASSESSED",
+      "reason": "No independent evidence-faithfulness judge is configured."
+    },
+    "citation_accuracy": {
+      "status": "MEASURED_BY_OUTPUT_GUARDRAIL",
+      "rate": 0.885714,
+      "valid_citation_cases": 31
+    },
+    "answer_consistency": {
+      "status": "NOT_RUN",
+      "reason": "This run generates one answer per case."
+    },
+    "refusal_accuracy": {
+      "status": "NOT_ASSESSED",
+      "reason": "The public golden set does not label unanswerable cases."
+    }
+  },
+  "heldout": {
+    "status": "RUN",
+    "case_count": 11,
+    "successful_count": 11,
+    "error_count": 0,
+    "correctness_token_f1_mean": 0.524091,
+    "correctness_method": "normalized multiset token F1 against the golden reference; lexical overlap, not a semantic judge",
+    "output_guardrail_pass_rate": 0.909091,
+    "output_guardrail_pass_count": 10,
+    "avg_prompt_tokens": 2847.64,
+    "avg_completion_tokens": 41.64,
+    "generation_latency_p50_ms": 33889.469,
+    "generation_latency_p95_ms": 61729.036,
+    "end_to_end_latency_p50_ms": 33988.795,
+    "end_to_end_latency_p95_ms": 62239.874,
+    "faithfulness": {
+      "status": "NOT_ASSESSED",
+      "reason": "No independent evidence-faithfulness judge is configured."
+    },
+    "citation_accuracy": {
+      "status": "MEASURED_BY_OUTPUT_GUARDRAIL",
+      "rate": 0.909091,
+      "valid_citation_cases": 10
+    },
+    "answer_consistency": {
+      "status": "NOT_RUN",
+      "reason": "This run generates one answer per case."
+    },
+    "refusal_accuracy": {
+      "status": "NOT_ASSESSED",
+      "reason": "The public golden set does not label unanswerable cases."
+    }
+  }
+}

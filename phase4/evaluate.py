@@ -21,6 +21,7 @@ from typing import Any, Iterable
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
+from phase2.corpus_store import missing_golden_sources
 from phase2.retrieval_engine import RetrievalEngine
 from phase3.self_improving_loop import PromptOptimizer
 from phase3.guardrails import DoSProtection, InputGuardrails
@@ -159,10 +160,21 @@ def exact_two_sided_sign_test(wins: int, losses: int) -> dict[str, Any]:
     return {"n_excluding_ties": n, "p_value": p_value}
 
 
-def rerun_phase2_in_temp_dir() -> dict:
+def rerun_phase2_in_temp_dir(source_kind: str | None, golden_path: Path) -> dict:
     with tempfile.TemporaryDirectory(prefix="phase4_phase2_") as temp_dir:
         result = subprocess.run(
-            [sys.executable, "phase2/run_demo.py", "--top-k", "10", "--output-dir", temp_dir],
+            [
+                sys.executable,
+                "phase2/run_demo.py",
+                "--source-kind",
+                source_kind or "all",
+                "--golden",
+                str(golden_path.resolve()),
+                "--top-k",
+                "10",
+                "--output-dir",
+                temp_dir,
+            ],
             cwd=REPO_ROOT, check=True, capture_output=True, text=True,
         )
         metrics_path = Path(temp_dir) / "phase2_retrieval_metrics.json"
@@ -177,7 +189,11 @@ def count_tokens(text: str) -> int:
     return len(TOKEN_RE.findall(text))
 
 
-def run_memory_order_evaluation(cases: list[dict], top_k: int = 10) -> dict:
+def run_memory_order_evaluation(
+    cases: list[dict],
+    top_k: int = 10,
+    source_kind: str | None = "archive-mirror",
+) -> dict:
     """Measure memory-enabled retrieval in golden and deterministic shuffled orders."""
     orders: list[tuple[str, list[dict]]] = [("golden", list(cases))]
     for seed in (42, 43, 44):
@@ -187,7 +203,7 @@ def run_memory_order_evaluation(cases: list[dict], top_k: int = 10) -> dict:
 
     results: dict[str, dict] = {}
     for order_name, ordered_cases in orders:
-        engine = RetrievalEngine(REPO_ROOT)
+        engine = RetrievalEngine(REPO_ROOT, source_kind=source_kind)
         engine.memory.clear()
         per_case = []
         for case in ordered_cases:
@@ -208,7 +224,13 @@ def run_memory_order_evaluation(cases: list[dict], top_k: int = 10) -> dict:
     return results
 
 
-def run_e6(engine: RetrievalEngine, cases: list[dict], runs: int, top_k: int) -> dict:
+def run_e6(
+    engine: RetrievalEngine,
+    cases: list[dict],
+    runs: int,
+    top_k: int,
+    golden_path: Path,
+) -> dict:
     """Run retrieval-only consistency, latency, token, and guardrail benchmarks."""
     same_engine_results: dict[str, list[tuple[str, ...]]] = {}
     fresh_engine_results: dict[str, list[tuple[str, ...]]] = {}
@@ -217,6 +239,7 @@ def run_e6(engine: RetrievalEngine, cases: list[dict], runs: int, top_k: int) ->
     phase2_equivalent_latencies_ms: list[float] = []
 
     for run_index in range(runs):
+        fresh_engine = RetrievalEngine(REPO_ROOT, source_kind=engine.source_kind)
         for case in cases:
             started = time.perf_counter()
             results = engine.search(case["question"], top_k=top_k, use_memory=False)
@@ -225,7 +248,6 @@ def run_e6(engine: RetrievalEngine, cases: list[dict], runs: int, top_k: int) ->
                 tuple(result.element_id for result in results)
             )
 
-            fresh_engine = RetrievalEngine(REPO_ROOT)
             started = time.perf_counter()
             fresh_results = fresh_engine.search(case["question"], top_k=top_k, use_memory=False)
             retrieval_latencies_ms.append((time.perf_counter() - started) * 1000.0)
@@ -233,7 +255,7 @@ def run_e6(engine: RetrievalEngine, cases: list[dict], runs: int, top_k: int) ->
                 tuple(result.element_id for result in fresh_results)
             )
 
-    memory_engine = RetrievalEngine(REPO_ROOT)
+    memory_engine = RetrievalEngine(REPO_ROOT, source_kind=engine.source_kind)
     for run_index in range(runs):
         memory_engine.memory.clear()
         for case in cases:
@@ -255,7 +277,7 @@ def run_e6(engine: RetrievalEngine, cases: list[dict], runs: int, top_k: int) ->
         for sequences in memory_engine_results.values()
     ) / len(memory_engine_results) if memory_engine_results else 0.0
 
-    phase2_engine = RetrievalEngine(REPO_ROOT)
+    phase2_engine = RetrievalEngine(REPO_ROOT, source_kind=engine.source_kind)
     for case in cases:
         started = time.perf_counter()
         phase2_engine.search(case["question"], top_k=top_k, use_memory=False)
@@ -367,9 +389,13 @@ def run_e6(engine: RetrievalEngine, cases: list[dict], runs: int, top_k: int) ->
             (guardrail_with_ms[-1] - guardrail_without_ms[-1]) / 1000.0
         )
 
-    phase2_temp_metrics = rerun_phase2_in_temp_dir()
+    phase2_temp_metrics = rerun_phase2_in_temp_dir(engine.source_kind, golden_path)
 
-    memory_order_metrics = run_memory_order_evaluation(cases, top_k)
+    memory_order_metrics = run_memory_order_evaluation(
+        cases,
+        top_k,
+        source_kind=engine.source_kind,
+    )
 
     return {
         "runs": runs,
@@ -436,7 +462,12 @@ def cpu_name() -> str:
     return name if name else platform.machine()
 
 
-def run_manifest(git_commit: str, top_k: int, golden_path: Path) -> dict:
+def run_manifest(
+    git_commit: str,
+    top_k: int,
+    golden_path: Path,
+    engine: RetrievalEngine,
+) -> dict:
     return {
         "seed": 42,
         "git_commit": git_commit,
@@ -450,6 +481,11 @@ def run_manifest(git_commit: str, top_k: int, golden_path: Path) -> dict:
         "top_k": top_k,
         "golden_set": str(golden_path),
         "retrieval_only": True,
+        "corpus_source_kind": engine.source_kind or "all",
+        "corpus_document_count": len(
+            {str(item.get("doc_id") or item.get("doc_name")) for item in engine.elements}
+        ),
+        "corpus_element_count": len(engine.elements),
         "answer_metrics": {
             "status": "NOT_RUN",
             "reason": NOT_RUN_REASON,
@@ -483,7 +519,7 @@ def write_json(path: Path, value: dict) -> None:
 
 
 def read_recorded_phase2(repo_root: Path) -> dict | None:
-    path = repo_root / "output" / "phase2_retrieval_metrics.json"
+    path = repo_root / "artifacts" / "benchmarks" / "current" / "phase2_retrieval_metrics.json"
     if not path.exists():
         return None
     return load_json(path)
@@ -738,7 +774,7 @@ def write_e6_csv(path: Path, e6_results: dict[str, dict]) -> None:
 def committed_phase2_latency_baseline() -> dict | None:
     try:
         result = subprocess.run(
-            ["git", "show", "HEAD:output/phase2_retrieval_metrics.json"],
+            ["git", "show", "HEAD:artifacts/benchmarks/current/phase2_retrieval_metrics.json"],
             cwd=REPO_ROOT, check=True, capture_output=True, text=True,
         )
         return json.loads(result.stdout)
@@ -797,7 +833,7 @@ def build_e6_section(e6_results: dict[str, dict]) -> str:
     sections.append(
         "\nLatency coverage: phase2/run_demo.py starts its timer immediately before `engine.search(..., use_memory=False, top_k=10)` and does not include engine construction or `format_context`; reranking is inside `search`. "
         "A cold engine search additionally includes TF-IDF/BM25 index construction only outside the Phase 2 timer, while that construction occurs when `RetrievalEngine` is created. "
-        "The general E6 retrieval timer covers the same `search` span, plus fresh-engine searches also include engine construction in their loop; phase2-equivalent values below isolate the warm `search` span."
+        "The general E6 retrieval timer covers the same warm `search` span; each fresh engine is constructed once per run outside the per-query timer. Phase2-equivalent values below also isolate warm `search`."
     )
     temp_metrics = result.get("phase2_temp_metrics")
     machine = result.get("machine", {})
@@ -890,8 +926,18 @@ def main() -> int:
     parser.add_argument("--split", choices=("full", "heldout", "both"), default="both")
     parser.add_argument("--runs", type=int, default=5)
     parser.add_argument("--top-k", type=int, default=10)
+    parser.add_argument(
+        "--source-kind",
+        choices=("archive-mirror", "generated", "all"),
+        default="archive-mirror",
+        help="Corpus subset to evaluate (default: archive-mirror)",
+    )
     parser.add_argument("--golden", type=Path, default=REPO_ROOT / "data" / "golden_set.json")
-    parser.add_argument("--output-dir", type=Path, default=REPO_ROOT / "output" / "phase4")
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=REPO_ROOT / "artifacts" / "benchmarks" / "current" / "phase4",
+    )
     args = parser.parse_args()
 
     if args.runs < 1:
@@ -908,7 +954,16 @@ def main() -> int:
     print(f"Full golden set: {len(full_cases)} cases | modalities: {modality_counts(full_cases)}")
     print(f"Held-out split: {len(heldout_cases)} cases | modalities: {modality_counts(heldout_cases)}")
 
-    engine = RetrievalEngine(REPO_ROOT)
+    source_kind = None if args.source_kind == "all" else args.source_kind
+    engine = RetrievalEngine(REPO_ROOT, source_kind=source_kind)
+    missing_sources = missing_golden_sources(full_cases, engine.elements)
+    if missing_sources:
+        selected = source_kind if source_kind is not None else "all source kinds"
+        parser.error(
+            f"golden-set documents are absent from source_kind={selected!r}: "
+            f"{', '.join(missing_sources[:10])}; select the matching source kind "
+            "or rebuild the golden set"
+        )
 
     selected_full = full_cases if args.split in {"full", "both"} else []
     selected_heldout = heldout_cases if args.split in {"heldout", "both"} else []
@@ -935,7 +990,7 @@ def main() -> int:
     write_failure_candidates(failure_path, "full", full_rows)
     write_failure_candidates(failure_path, "heldout", heldout_rows, append=True)
 
-    manifest = run_manifest(git_commit(), args.top_k, golden_path)
+    manifest = run_manifest(git_commit(), args.top_k, golden_path, engine)
     manifest["split_source"] = "phase3/self_improving_loop.py:PromptOptimizer.test_set"
     manifest["full_case_count"] = len(selected_full)
     manifest["heldout_case_count"] = len(selected_heldout)
@@ -1031,7 +1086,13 @@ def main() -> int:
         for split_name, cases in (("full", selected_full), ("heldout", selected_heldout)):
             if not cases:
                 continue
-            e6_results[split_name] = run_e6(engine, cases, args.runs, args.top_k)
+            e6_results[split_name] = run_e6(
+                engine,
+                cases,
+                args.runs,
+                args.top_k,
+                golden_path,
+            )
         write_e6_csv(output_dir / "e6_nonfunctional.csv", e6_results)
         log_dir = output_dir / "run_logs"
         log_dir.mkdir(parents=True, exist_ok=True)

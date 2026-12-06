@@ -1,0 +1,10 @@
+id,split,modality,question,reference_answer,status,answer,token_f1,output_guardrail_status,citations_found,prompt_tokens,completion_tokens,generation_latency_ms,end_to_end_latency_ms,error
+GS_PUB_001,dev,text,What information must a digital lending service provider show to let a borrower compare matching loan offers?,"The digital view must show each regulated entity's name, the loan amount and tenor, APR, monthly repayment obligation, applicable penal charges, and a link to that entity's Key Fact Statement.",RUN,"According to the provided circulars and slides, a digital lending service provider (LSP) must show the following information to let a borrower compare matching loan offers:
+
+- The name(s) of the RE (Receivers) extending the loan offer
+- Amount and tenor of loan
+- APR (Annual Percentage Rate)
+- Monthly repayment obligation
+- Penal charges (if applicable)
+
+This information shall be displayed in a way that enables the borrower to make a fair comparison between various offers. A link to the Know Your Customer (KFS) shall also be provided in respect of each of the REs [Source: 2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf, Page/Slide: 7].",0.388889,PASSED,"[[""2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf"", ""7""]]",2969,191,62961.8934,63094.02,

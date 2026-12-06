@@ -1,0 +1,10 @@
+numpy
+scikit-learn
+reportlab
+python-pptx
+pdfplumber
+pypdf
+pandas
+scipy
+pytest
+pytest-mock

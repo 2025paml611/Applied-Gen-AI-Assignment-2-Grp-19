@@ -70,6 +70,33 @@ class BM25Index:
         return scores
 
 
+
+
+def reciprocal_rank_fusion(
+    score_lists: Sequence[np.ndarray],
+    k: int = 60
+) -> np.ndarray:
+    """Combine ranked retrieval results using Reciprocal Rank Fusion."""
+
+    if not score_lists:
+        raise ValueError("At least one ranking is required")
+
+    result = np.zeros(len(score_lists[0]), dtype=np.float64)
+
+    for scores in score_lists:
+        scores = np.asarray(scores)
+        valid_indices = np.flatnonzero(scores > 0)
+
+        ranked_indices = valid_indices[
+            np.argsort(-scores[valid_indices], kind="stable")
+        ]
+
+        for rank, index in enumerate(ranked_indices, start=1):
+            result[index] += 1.0 / (k + rank)
+
+    return result
+
+
 def split_into_chunks(content: str, max_chars: int = 700) -> list[str]:
     """Preserve regulatory clauses and attach section headings to clause i."""
 
@@ -106,8 +133,13 @@ def split_into_chunks(content: str, max_chars: int = 700) -> list[str]:
 
 
 class HybridRetriever:
-    def __init__(self, elements: Sequence[dict]):
+    def __init__(self, elements: Sequence[dict], fusion_method: str = 'weighted'):
         self.elements = list(elements)
+
+        if fusion_method not in {"weighted", "rrf"}:
+            raise ValueError("fusion_method must be 'weighted' or 'rrf'")
+
+        self.fusion_method = fusion_method
 
         if not self.elements:
             raise ValueError("Cannot build a retriever from an empty corpus")
@@ -191,10 +223,19 @@ class HybridRetriever:
 
         sparse_scores = self.bm25.search(query)
 
-        dense_scores = self._normalize(dense_scores)
-        sparse_scores = self._normalize(sparse_scores)
+        if self.fusion_method == "rrf":
+            fused = reciprocal_rank_fusion(
+                [dense_scores, sparse_scores],
+                k=60
+            )
+        else:
+            normalized_tfidf = self._normalize(dense_scores)
+            normalized_bm25 = self._normalize(sparse_scores)
 
-        fused = 0.65 * dense_scores + 0.35 * sparse_scores
+            fused = (
+                0.65 * normalized_tfidf
+                + 0.35 * normalized_bm25
+            )
 
         candidates = []
 

@@ -22,6 +22,64 @@ Group project for PCAM ZG516 Applied Generative AI, Assignment 2 Part A. The rep
 
 The phase packages remain at the repository root because the notebook and existing imports use their package names. Operational scripts, tests, documentation, and benchmark outputs are grouped in their respective top-level folders.
 
+
+## Phase 2: Retrieval Engine, Memory and Cache
+
+### Retrieval Architecture
+
+Phase 2 implements the following components:
+
+1. **TF-IDF Index:** In-memory lexical retrieval using unigram and bigram features.
+2. **BM25:** Ranking based on term frequency and inverse document frequency.
+3. **Weighted Fusion:** Combines normalized TF-IDF and BM25 scores using weights 0.65 and 0.35.
+4. **Reciprocal Rank Fusion (RRF):** Combines rankings using reciprocal rank scores.
+5. **Conversation Memory:** Maintains recent conversation turns and expands follow-up queries.
+6. **LRU Query Cache:** Stores retrieval results in memory and tracks hits, misses and hit rate.
+
+The implementation uses in-memory TF-IDF and BM25 indexes. It does not use an external vector database or dense embedding model.
+
+### Weighted Fusion vs RRF Evaluation
+
+Both methods were evaluated using the same 35 questions from data/golden_set.json.
+
+| Metric | Weighted Fusion | RRF |
+|---|---:|---:|
+| Recall@1 | 0.4000 | 0.4571 |
+| Recall@5 | 0.7429 | 0.7714 |
+| Recall@10 | 0.8857 | 0.9143 |
+| MRR | 0.5603 | 0.6034 |
+| NDCG@10 | 0.6385 | 0.6778 |
+| P50 latency (ms) | 131.24 | 161.92 |
+| P95 latency (ms) | 194.35 | 237.32 |
+
+RRF achieved better retrieval metrics, while weighted fusion had lower latency. Both methods are retained.
+
+### LRU Query Cache Verification
+
+| Measurement | Result |
+|---|---:|
+| First search | 101.51 ms |
+| Second search | 0.22 ms |
+| Cache hits | 1 |
+| Cache misses | 1 |
+| Cache entries | 1 |
+| Hit rate | 50% |
+| Retrieved results identical | Yes |
+
+The cache is in-memory and does not persist across application restarts. Latency values represent a single demonstration.
+
+### Phase 2 Testing
+
+The Phase 2 test suite contains 14 passing tests.
+
+| Component | Tests passed |
+|---|---:|
+| Query Cache | 5 |
+| Corpus Store | 3 |
+| Hybrid Retriever | 2 |
+| Retrieval Engine | 4 |
+| Total | 14/14 |
+
 ## Setup
 
 Use Python 3.10 or later and run commands from the repository root:

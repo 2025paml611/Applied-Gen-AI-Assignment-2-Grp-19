@@ -8,6 +8,7 @@ from typing import Iterable
 from .corpus_store import load_corpus
 from .hybrid_retriever import HybridRetriever, RetrievalResult
 from .memory import ConversationMemory
+from .cache import QueryCache
 
 
 class RetrievalEngine:
@@ -21,6 +22,7 @@ class RetrievalEngine:
         self.elements = load_corpus(self.repo_root, source_kind=source_kind)
         self.retriever = HybridRetriever(self.elements)
         self.memory = ConversationMemory()
+        self.cache = QueryCache(max_size=100)
 
     def search(
         self,
@@ -31,16 +33,42 @@ class RetrievalEngine:
         category: str | None = None,
         use_memory: bool = True,
     ) -> list[RetrievalResult]:
+
         expanded_query = self.memory.expanded_query(query) if use_memory else query
-        results = self.retriever.retrieve(
-            expanded_query,
-            top_k=top_k,
-            modality=modality,
-            doc_name=doc_name,
-            category=category,
+
+        # Include all retrieval parameters in the cache key.
+        # This prevents results from different filters or fusion methods
+        # from being incorrectly reused.
+        cache_key = (
+            expanded_query.strip().lower(),
+            top_k,
+            modality,
+            doc_name,
+            category,
+            getattr(self.retriever, "fusion_method", "unknown"),
         )
+
+        cache_hit, cached_results = self.cache.get(cache_key)
+
+        if cache_hit:
+            results = list(cached_results)
+        else:
+            results = self.retriever.retrieve(
+                expanded_query,
+                top_k=top_k,
+                modality=modality,
+                doc_name=doc_name,
+                category=category,
+            )
+
+            self.cache.set(cache_key, list(results))
+
         if use_memory:
-            self.memory.add(query, [result.citation() for result in results])
+            self.memory.add(
+                query,
+                [result.citation() for result in results]
+            )
+
         return results
 
     def format_context(self, results: Iterable[RetrievalResult]) -> str:
@@ -52,4 +80,3 @@ class RetrievalEngine:
                 f"Page/Slide: {result.page_or_slide}]\n{result.content}"
             )
         return "\n\n---\n\n".join(blocks)
-

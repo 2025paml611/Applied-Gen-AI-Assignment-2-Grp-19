@@ -72,30 +72,51 @@ class BM25Index:
 
 class HybridRetriever:
     def __init__(self, elements: Sequence[dict]):
-        self.elements = list(elements)
-        if not self.elements:
-            raise ValueError("Cannot build a retriever from an empty corpus")
+    self.elements = list(elements)
 
-        self.documents = [
-            " ".join(
-                [
-                    str(item.get("doc_name", "")),
-                    str(item.get("category", "")),
-                    str(item.get("modality", "")),
-                    str(item.get("content", "")),
-                ]
-            )
-            for item in self.elements
-        ]
-        self.vectorizer = TfidfVectorizer(
-            lowercase=True,
-            stop_words="english",
-            ngram_range=(1, 2),
-            sublinear_tf=True,
-            max_df=0.90,
-        )
-        self.tfidf = self.vectorizer.fit_transform(self.documents)
-        self.bm25 = BM25Index(self.documents)
+    if not self.elements:
+        raise ValueError("Cannot build a retriever from an empty corpus")
+
+    # Create paragraph-level retrieval chunks
+    self.retrieval_units = []
+    self.unit_to_element = []
+
+    for element_index, item in enumerate(self.elements):
+
+        content = str(item.get("content", ""))
+
+        chunks = split_into_chunks(content)
+
+        for chunk in chunks:
+
+            self.retrieval_units.append({
+                "element_index": element_index,
+                "content": chunk
+            })
+
+            self.unit_to_element.append(element_index)
+
+    # Build searchable documents from chunks
+    self.documents = [
+        " ".join([
+            str(self.elements[unit["element_index"]].get("doc_name", "")),
+            str(self.elements[unit["element_index"]].get("category", "")),
+            str(self.elements[unit["element_index"]].get("modality", "")),
+            unit["content"]
+        ])
+        for unit in self.retrieval_units
+    ]
+
+    self.vectorizer = TfidfVectorizer(
+        lowercase=True,
+        stop_words="english",
+        ngram_range=(1, 2),
+        sublinear_tf=True,
+        max_df=0.90,
+    )
+
+    self.tfidf = self.vectorizer.fit_transform(self.documents)
+    self.bm25 = BM25Index(self.documents)
 
     @staticmethod
     def _normalize(scores: np.ndarray) -> np.ndarray:

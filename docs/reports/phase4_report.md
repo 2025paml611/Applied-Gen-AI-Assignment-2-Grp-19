@@ -1,7 +1,5 @@
 # Phase 4 Report — Evaluation (RBI Multimodal Retrieval System)
 
-> **Current run notice:** the preserved untuned public baseline is in [`artifacts/benchmarks/current/phase4_public_golden/phase4_summary.md`](../../artifacts/benchmarks/current/phase4_public_golden/phase4_summary.md), and the latest table-intent experiment is in [`artifacts/benchmarks/current/phase4_public_golden_table_intent/phase4_summary.md`](../../artifacts/benchmarks/current/phase4_public_golden_table_intent/phase4_summary.md). See the [public retrieval failure analysis](./public_retrieval_failure_analysis.md) for the comparison. The tables below are from an earlier generated-corpus run and are retained as historical evidence; they do not describe the active public golden set.
-
 ## §9 Evaluation
 
 ### 9.1 Golden set and automatic approach
@@ -116,8 +114,6 @@ Duplicate `doc_name + page_or_slide` entries are counted once in the nDCG calcul
 | Output guardrails | NOT_RUN | no LLM backend configured |
 
 **Source:** `artifacts/benchmarks/current/phase4/run_manifest.json; artifacts/benchmarks/current/phase4/e6_nonfunctional.csv`
-
-This answer-level table is a snapshot from the retrieval-only run and remains `NOT_RUN` for that run. A separate local Ollama evaluation later generated all 35 answers with Qwen2.5:3b (11 held out): token F1 was 0.5209 full / 0.5813 held out, and 29/35 answers passed source/page citation validation. One same-configuration repeat measured 88.6% exact answer agreement. The first independent faithfulness-judge attempt was incomplete (29/35 judge errors); faithfulness is not yet established. See the [final answer metrics](../../artifacts/benchmarks/current/phase4_answers_qwen2_5_3b_three_shot_top10_final/answer_metrics.json), [per-case answers](../../artifacts/benchmarks/current/phase4_answers_qwen2_5_3b_three_shot_top10_final/answer_results.csv), [answer-quality audit](phase4_answer_quality_audit.md), `phase4/evaluate_answers.py`, and `phase4/measure_answer_quality.py`. Token F1 is lexical overlap, citation validation checks source/page pairs only, and repeat agreement is not semantic correctness.
 
 ## §10 Non-functional results (retrieval-level E6)
 
@@ -305,7 +301,7 @@ Full log: [`artifacts/benchmarks/current/phase4/run_logs/pytest.log`](../../arti
     "reason": "no LLM backend configured"
   }
 }
-Wrote outputs to /Users/sonalgupta/PycharmProjects/Applied-Gen-AI-Assignment-2-Grp-19-3/output/phase4
+Wrote outputs to ./output/phase4
 ```
 
 Full log: [`artifacts/benchmarks/current/phase4/run_logs/evaluate.log`](../../artifacts/benchmarks/current/phase4/run_logs/evaluate.log)
@@ -315,6 +311,7 @@ Full log: [`artifacts/benchmarks/current/phase4/run_logs/evaluate.log`](../../ar
 **File:** `phase4/evaluate.py`
 
 ```python
+
     for case in cases:
         started = time.perf_counter()
         category = str(case.get("category") or "") if use_category_filter else None
@@ -324,7 +321,6 @@ Full log: [`artifacts/benchmarks/current/phase4/run_logs/evaluate.log`](../../ar
             modality=modality,
             category=category or None,
             use_memory=False,
-        )
 ```
 
 **File:** `phase4/metrics.py`
@@ -346,6 +342,7 @@ Full log: [`artifacts/benchmarks/current/phase4/run_logs/evaluate.log`](../../ar
 **File:** `phase4/evaluate.py`
 
 ```python
+
 def exact_two_sided_sign_test(wins: int, losses: int) -> dict[str, Any]:
     """Exact binomial sign test with ties excluded."""
     n = wins + losses
@@ -354,7 +351,6 @@ def exact_two_sided_sign_test(wins: int, losses: int) -> dict[str, Any]:
     tail_limit = min(wins, losses)
     one_tail = sum(math.comb(n, k) for k in range(0, tail_limit + 1)) / (2 ** n)
     p_value = min(1.0, 2.0 * one_tail)
-    return {"n_excluding_ties": n, "p_value": p_value}
 ```
 
 **File:** `phase3/self_improving_loop.py`

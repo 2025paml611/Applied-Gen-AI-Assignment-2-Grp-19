@@ -1,24 +1,26 @@
 {
-  "status": "PARTIAL",
+  "status": "COMPLETE",
   "source_case_count": 35,
   "repeat_generation_errors": 0,
-  "judge_errors": 29,
+  "judge_errors": 0,
   "answer_consistency": {
     "status": "ASSESSED",
     "paired_cases": 35,
-    "exact_answer_match_rate": 0.8857142857142857,
-    "mean_token_f1": 0.9773426282743054,
-    "citation_set_match_rate": 0.9428571428571428,
+    "exact_answer_match_rate": 1.0,
+    "mean_token_f1": 1.0,
+    "citation_set_match_rate": 1.0,
     "note": "One repeat per answer; paired lexical agreement is not semantic equivalence."
   },
   "faithfulness": {
     "status": "ASSESSED",
-    "judge_model": "deepseek-r1:7b",
-    "judged_cases": 6,
+    "judge_model": "qwen2.5:7b-instruct",
+    "judged_cases": 35,
     "label_counts": {
-      "SUPPORTED": 6
+      "SUPPORTED": 25,
+      "UNSUPPORTED": 8,
+      "PARTIAL": 2
     },
-    "fully_supported_rate": 1.0,
+    "fully_supported_rate": 0.7142857142857143,
     "note": "Independent local LLM-judge estimate; manually review borderline labels."
   }
 }

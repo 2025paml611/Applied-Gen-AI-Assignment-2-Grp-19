@@ -1,6 +1,6 @@
 {
   "backend": "ollama",
-  "model": "qwen2.5:3b",
+  "model": "qwen2.5:7b-instruct",
   "prompt_variant": "three_shot",
   "answer_pipeline_version": "2",
   "citation_mode": "evidence_id_expansion_v1",
@@ -15,24 +15,24 @@
     "case_count": 35,
     "successful_count": 35,
     "error_count": 0,
-    "correctness_token_f1_mean": 0.520857,
+    "correctness_token_f1_mean": 0.542417,
     "correctness_method": "normalized multiset token F1 against the golden reference; lexical overlap, not a semantic judge",
-    "output_guardrail_pass_rate": 0.857143,
-    "output_guardrail_pass_count": 30,
-    "avg_prompt_tokens": 2917.4,
-    "avg_completion_tokens": 53.17,
-    "generation_latency_p50_ms": 39608.38,
-    "generation_latency_p95_ms": 74899.858,
-    "end_to_end_latency_p50_ms": 39841.215,
-    "end_to_end_latency_p95_ms": 75081.777,
+    "output_guardrail_pass_rate": 0.771429,
+    "output_guardrail_pass_count": 27,
+    "avg_prompt_tokens": 2701.51,
+    "avg_completion_tokens": 38.63,
+    "generation_latency_p50_ms": 6565.452,
+    "generation_latency_p95_ms": 8562.775,
+    "end_to_end_latency_p50_ms": 6611.36,
+    "end_to_end_latency_p95_ms": 8632.055,
     "faithfulness": {
       "status": "NOT_ASSESSED",
       "reason": "No independent evidence-faithfulness judge is configured."
     },
     "citation_accuracy": {
       "status": "MEASURED_BY_OUTPUT_GUARDRAIL",
-      "rate": 0.828571,
-      "valid_citation_cases": 29
+      "rate": 0.742857,
+      "valid_citation_cases": 26
     },
     "answer_consistency": {
       "status": "NOT_RUN",
@@ -48,24 +48,24 @@
     "case_count": 11,
     "successful_count": 11,
     "error_count": 0,
-    "correctness_token_f1_mean": 0.581251,
+    "correctness_token_f1_mean": 0.58017,
     "correctness_method": "normalized multiset token F1 against the golden reference; lexical overlap, not a semantic judge",
-    "output_guardrail_pass_rate": 1.0,
-    "output_guardrail_pass_count": 11,
-    "avg_prompt_tokens": 2895.55,
-    "avg_completion_tokens": 55.09,
-    "generation_latency_p50_ms": 31612.717,
-    "generation_latency_p95_ms": 63944.163,
-    "end_to_end_latency_p50_ms": 31744.717,
-    "end_to_end_latency_p95_ms": 64250.834,
+    "output_guardrail_pass_rate": 0.818182,
+    "output_guardrail_pass_count": 9,
+    "avg_prompt_tokens": 2598.27,
+    "avg_completion_tokens": 43.09,
+    "generation_latency_p50_ms": 6400.466,
+    "generation_latency_p95_ms": 7741.656,
+    "end_to_end_latency_p50_ms": 6467.152,
+    "end_to_end_latency_p95_ms": 7801.307,
     "faithfulness": {
       "status": "NOT_ASSESSED",
       "reason": "No independent evidence-faithfulness judge is configured."
     },
     "citation_accuracy": {
       "status": "MEASURED_BY_OUTPUT_GUARDRAIL",
-      "rate": 1.0,
-      "valid_citation_cases": 11
+      "rate": 0.818182,
+      "valid_citation_cases": 9
     },
     "answer_consistency": {
       "status": "NOT_RUN",

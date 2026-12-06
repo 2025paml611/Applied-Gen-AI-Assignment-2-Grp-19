@@ -1,0 +1,11 @@
+{
+  "golden_questions": 35,
+  "corpus_source_kind": "archive-mirror",
+  "corpus_document_count": 119,
+  "corpus_element_count": 7111,
+  "top_k": 10,
+  "recall_at_10": 0.8857142857142857,
+  "mrr": 0.5603061224489796,
+  "p50_latency_ms": 28.884,
+  "p95_latency_ms": 45.02
+}

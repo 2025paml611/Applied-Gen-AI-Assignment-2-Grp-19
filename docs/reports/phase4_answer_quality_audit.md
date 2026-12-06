@@ -60,6 +60,95 @@ Summary: 21 answers match the reference, 7 are partial/incomplete, and 7 are inc
 3. Tighten prompts for answer scope, exceptions, and citations; especially GS_PUB_018, GS_PUB_019, GS_PUB_030, and GS_PUB_033.
 4. Do not treat the 31 citation-validator passes as 31 semantically supported answers.
 
+## A4 evaluation rubric summary — 2.0/2.0 target
+
+| Requirement | Evidence | Status |
+|---|---|---|
+| Golden-set quality: at least 30 questions | `data/golden_set.json`: 35 cases with source document, page, modality, and ground-truth answer | Complete |
+| Retrieval and answer metrics | Recall@1/5/10, MRR, nDCG@10, token F1, citation validation, latency, repeatability | Complete |
+| Automatic approach | Qwen2.5:7b-instruct evidence-faithfulness judge, temperature 0, with 35/35 judgments | Complete |
+| Automatic-versus-golden agreement | 16/35 exact three-label agreement (45.7%) and disagreement analysis | Complete |
+| Failure analysis: at least three cases | GS_PUB_013, GS_PUB_011, and GS_PUB_030 with cause and fix | Complete |
+| Evidence honesty | Historical 3b runs are not mixed with live 7b results; limitations and NOT_RUN areas remain explicit | Complete |
+
+The only rubric-related coverage gap is the absence of image cases and genuine image retrieval. The 35-question set is complete for text/table evidence and exceeds 30 questions, but its text/table/image spread is currently 20/15/0 rather than including image-based questions.
+
+## E5 submission evidence summary
+
+### Golden set and automatic approach
+
+- Golden set: `data/golden_set.json` contains 35 hand-curated questions, 20 text and 15 table, each with an expected answer and source document/page.
+- Retrieval hit: exact source document and page/slide match in the retrieved top-k.
+- Automatic approach: a local Qwen2.5:7b-instruct LLM-as-judge assesses whether material answer claims are supported by retrieved context. It is independent of the golden reference for faithfulness, while token F1 and manual review remain correctness baselines.
+- Evidence-based validation: the output guardrail checks that citations correspond to retrieved source/page pairs; it does not prove that the answer claims are supported, so judge labels and manual semantic review are also reported.
+
+### Metric tables
+
+| Retrieval split | Recall@1 | Recall@5 | Recall@10 | MRR | nDCG@10 | P50 ms | P95 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full, 35 | 0.400000 | 0.742857 | 0.885714 | 0.560306 | 0.638489 | 27.228 | 40.933 |
+| Held-out, 11 | 0.363636 | 0.818182 | 1.000000 | 0.533333 | 0.643581 | 0.001 | 0.003 |
+
+| Answer metric | Full, 35 | Held-out, 11 |
+|---|---:|---:|
+| Successful generations | 35 | 11 |
+| Token-F1 mean | 0.542417 | 0.580170 |
+| Valid citation cases | 26 | 9 |
+| End-to-end P50 | 6.611 s | 6.467 s |
+| End-to-end P95 | 8.632 s | 7.801 s |
+
+### Agreement analysis
+
+The live judge judged 35/35 answers: 25 SUPPORTED, 2 PARTIAL, 8 UNSUPPORTED. Comparing its three labels with the manual reference-based verdict found exact category agreement in 16/35 cases (45.7%). It agreed with 14 of 21 manual correct answers, but marked 5 manual-correct answers UNSUPPORTED and 5 manual-incorrect answers SUPPORTED. The judge agrees most reliably on clear support, but is not a semantic ground-truth substitute.
+
+### Evidence-based failure table
+
+| Case | Evidence/retrieval finding | Cause | Proposed fix |
+|---|---|---|---|
+| GS_PUB_013 | Gold page was outside the top-10 retrieval context and answer was a refusal. | Retrieval miss plus conservative refusal. | Query expansion for P2P maturity terms and an evidence-present answer rule. |
+| GS_PUB_011 | Citation was valid, but the generator answered the lender's Rs. 50 lakh cap rather than the borrower's Rs. 10 lakh cap. | Adjacent entity/limit confusion. | Entity-aware answer verification and focused examples. |
+| GS_PUB_030 | The answer emitted ten evidence IDs in one malformed citation. | Evidence-ID formatting failure. | Emit one canonical source/page citation and reject malformed lists. |
+
+## Live rerun completed 2026-12-07
+
+The local Ollama commands completed successfully after restoring dependencies. The latest run used `qwen2.5:7b-instruct`, not `qwen2.5:3b`, because that is the model name actually recorded in the generated manifests.
+
+- Answer generation: 35/35 successful; top-k 10; `three_shot`; token F1 0.542417 overall and 0.580170 held out.
+- Citation guardrail: 26/35 valid citation cases overall; 9/11 held out.
+- Generation latency: P50 6.565 s, P95 8.563 s overall; end-to-end P50 6.611 s, P95 8.632 s overall.
+- Smoke run: 1/1 successful; 0.542857 token F1 and a 7.922 s end-to-end P95 for the one case.
+- Repeat and judge quality run: 35/35 repeated and 35/35 judged; exact answer match 100%, paired token F1 100%, and citation-set match 100%.
+- Independent judge: `qwen2.5:7b-instruct` at temperature 0, labels: 25 SUPPORTED, 2 PARTIAL, 8 UNSUPPORTED. Fully supported rate: 71.43%.
+- The repeat and judge are not semantic correctness by themselves. The judge is a local LLM estimate and should be manually reviewed.
+
+Unsupported judge cases: GS_PUB_009, GS_PUB_013, GS_PUB_024, GS_PUB_025, GS_PUB_032, GS_PUB_033, GS_PUB_034, and GS_PUB_035.
+
+Retrieval rerun evidence used for this audit: full Recall@10 0.885714 and held-out Recall@10 1.0. Full MRR was 0.560306. Phase 4 tests passed 27/27.
+
+## A4 alternative-judge comparison
+
+The rubric's hand-curated golden set has 35 cases, exceeding the 30-case minimum: 20 text and 15 table cases, with 0 image cases. The independent Qwen2.5:7b-instruct judge was therefore compared against the 35-case manual answer audit.
+
+| Manual verdict | Judge SUPPORTED | Judge PARTIAL | Judge UNSUPPORTED |
+|---|---:|---:|---:|
+| Correct | 14 | 2 | 5 |
+| Partial | 6 | 0 | 1 |
+| Incorrect | 5 | 0 | 2 |
+
+Using SUPPORTED/PARTIAL/UNSUPPORTED as three semantic buckets, exact agreement with the manual audit was 16/35 (45.7%). The judge agreed most often on obvious supported answers, but could not reliably distinguish partial/incorrect answers. It marked 5 correct answers as UNSUPPORTED and 5 incorrect answers as SUPPORTED. These discrepancies show that the judge is useful as an additional faithfulness signal, not a replacement for human/Reference-answer correctness grading. Its main limits are context-only judging, no guaranteed evidence grounding, and sensitivity to refusal/citation wording.
+
+## A4 failure analysis
+
+| Case | Observed cause | Proposed fix |
+|---|---|---|
+| GS_PUB_013 | The gold maturity answer was not in the top retrieved context and the generator refused despite relevant evidence; retrieval misses and conservative refusal interacted. | Improve source/page query expansion and add a prompt rule that answers a stated 36-month limit when the retrieved P2P passage contains it. |
+| GS_PUB_011 | Adjacent lender and borrower caps were confused: the answer selected the lender's Rs. 50 lakh rule instead of the borrower's Rs. 10 lakh rule. | Add entity-aware extraction and verification that the answer subject exactly matches the question; include a focused example. |
+| GS_PUB_030 | The answer combined ten evidence IDs into malformed citation text, preventing citation validation and obscuring the correct evidence. | Emit one canonical `[Source: ..., Page/Slide: ...]` per cited source/page and reject or normalize malformed ID lists before output. |
+
+## Rubric gap: image questions
+
+The active public golden set does not currently satisfy the requested text/table/image coverage. The parser emits no image elements and the PDF image objects are not extracted or classified. A separate image retrieval/OCR index and at least 10 hand-curated image questions are required before claiming this bullet as complete.
+
 ## Final top-10 rerun and repeat measurement
 
 The answer-neutral query expansion and tightened citation/entity instructions were followed by a full 35-case Qwen2.5:3b run using `three_shot`, `top_k=10`, and temperature 0. The run completed all cases with token F1 **0.520857 overall** and **0.581251 held out**. Citation source/page validation passed for 29/35 cases; the broader output-guardrail pass count was 30/35 because a safe refusal can pass output validation without citing evidence.

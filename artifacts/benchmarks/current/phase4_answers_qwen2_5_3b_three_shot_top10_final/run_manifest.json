@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-12-06T13:34:37.454152+00:00",
+  "created_at_utc": "2026-12-06T19:57:00.918277+00:00",
   "backend": "ollama",
-  "model": "qwen2.5:3b",
+  "model": "qwen2.5:7b-instruct",
   "prompt_variant": "three_shot",
   "answer_pipeline_version": "2",
   "citation_mode": "evidence_id_expansion_v1",
@@ -17,8 +17,8 @@
   "max_chars_per_result": 700,
   "timeout_seconds": 600.0,
   "source_kind": "archive-mirror",
-  "python": "3.13.9",
-  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.0",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
   "correctness_method": "normalized multiset token F1 against the golden reference; lexical overlap, not a semantic judge",
   "faithfulness_claim": "NOT_ASSESSED: no independent judge configured"
 }

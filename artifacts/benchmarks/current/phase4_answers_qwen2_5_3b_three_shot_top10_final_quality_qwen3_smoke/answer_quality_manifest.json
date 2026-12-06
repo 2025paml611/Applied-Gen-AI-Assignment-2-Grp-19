@@ -1,0 +1,38 @@
+{
+  "created_at_utc": "2026-12-06T15:42:36.697416+00:00",
+  "source_run": "D:\\BITS-Projects\\Applied-Gen-AI-Assignment-2-Grp-19\\artifacts\\benchmarks\\current\\phase4_answers_qwen2_5_3b_three_shot_top10_final",
+  "answer_pipeline_version": "2",
+  "generator_model": "qwen2.5:3b",
+  "prompt_variant": "three_shot",
+  "top_k": 10,
+  "repeat_temperature": 0.0,
+  "judge_model": "qwen3:4b",
+  "judge_temperature": 0.0,
+  "judge_rubric_version": "faithfulness_rubric_v1",
+  "repeat_count_per_case": 0,
+  "previous_quality_run": "D:\\BITS-Projects\\Applied-Gen-AI-Assignment-2-Grp-19\\artifacts\\benchmarks\\current\\phase4_answers_qwen2_5_3b_three_shot_top10_final_quality",
+  "metrics": {
+    "status": "COMPLETE",
+    "source_case_count": 1,
+    "repeat_generation_errors": 0,
+    "judge_errors": 0,
+    "answer_consistency": {
+      "status": "ASSESSED",
+      "paired_cases": 1,
+      "exact_answer_match_rate": 1.0,
+      "mean_token_f1": 1.0,
+      "citation_set_match_rate": 1.0,
+      "note": "One repeat per answer; paired lexical agreement is not semantic equivalence."
+    },
+    "faithfulness": {
+      "status": "ASSESSED",
+      "judge_model": "qwen3:4b",
+      "judged_cases": 1,
+      "label_counts": {
+        "SUPPORTED": 1
+      },
+      "fully_supported_rate": 1.0,
+      "note": "Independent local LLM-judge estimate; manually review borderline labels."
+    }
+  }
+}

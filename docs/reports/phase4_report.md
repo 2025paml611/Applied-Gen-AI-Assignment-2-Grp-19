@@ -117,6 +117,8 @@ Duplicate `doc_name + page_or_slide` entries are counted once in the nDCG calcul
 
 **Source:** `artifacts/benchmarks/current/phase4/run_manifest.json; artifacts/benchmarks/current/phase4/e6_nonfunctional.csv`
 
+This answer-level table is a snapshot from the retrieval-only run and remains `NOT_RUN` for that run. A separate local Ollama evaluation later generated all 35 answers with Qwen2.5:3b (11 held out): token F1 was 0.5209 full / 0.5813 held out, and 29/35 answers passed source/page citation validation. One same-configuration repeat measured 88.6% exact answer agreement. The first independent faithfulness-judge attempt was incomplete (29/35 judge errors); faithfulness is not yet established. See the [final answer metrics](../../artifacts/benchmarks/current/phase4_answers_qwen2_5_3b_three_shot_top10_final/answer_metrics.json), [per-case answers](../../artifacts/benchmarks/current/phase4_answers_qwen2_5_3b_three_shot_top10_final/answer_results.csv), [answer-quality audit](phase4_answer_quality_audit.md), `phase4/evaluate_answers.py`, and `phase4/measure_answer_quality.py`. Token F1 is lexical overlap, citation validation checks source/page pairs only, and repeat agreement is not semantic correctness.
+
 ## §10 Non-functional results (retrieval-level E6)
 
 ### 10.1 Latency

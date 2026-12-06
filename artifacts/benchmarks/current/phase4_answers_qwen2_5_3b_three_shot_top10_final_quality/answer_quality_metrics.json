@@ -1,0 +1,24 @@
+{
+  "status": "PARTIAL",
+  "source_case_count": 35,
+  "repeat_generation_errors": 0,
+  "judge_errors": 29,
+  "answer_consistency": {
+    "status": "ASSESSED",
+    "paired_cases": 35,
+    "exact_answer_match_rate": 0.8857142857142857,
+    "mean_token_f1": 0.9773426282743054,
+    "citation_set_match_rate": 0.9428571428571428,
+    "note": "One repeat per answer; paired lexical agreement is not semantic equivalence."
+  },
+  "faithfulness": {
+    "status": "ASSESSED",
+    "judge_model": "deepseek-r1:7b",
+    "judged_cases": 6,
+    "label_counts": {
+      "SUPPORTED": 6
+    },
+    "fully_supported_rate": 1.0,
+    "note": "Independent local LLM-judge estimate; manually review borderline labels."
+  }
+}

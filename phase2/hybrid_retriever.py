@@ -119,94 +119,141 @@ class HybridRetriever:
         return 1.0
 
     def retrieve(
-        self,
-        query: str,
-        top_k: int = 10,
-        modality: str | None = None,
-        doc_name: str | None = None,
-        category: str | None = None,
-    ) -> list[RetrievalResult]:
-        query_vector = self.vectorizer.transform([query])
-        dense_scores = np.asarray((self.tfidf @ query_vector.T).toarray()).ravel()
-        sparse_scores = self.bm25.search(query)
+    self,
+    query: str,
+    top_k: int = 10,
+    modality: str | None = None,
+    doc_name: str | None = None,
+    category: str | None = None,
+) -> list[RetrievalResult]:
 
-        dense_scores = self._normalize(dense_scores)
-        sparse_scores = self._normalize(sparse_scores)
-        fused = 0.65 * dense_scores + 0.35 * sparse_scores
+    query_vector = self.vectorizer.transform([query])
 
-        candidates: list[tuple[int, float]] = []
-        for index, item in enumerate(self.elements):
-            if modality and item["modality"] != modality.lower():
-                continue
-            if doc_name and item["doc_name"].lower() != doc_name.lower():
-                continue
-            if category and item["category"].lower() != category.lower():
-                continue
+    dense_scores = np.asarray(
+        (self.tfidf @ query_vector.T).toarray()
+    ).ravel()
 
-            score = float(fused[index])
-            score *= self._modality_multiplier(query, item["modality"])
-            candidates.append((index, score))
+    sparse_scores = self.bm25.search(query)
 
-        candidates.sort(key=lambda pair: pair[1], reverse=True)
-        selected = candidates[: max(top_k * 3, top_k)]
-        if not selected:
-            return []
+    dense_scores = self._normalize(dense_scores)
+    sparse_scores = self._normalize(sparse_scores)
 
-        reranked = self._rerank(query, selected, top_k)
-        results = []
-        for index, score in reranked:
-            item = self.elements[index]
-            results.append(
-                RetrievalResult(
-                    element_id=str(item.get("element_id", "")),
-                    doc_id=str(item.get("doc_id", "")),
-                    doc_name=str(item.get("doc_name", "")),
-                    category=str(item.get("category", "")),
-                    doc_format=str(item.get("doc_format", "")),
-                    modality=str(item.get("modality", "text")),
-                    page_or_slide=int(item.get("page_or_slide", 0) or 0),
-                    content=str(item.get("content", "")),
-                    score=score,
-                )
+    fused = 0.65 * dense_scores + 0.35 * sparse_scores
+
+    candidates = []
+
+    for unit_index, unit in enumerate(self.retrieval_units):
+
+        element_index = unit["element_index"]
+        item = self.elements[element_index]
+
+        if modality and item["modality"] != modality.lower():
+            continue
+
+        if doc_name and item["doc_name"].lower() != doc_name.lower():
+            continue
+
+        if category and item["category"].lower() != category.lower():
+            continue
+
+        score = float(fused[unit_index])
+
+        score *= self._modality_multiplier(
+            query,
+            item["modality"]
+        )
+
+        candidates.append((unit_index, score))
+
+    candidates.sort(key=lambda pair: pair[1], reverse=True)
+
+    selected = candidates[:max(top_k * 3, top_k)]
+
+    if not selected:
+        return []
+
+    reranked = self._rerank(query, selected, top_k)
+
+    results = []
+
+    for unit_index, score in reranked:
+
+        unit = self.retrieval_units[unit_index]
+        item = self.elements[unit["element_index"]]
+
+        results.append(
+            RetrievalResult(
+                element_id=str(item.get("element_id", "")),
+                doc_id=str(item.get("doc_id", "")),
+                doc_name=str(item.get("doc_name", "")),
+                category=str(item.get("category", "")),
+                doc_format=str(item.get("doc_format", "")),
+                modality=str(item.get("modality", "text")),
+                page_or_slide=int(item.get("page_or_slide", 0) or 0),
+                content=unit["content"],
+                score=score,
             )
-        return results
+        )
 
+    return results
+    
     def _rerank(
-        self,
-        query: str,
-        candidates: Sequence[tuple[int, float]],
-        top_k: int,
-    ) -> list[tuple[int, float]]:
-        """Apply MMR-style diversity reranking to avoid duplicate page chunks."""
-        remaining = list(candidates)
-        selected: list[tuple[int, float]] = []
+    self,
+    query: str,
+    candidates: Sequence[tuple[int, float]],
+    top_k: int,
+) -> list[tuple[int, float]]:
 
-        while remaining and len(selected) < top_k:
-            if not selected:
-                best = max(remaining, key=lambda pair: pair[1])
-            else:
-                best = None
-                best_score = -math.inf
-                for candidate in remaining:
-                    index, relevance = candidate
-                    max_similarity = 0.0
-                    candidate_doc = self.elements[index]["doc_name"] + ":" + str(
-                        self.elements[index]["page_or_slide"]
+    remaining = list(candidates)
+    selected = []
+
+    while remaining and len(selected) < top_k:
+
+        if not selected:
+            best = max(remaining, key=lambda pair: pair[1])
+
+        else:
+            best = None
+            best_score = -math.inf
+
+            for candidate in remaining:
+
+                unit_index, relevance = candidate
+
+                element_index = self.unit_to_element[unit_index]
+                item = self.elements[element_index]
+
+                candidate_page = (
+                    item["doc_name"],
+                    item["page_or_slide"]
+                )
+
+                max_similarity = 0.0
+
+                for chosen_index, _ in selected:
+
+                    chosen_element_index = self.unit_to_element[chosen_index]
+                    chosen_item = self.elements[chosen_element_index]
+
+                    chosen_page = (
+                        chosen_item["doc_name"],
+                        chosen_item["page_or_slide"]
                     )
-                    for chosen_index, _ in selected:
-                        chosen_doc = self.elements[chosen_index]["doc_name"] + ":" + str(
-                            self.elements[chosen_index]["page_or_slide"]
-                        )
-                        if candidate_doc == chosen_doc:
-                            max_similarity = 1.0
-                            break
-                    mmr_score = 0.82 * relevance - 0.18 * max_similarity
-                    if mmr_score > best_score:
-                        best_score = mmr_score
-                        best = candidate
-            if best is None:
-                break
-            selected.append(best)
-            remaining.remove(best)
-        return selected
 
+                    if candidate_page == chosen_page:
+                        max_similarity = 1.0
+                        break
+
+                mmr_score = 0.82 * relevance - 0.18 * max_similarity
+
+                if mmr_score > best_score:
+                    best_score = mmr_score
+                    best = candidate
+
+        if best is None:
+            break
+
+        selected.append(best)
+        remaining.remove(best)
+
+    return selected

@@ -70,53 +70,88 @@ class BM25Index:
         return scores
 
 
-class HybridRetriever:
-    def __init__(self, elements: Sequence[dict]):
-    self.elements = list(elements)
+def split_into_chunks(content: str, max_chars: int = 700) -> list[str]:
+    """Preserve regulatory clauses and attach section headings to clause i."""
 
-    if not self.elements:
-        raise ValueError("Cannot build a retriever from an empty corpus")
+    content = re.sub(r"[ \t]+", " ", content).strip()
 
-    # Create paragraph-level retrieval chunks
-    self.retrieval_units = []
-    self.unit_to_element = []
+    if not content:
+        return []
 
-    for element_index, item in enumerate(self.elements):
+    if len(content) <= max_chars:
+        return [content]
 
-        content = str(item.get("content", ""))
-
-        chunks = split_into_chunks(content)
-
-        for chunk in chunks:
-
-            self.retrieval_units.append({
-                "element_index": element_index,
-                "content": chunk
-            })
-
-            self.unit_to_element.append(element_index)
-
-    # Build searchable documents from chunks
-    self.documents = [
-        " ".join([
-            str(self.elements[unit["element_index"]].get("doc_name", "")),
-            str(self.elements[unit["element_index"]].get("category", "")),
-            str(self.elements[unit["element_index"]].get("modality", "")),
-            unit["content"]
-        ])
-        for unit in self.retrieval_units
-    ]
-
-    self.vectorizer = TfidfVectorizer(
-        lowercase=True,
-        stop_words="english",
-        ngram_range=(1, 2),
-        sublinear_tf=True,
-        max_df=0.90,
+    # Split before Roman-numbered clauses.
+    sections = re.split(
+        r"(?=(?<!\w)(?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\.\s)",
+        content,
+        flags=re.IGNORECASE
     )
 
-    self.tfidf = self.vectorizer.fit_transform(self.documents)
-    self.bm25 = BM25Index(self.documents)
+    sections = [section.strip() for section in sections if section.strip()]
+
+    # Attach a numbered section heading to its first clause.
+    if len(sections) >= 2:
+        heading_pattern = r"^\d+(?:\.\d+)*\.\s+"
+
+        if (
+            re.match(heading_pattern, sections[0])
+            and re.match(r"^i\.\s", sections[1], re.IGNORECASE)
+        ):
+            sections[1] = sections[0] + "\n" + sections[1]
+            sections.pop(0)
+
+
+    return sections
+
+
+class HybridRetriever:
+    def __init__(self, elements: Sequence[dict]):
+        self.elements = list(elements)
+
+        if not self.elements:
+            raise ValueError("Cannot build a retriever from an empty corpus")
+
+        # Create paragraph-level retrieval chunks
+        self.retrieval_units = []
+        self.unit_to_element = []
+
+        for element_index, item in enumerate(self.elements):
+
+            content = str(item.get("content", ""))
+
+            chunks = split_into_chunks(content)
+
+            for chunk in chunks:
+
+                self.retrieval_units.append({
+                    "element_index": element_index,
+                    "content": chunk
+                })
+
+                self.unit_to_element.append(element_index)
+
+        # Build searchable documents from chunks
+        self.documents = [
+            " ".join([
+                str(self.elements[unit["element_index"]].get("doc_name", "")),
+                str(self.elements[unit["element_index"]].get("category", "")),
+                str(self.elements[unit["element_index"]].get("modality", "")),
+                unit["content"]
+            ])
+            for unit in self.retrieval_units
+        ]
+
+        self.vectorizer = TfidfVectorizer(
+            lowercase=True,
+            stop_words="english",
+            ngram_range=(1, 2),
+            sublinear_tf=True,
+            max_df=0.90,
+        )
+
+        self.tfidf = self.vectorizer.fit_transform(self.documents)
+        self.bm25 = BM25Index(self.documents)
 
     @staticmethod
     def _normalize(scores: np.ndarray) -> np.ndarray:
@@ -148,75 +183,75 @@ class HybridRetriever:
     category: str | None = None,
 ) -> list[RetrievalResult]:
 
-    query_vector = self.vectorizer.transform([query])
+        query_vector = self.vectorizer.transform([query])
 
-    dense_scores = np.asarray(
-        (self.tfidf @ query_vector.T).toarray()
-    ).ravel()
+        dense_scores = np.asarray(
+            (self.tfidf @ query_vector.T).toarray()
+        ).ravel()
 
-    sparse_scores = self.bm25.search(query)
+        sparse_scores = self.bm25.search(query)
 
-    dense_scores = self._normalize(dense_scores)
-    sparse_scores = self._normalize(sparse_scores)
+        dense_scores = self._normalize(dense_scores)
+        sparse_scores = self._normalize(sparse_scores)
 
-    fused = 0.65 * dense_scores + 0.35 * sparse_scores
+        fused = 0.65 * dense_scores + 0.35 * sparse_scores
 
-    candidates = []
+        candidates = []
 
-    for unit_index, unit in enumerate(self.retrieval_units):
+        for unit_index, unit in enumerate(self.retrieval_units):
 
-        element_index = unit["element_index"]
-        item = self.elements[element_index]
+            element_index = unit["element_index"]
+            item = self.elements[element_index]
 
-        if modality and item["modality"] != modality.lower():
-            continue
+            if modality and item["modality"] != modality.lower():
+                continue
 
-        if doc_name and item["doc_name"].lower() != doc_name.lower():
-            continue
+            if doc_name and item["doc_name"].lower() != doc_name.lower():
+                continue
 
-        if category and item["category"].lower() != category.lower():
-            continue
+            if category and item["category"].lower() != category.lower():
+                continue
 
-        score = float(fused[unit_index])
+            score = float(fused[unit_index])
 
-        score *= self._modality_multiplier(
-            query,
-            item["modality"]
-        )
-
-        candidates.append((unit_index, score))
-
-    candidates.sort(key=lambda pair: pair[1], reverse=True)
-
-    selected = candidates[:max(top_k * 3, top_k)]
-
-    if not selected:
-        return []
-
-    reranked = self._rerank(query, selected, top_k)
-
-    results = []
-
-    for unit_index, score in reranked:
-
-        unit = self.retrieval_units[unit_index]
-        item = self.elements[unit["element_index"]]
-
-        results.append(
-            RetrievalResult(
-                element_id=str(item.get("element_id", "")),
-                doc_id=str(item.get("doc_id", "")),
-                doc_name=str(item.get("doc_name", "")),
-                category=str(item.get("category", "")),
-                doc_format=str(item.get("doc_format", "")),
-                modality=str(item.get("modality", "text")),
-                page_or_slide=int(item.get("page_or_slide", 0) or 0),
-                content=unit["content"],
-                score=score,
+            score *= self._modality_multiplier(
+                query,
+                item["modality"]
             )
-        )
 
-    return results
+            candidates.append((unit_index, score))
+
+        candidates.sort(key=lambda pair: pair[1], reverse=True)
+
+        selected = candidates[:max(top_k * 3, top_k)]
+
+        if not selected:
+            return []
+
+        reranked = self._rerank(query, selected, top_k)
+
+        results = []
+
+        for unit_index, score in reranked:
+
+            unit = self.retrieval_units[unit_index]
+            item = self.elements[unit["element_index"]]
+
+            results.append(
+                RetrievalResult(
+                    element_id=str(item.get("element_id", "")),
+                    doc_id=str(item.get("doc_id", "")),
+                    doc_name=str(item.get("doc_name", "")),
+                    category=str(item.get("category", "")),
+                    doc_format=str(item.get("doc_format", "")),
+                    modality=str(item.get("modality", "text")),
+                    page_or_slide=int(item.get("page_or_slide", 0) or 0),
+                    content=unit["content"],
+                    score=score,
+                )
+            )
+
+        return results
     
     def _rerank(
     self,
@@ -225,56 +260,56 @@ class HybridRetriever:
     top_k: int,
 ) -> list[tuple[int, float]]:
 
-    remaining = list(candidates)
-    selected = []
+        remaining = list(candidates)
+        selected = []
 
-    while remaining and len(selected) < top_k:
+        while remaining and len(selected) < top_k:
 
-        if not selected:
-            best = max(remaining, key=lambda pair: pair[1])
+            if not selected:
+                best = max(remaining, key=lambda pair: pair[1])
 
-        else:
-            best = None
-            best_score = -math.inf
+            else:
+                best = None
+                best_score = -math.inf
 
-            for candidate in remaining:
+                for candidate in remaining:
 
-                unit_index, relevance = candidate
+                    unit_index, relevance = candidate
 
-                element_index = self.unit_to_element[unit_index]
-                item = self.elements[element_index]
+                    element_index = self.unit_to_element[unit_index]
+                    item = self.elements[element_index]
 
-                candidate_page = (
-                    item["doc_name"],
-                    item["page_or_slide"]
-                )
-
-                max_similarity = 0.0
-
-                for chosen_index, _ in selected:
-
-                    chosen_element_index = self.unit_to_element[chosen_index]
-                    chosen_item = self.elements[chosen_element_index]
-
-                    chosen_page = (
-                        chosen_item["doc_name"],
-                        chosen_item["page_or_slide"]
+                    candidate_page = (
+                        item["doc_name"],
+                        item["page_or_slide"]
                     )
 
-                    if candidate_page == chosen_page:
-                        max_similarity = 1.0
-                        break
+                    max_similarity = 0.0
 
-                mmr_score = 0.82 * relevance - 0.18 * max_similarity
+                    for chosen_index, _ in selected:
 
-                if mmr_score > best_score:
-                    best_score = mmr_score
-                    best = candidate
+                        chosen_element_index = self.unit_to_element[chosen_index]
+                        chosen_item = self.elements[chosen_element_index]
 
-        if best is None:
-            break
+                        chosen_page = (
+                            chosen_item["doc_name"],
+                            chosen_item["page_or_slide"]
+                        )
 
-        selected.append(best)
-        remaining.remove(best)
+                        if candidate_page == chosen_page:
+                            max_similarity = 1.0
+                            break
 
-    return selected
+                    mmr_score = 0.82 * relevance - 0.18 * max_similarity
+
+                    if mmr_score > best_score:
+                        best_score = mmr_score
+                        best = candidate
+
+            if best is None:
+                break
+
+            selected.append(best)
+            remaining.remove(best)
+
+        return selected

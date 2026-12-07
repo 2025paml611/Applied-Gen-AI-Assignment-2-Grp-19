@@ -1,21 +1,21 @@
 {
   "status": "COMPLETE",
   "models": {
-    "deepseek-r1:7b": {
+    "gpt-oss:20b": {
       "status": "PARTIAL",
       "case_count": 39,
-      "schema_validity_first_pass": 0.48717948717948717,
-      "schema_validity_after_repair": 0.48717948717948717,
-      "latency_p50_ms": 23120.31500000012,
-      "latency_p95_ms": 64632.35733779766,
-      "avg_input_tokens": 891.5897435897435,
-      "avg_output_tokens": 228.05128205128204,
+      "schema_validity_first_pass": 0.6410256410256411,
+      "schema_validity_after_repair": 0.6410256410256411,
+      "latency_p50_ms": 53906.29337500013,
+      "latency_p95_ms": 91973.32594219972,
+      "avg_input_tokens": 1207.6666666666667,
+      "avg_output_tokens": 187.10256410256412,
       "hosted_cost_usd": 0.0,
-      "extraction_exact_match": 0.1111111111111111,
-      "extraction_field_f1": 0.16752651228841706,
-      "classification_accuracy": 0.375,
-      "classification_macro_f1": 0.25925925925925924,
-      "generation_f1": 0.27708521144624293,
+      "extraction_exact_match": 0.31481481481481477,
+      "extraction_field_f1": 0.36148339399555673,
+      "classification_accuracy": 0.75,
+      "classification_macro_f1": 0.6666666666666666,
+      "generation_f1": 0.3054406675857704,
       "rule_violation_count": 0
     }
   }

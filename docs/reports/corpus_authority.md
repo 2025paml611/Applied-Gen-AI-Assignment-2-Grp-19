@@ -13,9 +13,8 @@
 | Text elements | 5420 |
 | Table elements | 2368 |
 | Parser-emitted image elements | 0 |
-| Public archive-mirror PDF pages | 4912 |
-| Full-union PDF pages | 4962 |
-| Generated PPTX slides | 458 |
+| PDF pages | 4962 |
+| PPTX slides | 458 |
 
 ## Preprocessing and exclusions
 

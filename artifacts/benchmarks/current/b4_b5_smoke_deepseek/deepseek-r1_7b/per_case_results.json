@@ -1,0 +1,23 @@
+[
+  {
+    "id": "GS_PUB_001",
+    "prompt_id": "rbi.generation.v1",
+    "prompt_type": "generation",
+    "model": "deepseek-r1:7b",
+    "schema_valid": true,
+    "repaired": false,
+    "output_json": "{\"answer\": \"A digital lending service provider must display the following information to enable a borrower to compare loan offers:\\n- Name(s) of the Relevant Entity (RE) offering the loan.\\n- Loan amount.\\n- Loan tenor.\\n- Annual Percentage Rate (APR).\\n- Monthly repayment obligation.\\n- Penal charges, if applicable.\\nA link to the KYCVerified Scorecard (KFS) must also be provided.\", \"citations\": [\"2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf\", \"Page 7\"]}",
+    "expected_json": "{\"answer\": \"The digital view must show each regulated entity's name, the loan amount and tenor, APR, monthly repayment obligation, applicable penal charges, and a link to that entity's Key Fact Statement.\", \"citations\": [\"2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf#7\"]}",
+    "exact_match": 0.0,
+    "field_f1": 0.0,
+    "generation_f1": 0.4651162790697674,
+    "accuracy": 0.0,
+    "rule_violation_count": null,
+    "latency_ms": 17903.078792000088,
+    "generation_latency_ms": 17859.267541,
+    "input_tokens": 1106,
+    "output_tokens": 473,
+    "hosted_cost_usd": 0.0,
+    "error": ""
+  }
+]

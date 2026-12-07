@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETE",
+  "models": {
+    "gpt-oss:20b": {
+      "status": "PARTIAL",
+      "case_count": 1,
+      "schema_validity_first_pass": 0.0,
+      "schema_validity_after_repair": 0.0,
+      "latency_p50_ms": 0.0,
+      "latency_p95_ms": 0.0,
+      "avg_input_tokens": 0.0,
+      "avg_output_tokens": 0.0,
+      "hosted_cost_usd": 0.0,
+      "extraction_exact_match": 0.0,
+      "extraction_field_f1": 0.0,
+      "classification_accuracy": 0.0,
+      "classification_macro_f1": 0.0,
+      "generation_f1": 0.0,
+      "rule_violation_count": 0
+    }
+  }
+}

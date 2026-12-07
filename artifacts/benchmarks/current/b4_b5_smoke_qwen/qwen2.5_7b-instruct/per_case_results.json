@@ -1,0 +1,23 @@
+[
+  {
+    "id": "GS_PUB_001",
+    "prompt_id": "rbi.generation.v1",
+    "prompt_type": "generation",
+    "model": "qwen2.5:7b-instruct",
+    "schema_valid": true,
+    "repaired": false,
+    "output_json": "{\"answer\": \"A digital lending service provider must show the name(s) of the RE(s) extending the loan offer, amount and tenor of loan, APR, monthly repayment obligation and penal charges (if applicable), in a way which enables the borrower to make a fair comparison between various offers.\", \"citations\": [\"2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf, Page/Slide: 7\"]}",
+    "expected_json": "{\"answer\": \"The digital view must show each regulated entity's name, the loan amount and tenor, APR, monthly repayment obligation, applicable penal charges, and a link to that entity's Key Fact Statement.\", \"citations\": [\"2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf#7\"]}",
+    "exact_match": 0.0,
+    "field_f1": 0.0,
+    "generation_f1": 0.5569620253164557,
+    "accuracy": 0.0,
+    "rule_violation_count": null,
+    "latency_ms": 26806.073040999763,
+    "generation_latency_ms": 26754.552667,
+    "input_tokens": 1132,
+    "output_tokens": 139,
+    "hosted_cost_usd": 0.0,
+    "error": ""
+  }
+]

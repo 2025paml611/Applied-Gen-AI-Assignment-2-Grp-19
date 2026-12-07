@@ -1,0 +1,31 @@
+{
+  "inventory_unique_document_contents": 288,
+  "source_kind": {
+    "archive-mirror": 119,
+    "generated": 169
+  },
+  "formats": {
+    "pdf": 169,
+    "pptx": 119
+  },
+  "parse_status": {
+    "parsed": 288
+  },
+  "parsed_elements": 7788,
+  "element_types": {
+    "table": 2368,
+    "text": 5420
+  },
+  "total_pdf_pages": 4962,
+  "total_pptx_slides": 458,
+  "public_archive_pdf_pages": 4912,
+  "generated_pptx_slides": 458,
+  "parser_emitted_image_elements": 0,
+  "preprocessing": {
+    "deduplication": "SHA-256 byte-distinct document content",
+    "pdf": "pdfplumber text/tables; pypdf in-memory repair for recoverable corrupt streams",
+    "pptx": "python-pptx text/table extraction",
+    "excluded_from_primary_metrics": "locally generated documents labeled generated/supplemental",
+    "primary_source_kind": "archive-mirror"
+  }
+}

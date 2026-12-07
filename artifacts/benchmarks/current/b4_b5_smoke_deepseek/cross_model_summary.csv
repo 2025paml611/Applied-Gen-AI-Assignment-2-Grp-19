@@ -1,0 +1,2 @@
+model,status,case_count,schema_validity_first_pass,schema_validity_after_repair,latency_p50_ms,latency_p95_ms,avg_input_tokens,avg_output_tokens,hosted_cost_usd,extraction_exact_match,extraction_field_f1,classification_accuracy,classification_macro_f1,generation_f1,rule_violation_count
+deepseek-r1:7b,COMPLETE,1,1.0,1.0,17903.078792000088,17903.078792000088,1106.0,473.0,0.0,0.0,0.0,0.0,0.0,0.4651162790697674,0

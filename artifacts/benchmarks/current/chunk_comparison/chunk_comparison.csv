@@ -1,0 +1,4 @@
+configuration,chunk_chars,full_recall_at_10,full_mrr,heldout_recall_at_10,heldout_mrr,dense_embedding,vector_store
+700_chars_default,700,0.8857142857142857,0.5603061224489796,1.0,0.5333333333333333,not_used,in_memory_tfidf_bm25
+1200_chars,1200,0.8857142857142857,0.5650680272108843,1.0,0.5501082251082251,not_used,in_memory_tfidf_bm25
+page_element_2500_chars,2500,0.9428571428571428,0.6094444444444445,0.9090909090909091,0.5833333333333334,not_used,in_memory_tfidf_bm25

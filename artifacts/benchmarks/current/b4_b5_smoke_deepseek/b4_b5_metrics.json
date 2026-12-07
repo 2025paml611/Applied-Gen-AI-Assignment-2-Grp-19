@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETE",
+  "models": {
+    "deepseek-r1:7b": {
+      "status": "COMPLETE",
+      "case_count": 1,
+      "schema_validity_first_pass": 1.0,
+      "schema_validity_after_repair": 1.0,
+      "latency_p50_ms": 17903.078792000088,
+      "latency_p95_ms": 17903.078792000088,
+      "avg_input_tokens": 1106.0,
+      "avg_output_tokens": 473.0,
+      "hosted_cost_usd": 0.0,
+      "extraction_exact_match": 0.0,
+      "extraction_field_f1": 0.0,
+      "classification_accuracy": 0.0,
+      "classification_macro_f1": 0.0,
+      "generation_f1": 0.4651162790697674,
+      "rule_violation_count": 0
+    }
+  }
+}

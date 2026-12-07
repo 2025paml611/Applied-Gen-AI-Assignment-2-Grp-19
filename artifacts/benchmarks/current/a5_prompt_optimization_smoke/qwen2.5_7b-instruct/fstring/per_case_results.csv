@@ -1,0 +1,2 @@
+id,variant,model,status,answer,token_f1,latency_ms,prompt_tokens,completion_tokens,output_guardrail_status,error
+GS_PUB_010,fstring,qwen2.5:7b-instruct,RUN,"The aggregate cap on a lender’s exposure to all borrowers across P2P platforms is Rs.50,00,000. [Source: 2024-08-16_Circular_DoR.FIN.REC.35-03.10.124-2024-25_Review of Master Direction - Non-Banking Financial Company - Peer to Peer Lending Platform (Reserve Bank) Directions, 2017.pdf, Page/Slide: 3]",0.45161290322580644,32332.418833999327,2792,34,PASSED,

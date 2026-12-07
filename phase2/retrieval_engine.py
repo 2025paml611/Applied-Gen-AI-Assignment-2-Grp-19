@@ -16,11 +16,12 @@ class RetrievalEngine:
         self,
         repo_root: str | Path | None = None,
         source_kind: str | None = "archive-mirror",
+        chunk_chars: int = 700,
     ):
         self.repo_root = Path(repo_root or Path(__file__).resolve().parent.parent)
         self.source_kind = source_kind
         self.elements = load_corpus(self.repo_root, source_kind=source_kind)
-        self.retriever = HybridRetriever(self.elements)
+        self.retriever = HybridRetriever(self.elements, chunk_chars=chunk_chars)
         self.memory = ConversationMemory()
         self.cache = QueryCache(max_size=100)
 

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "GS_PUB_001",
+    "prompt_id": "rbi.generation.v1",
+    "prompt_type": "generation",
+    "model": "gpt-oss:20b",
+    "schema_valid": false,
+    "repaired": false,
+    "output_json": "",
+    "expected_json": "{\"answer\": \"The digital view must show each regulated entity's name, the loan amount and tenor, APR, monthly repayment obligation, applicable penal charges, and a link to that entity's Key Fact Statement.\", \"citations\": [\"2025-05-08_Circular_DOR.STR.REC.19-21.07.001-2025-26_Reserve Bank of India (Digital Lending) Directions, 2025.pdf#7\"]}",
+    "exact_match": 0.0,
+    "field_f1": 0.0,
+    "generation_f1": 0.0,
+    "accuracy": 0.0,
+    "rule_violation_count": null,
+    "latency_ms": 187178.34816700086,
+    "generation_latency_ms": 187175.3300420005,
+    "input_tokens": null,
+    "output_tokens": null,
+    "hosted_cost_usd": 0.0,
+    "error": "RuntimeError: Ollama reached the output-token limit before completing the response"
+  }
+]

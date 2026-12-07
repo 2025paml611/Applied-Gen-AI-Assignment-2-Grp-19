@@ -1,0 +1,9 @@
+{
+  "registry_version": "1.0",
+  "prompts": [
+    {"prompt_id": "rbi.extraction.v1", "task_type": "extraction", "metric": "field_exact_match_and_field_f1", "schema_required": true},
+    {"prompt_id": "rbi.classification.v1", "task_type": "classification", "metric": "accuracy_and_macro_f1", "schema_required": true},
+    {"prompt_id": "rbi.generation.v1", "task_type": "generation", "metric": "token_f1_or_rubric", "schema_required": true},
+    {"prompt_id": "rbi.validator.v1", "task_type": "validator", "metric": "rule_violation_count", "schema_required": true}
+  ]
+}

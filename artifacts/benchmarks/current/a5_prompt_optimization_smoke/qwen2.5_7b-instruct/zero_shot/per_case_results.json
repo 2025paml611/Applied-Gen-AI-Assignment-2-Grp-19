@@ -1,0 +1,15 @@
+[
+  {
+    "id": "GS_PUB_010",
+    "variant": "zero_shot",
+    "model": "qwen2.5:7b-instruct",
+    "status": "RUN",
+    "answer": "The aggregate exposure of a lender to all borrowers at any point of time, across all P2P platforms, shall be subject to a cap of Rs.50,00,000 [E1, E2].",
+    "token_f1": 0.4383561643835616,
+    "latency_ms": 37569.40220799879,
+    "prompt_tokens": 2761,
+    "completion_tokens": 48,
+    "output_guardrail_status": "MISSING_CITATION",
+    "error": ""
+  }
+]

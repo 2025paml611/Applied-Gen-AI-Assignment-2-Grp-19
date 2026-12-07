@@ -133,13 +133,21 @@ def split_into_chunks(content: str, max_chars: int = 700) -> list[str]:
 
 
 class HybridRetriever:
-    def __init__(self, elements: Sequence[dict], fusion_method: str = 'weighted'):
+    def __init__(
+        self,
+        elements: Sequence[dict],
+        fusion_method: str = 'weighted',
+        chunk_chars: int = 700,
+    ):
         self.elements = list(elements)
 
         if fusion_method not in {"weighted", "rrf"}:
             raise ValueError("fusion_method must be 'weighted' or 'rrf'")
 
         self.fusion_method = fusion_method
+        if chunk_chars < 50:
+            raise ValueError("chunk_chars must be at least 50")
+        self.chunk_chars = chunk_chars
 
         if not self.elements:
             raise ValueError("Cannot build a retriever from an empty corpus")
@@ -152,7 +160,7 @@ class HybridRetriever:
 
             content = str(item.get("content", ""))
 
-            chunks = split_into_chunks(content)
+            chunks = split_into_chunks(content, max_chars=self.chunk_chars)
 
             for chunk in chunks:
 

@@ -1,0 +1,25 @@
+id,variant,model,status,answer,token_f1,latency_ms,prompt_tokens,completion_tokens,output_guardrail_status,error
+GS_PUB_010,fstring,qwen2.5:7b-instruct,ERROR,,0.0,63.70137499993689,,,,ConnectionError: Could not connect to Ollama at http://127.0.0.1:11434: [Errno 61] Connection refused
+GS_PUB_013,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.0019999999949504854,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_006,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.000582999973630649,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_021,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.0004589999207382789,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_032,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.0005409999630501261,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_023,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00025000008463393897,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_030,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.000374999899577233,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_017,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00037500012695090845,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_027,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00029099987841618713,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_025,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.0002910001057898626,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_015,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00020799984667974059,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_011,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00033299988899671007,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_012,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.0003330001163703855,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_028,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00029199986784078646,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_009,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00029199986784078646,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_020,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00037500012695090845,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_031,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.0003330001163703855,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_007,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00029199986784078646,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_026,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00020900006347801536,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_001,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.0004159999207331566,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_034,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.0002499998572602635,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_014,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00016700005289749242,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_019,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00020799984667974059,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.
+GS_PUB_003,fstring,qwen2.5:7b-instruct,ERROR,,0.0,0.00029199986784078646,,,,ValueError: Rate limit exceeded: Please wait before submitting another query.

@@ -1,0 +1,41 @@
+{
+  "created_at_utc": "2026-12-07T14:19:30.247689+00:00",
+  "model": "qwen2.5:7b-instruct",
+  "top_k": 10,
+  "variants": {
+    "zero_shot": {
+      "cases": 24,
+      "successful": 0,
+      "token_f1": null,
+      "p50_latency_ms": null,
+      "p95_latency_ms": null,
+      "split": "development"
+    },
+    "fstring": {
+      "cases": 24,
+      "successful": 0,
+      "token_f1": null,
+      "p50_latency_ms": null,
+      "p95_latency_ms": null,
+      "split": "development"
+    },
+    "three_shot": {
+      "cases": 24,
+      "successful": 0,
+      "token_f1": null,
+      "p50_latency_ms": null,
+      "p95_latency_ms": null,
+      "split": "development"
+    }
+  },
+  "heldout": {
+    "three_shot": {
+      "cases": 11,
+      "successful": 0,
+      "token_f1": null,
+      "p50_latency_ms": null,
+      "p95_latency_ms": null
+    }
+  },
+  "status": "COMPLETE"
+}

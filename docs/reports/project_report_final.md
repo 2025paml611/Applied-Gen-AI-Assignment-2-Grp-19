@@ -351,7 +351,7 @@ Exact agreement in the three-category comparison was 16/35 (45.7%). The judge ma
 | End-to-end P50 | 6.611 s | 6.467 s |
 | End-to-end P95 | 8.632 s | 7.801 s |
 
-The live answer run used `qwen2.5:7b-instruct`, three-shot prompting, top-k 10, temperature 0 and local Ollama.
+The live answer run used `qwen2.5:7b-instruct`, three-shot prompting, top-k 10, temperature 0 and local Ollama. The manual reference-based audit of the 35 final answers classified 21 as Correct, 7 as Partial and 7 as Incorrect; these semantic verdicts are separate from normalized token-F1, citation validity and judge faithfulness.
 
 ### 9.6 Repeatability
 
@@ -377,7 +377,21 @@ The latest persisted cross-model artifact now records the following status:
 
 **Model-selection conclusion.** Qwen2.5 is the only complete B4/B5 implementation result. GPT-OSS and DeepSeek demonstrate full case coverage but remain quality-PARTIAL due to token-limit/runtime failures and subcomplete schema validity. Their metrics should not be presented as winner selections until repeated runs eliminate generation errors and meet the latency/SLA constraints.
 
-### 9.8 Detailed Phase 4 execution log
+### 9.8 Rubric validation: golden set and alternative automatic evaluation
+
+| Rubric requirement | Validation result | Evidence |
+|---|---|---|
+| Hand-curated question set with answer and source/page provenance | **PARTIALLY COMPLETE**: 35 public QA cases exceed the 30-case minimum. Every case contains a ground-truth answer, source document and page/slide. | `data/golden_set.json`, `phase4/validate_golden_set.py` |
+| Text, table and image coverage | **NOT COMPLETE**: 20 text + 15 table; 0 image. The parser also emits 0 image elements. | `data/golden_set.json`, `data/parsed_elements.json`, `phase4_answer_quality_audit.md` |
+| Retrieval metrics | **COMPLETE**: Recall@1/@5/@10, MRR, nDCG@10 and P50/P95 retrieval latency are reported for full and held-out splits. | `phase4_public_golden_table_intent/retrieval_metrics.json` |
+| Answer correctness and faithfulness | **COMPLETE**: 35/35 generations, normalized token-F1, manual 21-correct/7-partial/7-incorrect audit, strict citation validation and independent judge faithfulness. | `answer_metrics.json`, `phase4_answer_quality_audit.md` |
+| Alternative automatic evaluation without hand labels | **COMPLETE**: independent local Qwen2.5:7b-instruct LLM judge with SUPPORTED/PARTIAL/UNSUPPORTED rubric. | `phase4_answers_qwen2_5_3b_three_shot_top10_final_quality/answer_quality_metrics.json` |
+| Compare alternative approach with golden set | **COMPLETE**: judge labels compared with 35 manual semantic verdicts; exact three-way agreement is 16/35 (45.7%). | Manual-versus-judge table in Section 9.4 |
+| Discuss agreement, failures and limits | **COMPLETE**: section documents false-supported and false-unsupported cases, citation versus semantic distinction, and judge sensitivity. | Section 9.4 and `phase4_answer_quality_audit.md` |
+
+The golden-set requirement is therefore satisfied for size and provenance and partially satisfied for modality diversity: text and table coverage is complete, while genuine image-grounded questions remain future work. The alternative automatic approach is implemented and compared, but it is not a substitute for the manual audit because context-only judging produced both false-supported and false-unsupported verdicts.
+
+### 9.9 Detailed Phase 4 execution log
 
 | Run / artifact | Scope | Execution result | Principal evidence |
 |---|---|---|---|
